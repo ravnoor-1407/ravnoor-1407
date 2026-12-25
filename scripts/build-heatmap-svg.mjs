@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * Renders assets/contribution-snake.svg for the profile README from the
- * real contribution snapshot in site/data/contributions.json (written by
- * scripts/fetch-contributions.mjs). No data is invented: if the snapshot is
- * missing, the script exits without touching the existing SVG.
+ * Renders clean, GitHub-native dual-theme contribution heatmaps from
+ * site/data/contributions.json (written by scripts/fetch-contributions.mjs):
+ *   - assets/contribution-snake.svg (dark theme, default)
+ *   - assets/contribution-heatmap-light.svg (light theme companion)
  *
  * Env: INPUT_PATH (default site/data/contributions.json),
  *      OUTPUT_PATH (default assets/contribution-snake.svg)
@@ -14,159 +14,104 @@ import path from "node:path";
 
 const INPUT = process.env.INPUT_PATH || "site/data/contributions.json";
 const OUTPUT = process.env.OUTPUT_PATH || "assets/contribution-snake.svg";
+const OUTPUT_LIGHT = process.env.OUTPUT_LIGHT_PATH || "assets/contribution-heatmap-light.svg";
 
 const W = 1200;
-const H = 410;
+const H = 316;
 const CELL = 15;
 const GAP = 4;
 const STEP = CELL + GAP;
-const GRID_X = 118;
-const GRID_Y = 182;
-const LEVELS = ["#0B1020", "#1E1B4B", "#4C1D95", "#8B5CF6", "#22D3EE"];
+const GRID_X = 96;
+const GRID_Y = 128;
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const SANS = `-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif`;
+const MONO = `ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace`;
 const toDate = (iso) => new Date(`${iso}T00:00:00Z`);
 const fmt = (d) => `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
+const PALETTES = {
+  dark: {
+    card: "#161b22",
+    border: "#30363d",
+    ink: "#f0f6fc",
+    muted: "#8b949e",
+    accent: "#58a6ff",
+    accentLine: "#3fb950",
+    levels: ["#21262d", "#0e4429", "#006d32", "#26a641", "#39d353"],
+    snake: ["#56d364", "#3fb950", "#2ea043", "#238636", "#196c2e", "#0e4429"],
+    eyeFill: "#f0f6fc",
+    pupil: "#0d1117",
+  },
+  light: {
+    card: "#f6f8fa",
+    border: "#d0d7de",
+    ink: "#1f2328",
+    muted: "#656d76",
+    accent: "#0969da",
+    accentLine: "#1a7f37",
+    levels: ["#ebedf0", "#9be9a8", "#40c463", "#30a14e", "#216e39"],
+    snake: ["#2da44e", "#1a7f37", "#116329", "#0f5323", "#0a411a", "#083314"],
+    eyeFill: "#ffffff",
+    pupil: "#1f2328",
+  },
+};
+
 if (!fs.existsSync(INPUT)) {
-  console.warn(`No snapshot at ${INPUT}; leaving ${OUTPUT} unchanged.`);
-  process.exit(0);
-}
-const data = JSON.parse(fs.readFileSync(INPUT, "utf8"));
-const days = data.days;
-if (!Array.isArray(days) || days.length === 0) {
-  console.warn("Snapshot has no days; leaving SVG unchanged.");
+  console.warn(`No snapshot at ${INPUT}; keeping existing SVGs.`);
   process.exit(0);
 }
 
-/* ---- Stats (computed from the real data only) ---- */
-let total = 0, active = 0, run = 0, best = 0, bestEnd = -1, peak = days[0];
-days.forEach((d, i) => {
-  total += d.count;
-  if (d.count > 0) {
-    active++;
-    if (++run > best) { best = run; bestEnd = i; }
-    if (d.count > peak.count) peak = d;
-  } else run = 0;
-});
-const bestStart = bestEnd - best + 1;
+const data = JSON.parse(fs.readFileSync(INPUT, "utf8"));
+const days = (data.days || []).filter((d) => d && d.date);
+if (days.length < 300) {
+  console.warn(`Snapshot has only ${days.length} days; keeping existing SVGs.`);
+  process.exit(0);
+}
+
+const total = days.reduce((s, d) => s + (d.count || 0), 0);
+const active = days.filter((d) => (d.count || 0) > 0).length;
+const peak = days.reduce((a, b) => ((b.count || 0) > (a.count || 0) ? b : a), days[0]);
 const first = toDate(days[0].date);
 const last = toDate(days[days.length - 1].date);
 const fetched = data.fetchedAt ? fmt(new Date(data.fetchedAt)) : fmt(last);
 
-/* ---- Grid ---- */
+let best = 0, bestStart = 0, bestEnd = 0, cur = 0, curStart = 0;
+days.forEach((d, i) => {
+  if ((d.count || 0) > 0) {
+    if (cur === 0) curStart = i;
+    cur += 1;
+    if (cur > best) {
+      best = cur;
+      bestStart = curStart;
+      bestEnd = i;
+    }
+  } else {
+    cur = 0;
+  }
+});
+
 const offset = first.getUTCDay();
 const pos = (i) => {
-  const week = Math.floor((i + offset) / 7);
-  const dow = (i + offset) % 7;
-  return { week, dow, x: GRID_X + week * STEP, y: GRID_Y + dow * STEP };
+  const n = i + offset;
+  return { x: GRID_X + Math.floor(n / 7) * STEP, y: GRID_Y + (n % 7) * STEP };
 };
-const label = (d) => `${d.count} contribution${d.count === 1 ? "" : "s"} · ${fmt(toDate(d.date))}`;
+const totalCols = Math.floor((days.length - 1 + offset) / 7) + 1;
+const gridRight = GRID_X + (totalCols - 1) * STEP + CELL;
 
-/* ---- Snake ----
- * Slithers through the grid in a serpentine (down one week, up the next),
- * "eating" each active day as its head arrives. Eaten days stay empty until
- * the loop restarts, so the whole year reappears every cycle. */
-const weeksCount = Math.floor((days.length - 1 + offset) / 7) + 1;
-const center = (week, dow) => [GRID_X + week * STEP + CELL / 2, GRID_Y + dow * STEP + CELL / 2];
-const route = [];
-for (let w = 0; w < weeksCount; w++) {
-  for (let r = 0; r < 7; r++) route.push(center(w, w % 2 === 0 ? r : 6 - r));
-}
-const [fx, fy] = route[0];
-const [lx, ly] = route[route.length - 1];
-route.unshift([fx, fy - STEP]); // slide in from above the first week
-route.push([lx + STEP, ly]); // slide out past the last week
-const SNAKE_DT = 0.055; // seconds per cell
-const SNAKE_BEGIN = 2.4;
-const runTime = (route.length - 1) * SNAKE_DT;
-const loop = runTime + 3.5;
-const runFrac = (runTime / loop).toFixed(4);
-const routeD = "M" + route.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(" L");
+// Center grid horizontally inside 1200px canvas for balanced margins
+const actualGridW = totalCols * STEP - GAP;
+const xShift = Math.round((W - actualGridW) / 2) - GRID_X;
 
-// position in the serpentine route for a given day index (+1 for the entry step)
-const routeIndex = (i) => {
-  const { week, dow } = pos(i);
-  return week * 7 + (week % 2 === 0 ? dow : 6 - dow) + 1;
+const posC = (i) => {
+  const p = pos(i);
+  return { x: p.x + xShift, y: p.y };
 };
-// Base cells enter as a diagonal wave (week + weekday offset).
-const cellsSvg = days
-  .map((d, i) => {
-    const { week, dow, x, y } = pos(i);
-    const delay = (0.3 + (week + dow * 1.6) * 0.018).toFixed(3);
-    const glow = d.level === 4 ? ' filter="url(#hm-glow)"' : "";
-    const color = LEVELS[d.level] ?? LEVELS[0];
-    const eat = d.count > 0
-      ? `<animate attributeName="fill" values="${color};${LEVELS[0]}" keyTimes="0;${((routeIndex(i) * SNAKE_DT) / loop).toFixed(4)}" calcMode="discrete" dur="${loop.toFixed(2)}s" begin="${SNAKE_BEGIN}s" repeatCount="indefinite"/>`
-      : "";
-    return `<rect class="hm-c" style="animation-delay:${delay}s" x="${x}" y="${y}" width="${CELL}" height="${CELL}" rx="3.5" fill="${color}"${glow}><title>${label(d)}</title>${eat}</rect>`;
-  })
-  .join("\n    ");
+const leftEdge = GRID_X + xShift;
+const rightEdge = gridRight + xShift;
 
-// Label the longest streak under the grid.
-let streakSvg = "";
-if (best > 1) {
-  const startPos = pos(bestStart);
-  const totalCols = Math.floor((days.length - 1 + offset) / 7) + 1;
-  const gridRight = GRID_X + (totalCols - 1) * STEP + CELL;
-  streakSvg = `<g class="hm-fade" style="animation-delay:2.6s">
-      <path d="M${startPos.x + CELL / 2} ${GRID_Y + 7 * STEP - 2} V ${GRID_Y + 7 * STEP + 10}" stroke="#22D3EE" stroke-opacity=".7"/>
-      <text class="hm-mono" x="${gridRight}" y="${GRID_Y + 7 * STEP + 24}" text-anchor="end" font-size="10" letter-spacing="1.4" fill="#22D3EE">LONGEST STREAK · ${best} DAYS · ${fmt(toDate(days[bestStart].date)).toUpperCase()} – ${fmt(toDate(days[bestEnd].date)).toUpperCase()}</text>
-    </g>`;
-}
-
-const gridW = (Math.floor((days.length - 1 + offset) / 7) + 1) * STEP;
-const gridH = 7 * STEP;
-
-/* Fullbody animated green snake */
-const SEGMENTS = 16;
-const GREEN_SHADES = [
-  "#4ADE80", // seg 0 (head)
-  "#34D399", // seg 1
-  "#22C55E", // seg 2
-  "#16A34A", // seg 3
-  "#16A34A", // seg 4
-  "#15803D", // seg 5
-  "#15803D", // seg 6
-  "#166534", // seg 7
-  "#166534", // seg 8
-  "#14532D", // seg 9
-  "#14532D", // seg 10
-  "#0F4224", // seg 11
-  "#0F4224", // seg 12
-  "#0D361D", // seg 13
-  "#0A2A17", // seg 14
-  "#071F11", // seg 15 (tail)
-];
-
-const SEGMENT_STEP = SNAKE_DT * 0.72; // tight spacing for contiguous fullbody
-const snakeSvg = Array.from({ length: SEGMENTS }, (_, k) => {
-  const seg = SEGMENTS - 1 - k; // draw tail first so the head sits on top
-  const size = CELL - seg * 0.45; // smooth taper from 15px down to 8px
-  const fill = GREEN_SHADES[seg] || "#15803D";
-  const op = (1 - seg * 0.03).toFixed(2);
-  const glow = seg === 0 ? ' filter="url(#hm-snake-glow)"' : "";
-  const begin = (SNAKE_BEGIN + seg * SEGMENT_STEP).toFixed(3);
-
-  // Snake features: eyes and flicking red tongue on head
-  const headFeatures = seg === 0 ? `
-      <!-- Snake Eyes -->
-      <circle cx="${(size * 0.12).toFixed(1)}" cy="-3.6" r="1.8" fill="#F0FDF4"/>
-      <circle cx="${(size * 0.22).toFixed(1)}" cy="-3.6" r="1.1" fill="#052E16"/>
-      <circle cx="${(size * 0.12).toFixed(1)}" cy="3.6" r="1.8" fill="#F0FDF4"/>
-      <circle cx="${(size * 0.22).toFixed(1)}" cy="3.6" r="1.1" fill="#052E16"/>
-      <!-- Flicking Forked Tongue -->
-      <path d="M${(size / 2).toFixed(1)} 0 L${(size / 2 + 5.5).toFixed(1)} 0 M${(size / 2 + 5.5).toFixed(1)} 0 L${(size / 2 + 8.5).toFixed(1)} -2.2 M${(size / 2 + 5.5).toFixed(1)} 0 L${(size / 2 + 8.5).toFixed(1)} 2.2" stroke="#EF4444" stroke-width="1.3" stroke-linecap="round"/>` : "";
-
-  return `<g opacity="0"${glow}>
-      <animateMotion path="${routeD}" rotate="auto" dur="${loop.toFixed(2)}s" begin="${begin}s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;${runFrac};1"/>
-      <animate attributeName="opacity" values="${op};0" keyTimes="0;${runFrac}" calcMode="discrete" dur="${loop.toFixed(2)}s" begin="${begin}s" repeatCount="indefinite"/>
-      <rect x="${(-size / 2).toFixed(1)}" y="${(-size / 2).toFixed(1)}" width="${size.toFixed(1)}" height="${size.toFixed(1)}" rx="${(size * 0.45).toFixed(1)}" fill="${fill}"/>${headFeatures}
-    </g>`;
-}).join("\n    ");
-
-/* ---- Month labels (skip a partial first month that would collide) ---- */
+// Month labels (skip colliding first partial month)
 const labels = [];
 let lastMonth = -1;
 days.forEach((d, i) => {
@@ -177,131 +122,130 @@ days.forEach((d, i) => {
 });
 if (labels.length > 1 && labels[1].col - labels[0].col < 3) labels.shift();
 const monthSvg = labels
-  .map(({ col, text }) => `<text x="${GRID_X + col * STEP}" y="${GRID_Y - 12}">${text}</text>`)
+  .map(({ col, text }) => `<text x="${leftEdge + col * STEP}" y="${GRID_Y - 12}">${text}</text>`)
   .join("");
 
-const stats = [
-  ["CONTRIBUTIONS", total.toLocaleString("en-US"), `${MONTHS[first.getUTCMonth()]} ${first.getUTCFullYear()} – ${MONTHS[last.getUTCMonth()]} ${last.getUTCFullYear()}`],
-  ["ACTIVE DAYS", String(active), `of ${days.length} days`],
-  ["LONGEST STREAK", String(best), "consecutive days"],
-  ["BUSIEST DAY", String(peak.count), fmt(toDate(peak.date))],
-];
-const statsSvg = stats
-  .map(([label, value, sub], i) => {
-    const x = 580 + i * 145;
-    return `<g transform="translate(${x} 54)">
-      <text class="hm-mono" font-size="10" letter-spacing="1.8" fill="#8B5CF6">${label}</text>
-      <text class="hm-serif" y="44" font-size="34" font-weight="700" fill="#FFFFFF">${esc(value)}</text>
-      <text class="hm-mono" y="64" font-size="9.5" fill="#94A3B8">${esc(sub)}</text>
+// Snake path sweeping columns smoothly
+const stops = [];
+days.forEach((d, i) => {
+  if ((d.count || 0) > 0) stops.push(i);
+});
+// Build clean gentle zig-zag across entire calendar
+const snakePts = [];
+for (let c = 0; c < totalCols; c++) {
+  const rows = c % 2 === 0 ? [0, 6] : [6, 0];
+  for (const r of rows) {
+    snakePts.push({ x: leftEdge + c * STEP + CELL / 2, y: GRID_Y + r * STEP + CELL / 2 });
+  }
+}
+const routeD = snakePts.map((p, i) => `${i === 0 ? "M" : "L"}${p.x} ${p.y}`).join(" ");
+const LOOP_DUR = 24;
+const SEGMENTS = 10;
+const SEG_DELAY = 0.09;
+
+function renderTheme(mode) {
+  const pal = PALETTES[mode];
+  const cellsSvg = days
+    .map((d, i) => {
+      const { x, y } = posC(i);
+      const lvl = Math.min(4, Math.max(0, d.level || 0));
+      const fill = pal.levels[lvl];
+      return `<rect x="${x}" y="${y}" width="${CELL}" height="${CELL}" rx="3.5" fill="${fill}"><title>${d.count || 0} contributions · ${fmt(toDate(d.date))}</title></rect>`;
+    })
+    .join("\n    ");
+
+  const stats = [
+    ["CONTRIBUTIONS", total.toLocaleString("en-US")],
+    ["ACTIVE DAYS", `${active}`],
+    ["LONGEST STREAK", `${best}d`],
+    ["BUSIEST DAY", `${peak.count}`],
+  ];
+  const statsSvg = stats
+    .map(([label, value], i) => {
+      const colRight = rightEdge - (3 - i) * 124;
+      return `<g transform="translate(${colRight} 34)">
+        <text class="m" text-anchor="end" font-size="9.5" font-weight="600" letter-spacing="1.2" fill="${pal.muted}">${label}</text>
+        <text class="s" text-anchor="end" y="34" font-size="28" font-weight="700" fill="${pal.ink}">${esc(value)}</text>
+      </g>`;
+    })
+    .join("\n    ");
+
+  const snakeSvg = Array.from({ length: SEGMENTS }, (_, k) => {
+    const seg = SEGMENTS - 1 - k;
+    const size = Math.max(7.5, CELL - 1.5 - seg * 0.65);
+    const fill = pal.snake[Math.min(pal.snake.length - 1, Math.floor((seg / SEGMENTS) * pal.snake.length))];
+    const op = (0.95 - seg * 0.05).toFixed(2);
+    const begin = (seg * SEG_DELAY).toFixed(2);
+    const eyes = seg === 0
+      ? `<circle cx="${(size * 0.16).toFixed(1)}" cy="-2.8" r="1.4" fill="${pal.eyeFill}"/><circle cx="${(size * 0.24).toFixed(1)}" cy="-2.8" r="0.8" fill="${pal.pupil}"/><circle cx="${(size * 0.16).toFixed(1)}" cy="2.8" r="1.4" fill="${pal.eyeFill}"/><circle cx="${(size * 0.24).toFixed(1)}" cy="2.8" r="0.8" fill="${pal.pupil}"/>`
+      : "";
+    return `<g opacity="0">
+      <animateMotion path="${routeD}" rotate="auto" dur="${LOOP_DUR}s" begin="${begin}s" repeatCount="indefinite" calcMode="linear"/>
+      <animate attributeName="opacity" values="0;${op};${op};0" keyTimes="0;0.03;0.97;1" dur="${LOOP_DUR}s" begin="${begin}s" repeatCount="indefinite"/>
+      <rect x="${(-size / 2).toFixed(1)}" y="${(-size / 2).toFixed(1)}" width="${size.toFixed(1)}" height="${size.toFixed(1)}" rx="${(size * 0.4).toFixed(1)}" fill="${fill}"/>${eyes}
     </g>`;
-  })
-  .join("\n    ");
+  }).join("\n    ");
 
-const legendX = W - 56 - 5 * 18 - 70;
-const legend = LEVELS.map((c, i) => `<rect x="${legendX + 36 + i * 18}" y="372" width="12" height="12" rx="3" fill="${c}"/>`).join("");
+  const legendStart = rightEdge - 5 * 16 - 58;
+  const legend = pal.levels
+    .map((c, i) => `<rect x="${legendStart + 30 + i * 16}" y="275" width="11" height="11" rx="2.5" fill="${c}"/>`)
+    .join("");
 
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-labelledby="hm-title hm-desc">
-  <title id="hm-title">GitHub contributions for @${esc(data.login)}</title>
-  <desc id="hm-desc">${total} contributions from ${fmt(first)} to ${fmt(last)}: ${active} active days, longest streak ${best} days, busiest day ${peak.count} contributions on ${fmt(toDate(peak.date))}. Source: ${esc(data.method || "public GitHub contribution calendar")}, snapshot ${fetched}.</desc>
-  <defs>
-    <linearGradient id="hm-bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#0B1020"/><stop offset="1" stop-color="#050814"/>
-    </linearGradient>
-    <radialGradient id="hm-light" cx="88%" cy="0%" r="70%">
-      <stop offset="0" stop-color="#8B5CF6" stop-opacity=".4"/><stop offset="1" stop-color="#0B1020" stop-opacity="0"/>
-    </radialGradient>
-    <filter id="hm-glow" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <filter id="hm-snake-glow" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="2.8" result="blur"/>
-      <feFlood flood-color="#4ADE80" flood-opacity="0.8" result="greenFlood"/>
-      <feComposite in="greenFlood" in2="blur" operator="in" result="glowPass"/>
-      <feMerge>
-        <feMergeNode in="glowPass"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-  </defs>
+  const streakText = best > 1
+    ? `Longest streak: ${best} days (${fmt(toDate(days[bestStart].date))} – ${fmt(toDate(days[bestEnd].date))})`
+    : `Snapshot: ${fetched}`;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-labelledby="hm-t-${mode} hm-d-${mode}">
+  <title id="hm-t-${mode}">GitHub contributions for @${esc(data.login)}</title>
+  <desc id="hm-d-${mode}">${total} contributions from ${fmt(first)} to ${fmt(last)}: ${active} active days, longest streak ${best} days, busiest day ${peak.count} contributions on ${fmt(toDate(peak.date))}.</desc>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&amp;family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400;1,700&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400&amp;display=swap');
-    .hm-serif { font-family: 'Playfair Display', Georgia, 'Times New Roman', serif; }
-    .hm-mono { font-family: 'JetBrains Mono', 'Space Mono', ui-monospace, Menlo, Consolas, monospace; }
-    .hm-c { transform-box: fill-box; transform-origin: center; animation: hm-in .8s cubic-bezier(.34,1.56,.64,1) both; }
-    .hm-fade { animation: hm-fade 1.2s ease both; }
-    @keyframes hm-in { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: none; } }
-    @keyframes hm-fade { from { opacity: 0; } to { opacity: 1; } }
-    @media (prefers-reduced-motion: reduce) { .hm-c, .hm-fade { animation: none; } .hm-motion { display: none; } }
+    .s { font-family: ${SANS}; }
+    .m { font-family: ${MONO}; }
+    @media (prefers-reduced-motion: reduce) { .hm-motion { display: none; } }
   </style>
 
-  <rect width="${W}" height="${H}" rx="20" fill="url(#hm-bg)"/>
-  <rect width="${W}" height="${H}" rx="20" fill="url(#hm-light)"/>
-  <rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="19.5" fill="none" stroke="#8B5CF6" stroke-opacity=".25"/>
+  <rect width="${W}" height="${H}" rx="14" fill="${pal.card}"/>
+  <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="13.5" fill="none" stroke="${pal.border}" stroke-width="1"/>
 
-  <g class="hm-fade">
-    <text class="hm-mono" x="56" y="62" font-size="11" letter-spacing="2.6" fill="#8B5CF6">COMMIT LOG · REAL GITHUB ACTIVITY</text>
-    <text class="hm-serif" x="54" y="98" font-size="24" font-weight="700" fill="#FFFFFF">A journey of building,</text>
-    <text class="hm-serif" x="54" y="128" font-size="24" font-weight="700" fill="#FFFFFF"><tspan font-style="italic" fill="#22D3EE">one square</tspan> at a time.</text>
-    ${statsSvg}
+  <!-- Header -->
+  <text class="m" x="${leftEdge}" y="44" font-size="11" font-weight="600" letter-spacing="1.6" fill="${pal.accentLine}">GITHUB ACTIVITY</text>
+  <text class="s" x="${leftEdge}" y="72" font-size="22" font-weight="700" letter-spacing="-0.4" fill="${pal.ink}">${total.toLocaleString("en-US")} contributions <tspan font-weight="400" fill="${pal.muted}">in the last year</tspan></text>
+  ${statsSvg}
+
+  <!-- Month & weekday labels -->
+  <g class="m" font-size="10.5" fill="${pal.muted}">${monthSvg}</g>
+  <g class="m" font-size="10" fill="${pal.muted}" text-anchor="end">
+    <text x="${leftEdge - 10}" y="${GRID_Y + STEP + 11}">Mon</text>
+    <text x="${leftEdge - 10}" y="${GRID_Y + 3 * STEP + 11}">Wed</text>
+    <text x="${leftEdge - 10}" y="${GRID_Y + 5 * STEP + 11}">Fri</text>
   </g>
 
-  <g class="hm-mono" font-size="10.5" fill="#94A3B8">${monthSvg}</g>
-  <g class="hm-mono" font-size="10" fill="#94A3B8" text-anchor="end">
-    <text x="${GRID_X - 12}" y="${GRID_Y + STEP + 11}">Mon</text>
-    <text x="${GRID_X - 12}" y="${GRID_Y + 3 * STEP + 11}">Wed</text>
-    <text x="${GRID_X - 12}" y="${GRID_Y + 5 * STEP + 11}">Fri</text>
-  </g>
-
+  <!-- Heatmap cells -->
   <g>
     ${cellsSvg}
   </g>
 
+  <!-- Subtle animated snake -->
   <g class="hm-motion">
     ${snakeSvg}
   </g>
 
-  ${streakSvg}
-
-  <g class="hm-fade">
-    <text class="hm-mono" x="56" y="382" font-size="10.5" fill="#94A3B8">Source: public GitHub contribution calendar for @${esc(data.login)} · snapshot ${fetched} · refreshed daily</text>
-    <text class="hm-mono" x="${legendX}" y="382" font-size="10.5" fill="#94A3B8">Less</text>
-    ${legend}
-    <text class="hm-mono" x="${legendX + 36 + 5 * 18 + 4}" y="382" font-size="10.5" fill="#94A3B8">More</text>
-  </g>
+  <!-- Footer -->
+  <text class="m" x="${leftEdge}" y="284" font-size="10.5" fill="${pal.muted}">${esc(streakText)} · Updated ${fetched}</text>
+  <text class="m" x="${legendStart}" y="284" font-size="10" fill="${pal.muted}">Less</text>
+  ${legend}
+  <text class="m" x="${legendStart + 30 + 5 * 16 + 4}" y="284" font-size="10" fill="${pal.muted}">More</text>
 </svg>
 `;
+}
 
-const out = path.resolve(OUTPUT);
-fs.mkdirSync(path.dirname(out), { recursive: true });
-fs.writeFileSync(out, svg, "utf8");
-console.log(`Wrote ${OUTPUT}: ${days.length} days, ${total} contributions (snapshot ${fetched}).`);
+const outDark = path.resolve(OUTPUT);
+fs.mkdirSync(path.dirname(outDark), { recursive: true });
+fs.writeFileSync(outDark, renderTheme("dark"), "utf8");
+console.log(`Wrote ${OUTPUT} (dark): ${days.length} days, ${total} contributions.`);
 
-// Keep companion profile SVGs in sync when rendering the default profile asset.
 if (OUTPUT === "assets/contribution-snake.svg") {
-  const commitsTitlePath = path.resolve("assets/title-commits.svg");
-  if (fs.existsSync(commitsTitlePath)) {
-    const titleSvg = fs.readFileSync(commitsTitlePath, "utf8");
-    const updatedTitle = titleSvg.replace(
-      /[\d,]+\+\s+CONTRIBUTIONS\s*·\s*GITHUB/,
-      `${total.toLocaleString("en-US")}+ CONTRIBUTIONS · GITHUB`
-    );
-    if (updatedTitle !== titleSvg) {
-      fs.writeFileSync(commitsTitlePath, updatedTitle, "utf8");
-      console.log(`Synced assets/title-commits.svg → ${total.toLocaleString("en-US")}+ CONTRIBUTIONS · GITHUB`);
-    }
-  }
-
-  const footerPath = path.resolve("assets/footer-signature-v2.svg");
-  if (fs.existsSync(footerPath)) {
-    const footerSvg = fs.readFileSync(footerPath, "utf8");
-    const snapshotYear = String(last.getUTCFullYear());
-    const updatedFooter = footerSvg.replace(
-      /(<text[^>]*>)\d{4}(<\/text>)/,
-      `$1${snapshotYear}$2`
-    );
-    if (updatedFooter !== footerSvg) {
-      fs.writeFileSync(footerPath, updatedFooter, "utf8");
-      console.log(`Synced assets/footer-signature-v2.svg → ${snapshotYear}`);
-    }
-  }
+  const outLight = path.resolve(OUTPUT_LIGHT);
+  fs.writeFileSync(outLight, renderTheme("light"), "utf8");
+  console.log(`Wrote ${OUTPUT_LIGHT} (light): ${days.length} days, ${total} contributions.`);
 }

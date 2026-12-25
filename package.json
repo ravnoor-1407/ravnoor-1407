@@ -8,7 +8,7 @@
   },
   "scripts": {
     "contributions": "node scripts/fetch-contributions.mjs",
-    "assets": "node scripts/generate-assets.mjs",
+    "assets": "node scripts/generate-profile-svgs.mjs",
     "start": "node scripts/serve.mjs"
   }
 }

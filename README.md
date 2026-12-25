@@ -17,7 +17,7 @@
 </details>
 
 <img src="assets/title-about.svg" width="100%" alt="01 About — Hello, I'm Ravnoor.">
-<img src="assets/about-intro.svg" width="100%" alt="About: Aspiring Software Developer. B.Tech in CSE (AI &amp; ML) at Lovely Professional University, CGPA 8.44. Community Development Intern at Times of India and AI/ML Intern at Uplyx Solutions. Shipped Nyaya Sahayak, Amazon Clone, CodeCaffeine and WebDev Progress Log.">
+<img src="assets/about-intro.svg" width="100%" alt="About: Aspiring Software Developer. B.Tech in CSE (AI &amp; ML) at Lovely Professional University, CGPA 8.44. Community Development Intern at Times of India and AI/ML Intern at Uplyx Solutions. Shipped Nyaya Sahayak, Ravnoor Portfolio, WebDev Progress Log and LeetCode DSA Solutions.">
 
 <img src="assets/title-recognition.svg" width="100%" alt="02 Recognition — Hackathons &amp; Academics.">
 <img src="assets/achievement-motif-v2.svg" width="100%" alt="Code-E-Haunt 3.0 National Hackathon; Times of India Community Development Internship; CGPA 8.44; 10 Verified Certifications; Class XII 82%; Class X 91%; 2 Internships.">
@@ -25,22 +25,33 @@
 <img src="assets/title-work.svg" width="100%" alt="03 Selected work — Shipped apps &amp; learning logs.">
 
 <!-- Project 1: Nyaya Sahayak -->
-<a href="https://github.com/ravnoor-1407/Nyaya-Sahayak-Legal-AI-Assistant"><img src="assets/project-nyaya-sahayak.svg" width="100%" alt="Nyaya Sahayak: AI-powered legal assistance platform designed to simplify access to legal information and help users understand legal concepts through an interactive interface. React, Vite, Tailwind CSS, FastAPI, ChromaDB, Gemini, Groq."></a>
+<a href="https://github.com/ravnoor-1407/Nyaya-Sahayak-Legal-AI-Assistant"><img src="assets/project-nyaya-sahayak.svg" width="100%" alt="Nyaya Sahayak: Multilingual AI legal assistant grounded in India's statutory framework. 13 Indian languages including RTL Urdu, ChromaDB RAG, FastAPI, Gemini, Groq, Docker, SIH1700 aligned."></a>
 <p align="center">
   <a href="https://nyaya-sahayak-legal-ai-assistant.vercel.app/"><img src="https://img.shields.io/badge/Live_Demo-nyaya--sahayak.vercel.app-22D3EE?style=for-the-badge&labelColor=0B1020&logoColor=0B1020&logo=vercel" alt="Nyaya Sahayak live demo"></a>
   <a href="https://github.com/ravnoor-1407/Nyaya-Sahayak-Legal-AI-Assistant"><img src="https://img.shields.io/badge/Repository-Nyaya_Sahayak-8B5CF6?style=for-the-badge&labelColor=0B1020&logoColor=22D3EE&logo=github" alt="Nyaya Sahayak repository"></a>
 </p>
 
-<!-- Project 2: CodeCaffeine -->
-<a href="https://github.com/ravnoor-1407/CodeCaffeine"><img src="assets/project-codecaffeine.svg" width="100%" alt="CodeCaffeine: Terminal-based cafe management system demonstrating menu handling, nested dictionaries, conditional logic, order processing and bill calculation. Python."></a>
+<!-- Project 2: Ravnoor Portfolio -->
+<a href="https://github.com/ravnoor-1407/Ravnoor-Portfolio"><img src="assets/project-portfolio.svg" width="100%" alt="Ravnoor Portfolio: Responsive developer portfolio built with zero-dependency HTML5, CSS3, and Vanilla JavaScript, deployed live on Vercel."></a>
 <p align="center">
-  <a href="https://github.com/ravnoor-1407/CodeCaffeine"><img src="https://img.shields.io/badge/Repository-CodeCaffeine-8B5CF6?style=for-the-badge&labelColor=0B1020&logoColor=22D3EE&logo=github" alt="CodeCaffeine repository"></a>
+  <a href="https://ravnoor-portfolio.vercel.app/"><img src="https://img.shields.io/badge/Live_Demo-ravnoor--portfolio.vercel.app-22D3EE?style=for-the-badge&labelColor=0B1020&logoColor=0B1020&logo=vercel" alt="Ravnoor Portfolio live demo"></a>
+  <a href="https://github.com/ravnoor-1407/Ravnoor-Portfolio"><img src="https://img.shields.io/badge/Repository-Ravnoor_Portfolio-8B5CF6?style=for-the-badge&labelColor=0B1020&logoColor=22D3EE&logo=github" alt="Ravnoor Portfolio repository"></a>
 </p>
 
 <!-- Project 3: WebDev Progress Log -->
-<a href="https://github.com/ravnoor-1407/WebDev-Progress-Log"><img src="assets/project-webdev-progress.svg" width="100%" alt="WebDev Progress Log: Structured documentation of web development learning journey, covering frontend development, JavaScript, backend technologies and practical projects. Node.js, Express, JavaScript, Bootstrap."></a>
+<a href="https://github.com/ravnoor-1407/WebDev-Progress-Log"><img src="assets/project-webdev-progress.svg" width="100%" alt="WebDev Progress Log: Chronological 18-module full-stack archive covering HTML, CSS, Spotify Clone, Simon Says, Node.js, Express, EJS, REST APIs, and SQL."></a>
 <p align="center">
   <a href="https://github.com/ravnoor-1407/WebDev-Progress-Log"><img src="https://img.shields.io/badge/Repository-WebDev_Progress_Log-8B5CF6?style=for-the-badge&labelColor=0B1020&logoColor=22D3EE&logo=github" alt="WebDev Progress Log repository"></a>
+</p>
+
+<!-- Project 4: LeetCode DSA Solutions -->
+<a href="https://github.com/ravnoor-1407/LeetCode-DSA-Solutions"><img src="assets/project-leetcode-dsa.svg" width="100%" alt="LeetCode DSA Solutions: 19 curated C++ Data Structures &amp; Algorithms solutions (11 Easy, 7 Medium, 1 Hard) auto-synced via LeetHub."></a>
+<p align="center">
+  <a href="https://github.com/ravnoor-1407/LeetCode-DSA-Solutions"><img src="https://img.shields.io/badge/Repository-LeetCode_DSA_Solutions-8B5CF6?style=for-the-badge&labelColor=0B1020&logoColor=22D3EE&logo=github" alt="LeetCode DSA Solutions repository"></a>
+</p>
+
+<p align="center">
+  <sub>Also on GitHub: <a href="https://github.com/ravnoor-1407/CodeCaffeine">CodeCaffeine</a> (Python terminal cafe management CLI)</sub>
 </p>
 
 <img src="assets/title-toolkit.svg" width="100%" alt="04 Toolkit — Languages, Web &amp; AI/ML.">

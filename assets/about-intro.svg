@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-labelledby="ab-t ab-d">
   <title id="ab-t">About Ravnoor Kaur</title>
-  <desc id="ab-d">Aspiring Software Developer. B.Tech in CSE (AI &amp; ML) at Lovely Professional University, CGPA 8.44. Community Development Intern at Times of India and AI/ML Intern at Uplyx Solutions. Shipped Nyaya Sahayak, Amazon Clone, CodeCaffeine and WebDev Progress Log.</desc>
+  <desc id="ab-d">Aspiring Software Developer. B.Tech in CSE (AI &amp; ML) at Lovely Professional University, CGPA 8.44. Community Development Intern at Times of India and AI/ML Intern at Uplyx Solutions. Shipped Nyaya Sahayak, Ravnoor Portfolio, WebDev Progress Log and LeetCode DSA Solutions.</desc>
   <defs>
     <linearGradient id="ab-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B1020"/><stop offset="1" stop-color="#050814"/></linearGradient>
     <radialGradient id="ab-glow" cx="80%" cy="20%" r="70%"><stop offset="0" stop-color="#8B5CF6" stop-opacity=".4"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></radialGradient>
@@ -59,7 +59,7 @@
     <g clip-path="url(#ab-c7)"><text x="72" y="292" fill="#8B5CF6">→</text><text x="94" y="292" fill="#CBD5E1">Community Dev (Times of India) · AI/ML Intern (Uplyx)</text></g>
 
     <g clip-path="url(#ab-c8)"><text x="72" y="318" fill="#22D3EE">$</text><text x="94" y="318" fill="#FFFFFF">ls ./shipped</text></g>
-    <g clip-path="url(#ab-c9)"><text x="72" y="342" fill="#8B5CF6">→</text><text x="94" y="342" fill="#CBD5E1">nyaya-sahayak  amazon-clone  codecaffeine  webdev-progress</text></g>
+    <g clip-path="url(#ab-c9)"><text x="72" y="342" fill="#8B5CF6">→</text><text x="94" y="342" fill="#CBD5E1">nyaya-sahayak  portfolio  webdev-log  dsa-cpp</text></g>
 
     <g clip-path="url(#ab-c10)"><text x="72" y="368" fill="#22D3EE">$</text><text x="94" y="368" fill="#FFFFFF">echo $PRINCIPLE</text></g>
     <g clip-path="url(#ab-c11)"><text x="72" y="392" fill="#8B5CF6">→</text><text x="94" y="392" fill="#CBD5E1">clean scalable code · learning through practical problem-solving</text></g>

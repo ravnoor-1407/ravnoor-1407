@@ -2,10 +2,7 @@ name: Refresh profile heatmap
 
 on:
   schedule:
-<<<<<<< HEAD
-    # Daily at 05:30 UTC, before the Pages deploy at 06:00
-=======
->>>>>>> f5e143557fe48389e1d9658d608cd91a2221b019
+    # Daily at 05:30 UTC
     - cron: "30 5 * * *"
   workflow_dispatch: {}
 
@@ -26,10 +23,7 @@ jobs:
         with:
           node-version: 22
 
-<<<<<<< HEAD
       # Public calendar data only; no token is written anywhere.
-=======
->>>>>>> f5e143557fe48389e1d9658d608cd91a2221b019
       - name: Fetch contributions
         env:
           GH_USERNAME: ${{ github.repository_owner }}
@@ -40,7 +34,7 @@ jobs:
 
       - name: Commit if changed
         run: |
-          git add site/data/contributions.json assets/contribution-snake.svg
+          git add site/data/contributions.json assets/contribution-snake.svg assets/title-commits.svg assets/footer-signature-v2.svg
           if git diff --cached --quiet; then
             echo "No changes."
             exit 0

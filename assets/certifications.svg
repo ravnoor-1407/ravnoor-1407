@@ -37,7 +37,6 @@
       <circle cx="192" cy="28" r="3" fill="#8B5CF6"/>
       <line x1="18" y1="48" x2="198" y2="48" stroke="#8B5CF6" stroke-opacity=".2"/>
       <text class="ce-sans" x="18" y="78" font-size="13" font-weight="600" fill="#FFFFFF">C++ Essentials 1</text>
-      <text class="ce-sans" x="18" y="98" font-size="13" font-weight="600" fill="#CBD5E1"></text>
       <text class="ce-mono" x="18" y="136" font-size="10.5" fill="#94A3B8">February 2026</text>
     </g></g>
   
@@ -48,7 +47,6 @@
       <circle cx="192" cy="28" r="3" fill="#22D3EE"/>
       <line x1="18" y1="48" x2="198" y2="48" stroke="#8B5CF6" stroke-opacity=".2"/>
       <text class="ce-sans" x="18" y="78" font-size="13" font-weight="600" fill="#FFFFFF">Python Essentials 1</text>
-      <text class="ce-sans" x="18" y="98" font-size="13" font-weight="600" fill="#CBD5E1"></text>
       <text class="ce-mono" x="18" y="136" font-size="10.5" fill="#94A3B8">January 2026</text>
     </g></g>
   
@@ -70,7 +68,6 @@
       <circle cx="192" cy="28" r="3" fill="#22D3EE"/>
       <line x1="18" y1="48" x2="198" y2="48" stroke="#8B5CF6" stroke-opacity=".2"/>
       <text class="ce-sans" x="18" y="78" font-size="13" font-weight="600" fill="#FFFFFF">AI Fundamentals</text>
-      <text class="ce-sans" x="18" y="98" font-size="13" font-weight="600" fill="#CBD5E1"></text>
       <text class="ce-mono" x="18" y="136" font-size="10.5" fill="#94A3B8">September 2026</text>
     </g></g>
   
@@ -114,7 +111,6 @@
       <circle cx="192" cy="28" r="3" fill="#22D3EE"/>
       <line x1="18" y1="48" x2="198" y2="48" stroke="#8B5CF6" stroke-opacity=".2"/>
       <text class="ce-sans" x="18" y="78" font-size="13" font-weight="600" fill="#FFFFFF">Community Dev Project</text>
-      <text class="ce-sans" x="18" y="98" font-size="13" font-weight="600" fill="#CBD5E1"></text>
       <text class="ce-mono" x="18" y="136" font-size="10.5" fill="#94A3B8">July 2026</text>
     </g></g>
   
@@ -124,8 +120,8 @@
       <text class="ce-mono" x="18" y="32" font-size="11" font-weight="700" letter-spacing="2" fill="#8B5CF6">TECH VEDA</text>
       <circle cx="192" cy="28" r="3" fill="#8B5CF6"/>
       <line x1="18" y1="48" x2="198" y2="48" stroke="#8B5CF6" stroke-opacity=".2"/>
-      <text class="ce-sans" x="18" y="78" font-size="13" font-weight="600" fill="#FFFFFF">Effective Time Management</text>
-      <text class="ce-sans" x="18" y="98" font-size="13" font-weight="600" fill="#CBD5E1"></text>
+      <text class="ce-sans" x="18" y="78" font-size="13" font-weight="600" fill="#FFFFFF">Effective Time</text>
+      <text class="ce-sans" x="18" y="98" font-size="13" font-weight="600" fill="#CBD5E1">Management</text>
       <text class="ce-mono" x="18" y="136" font-size="10.5" fill="#94A3B8">October 2025</text>
     </g></g>
   

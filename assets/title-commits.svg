@@ -29,7 +29,7 @@
     <text class="t-serif" x="38" y="84" font-size="44" font-weight="600" letter-spacing="-1" fill="#FFFFFF">Consistent, <tspan font-style="italic" fill="url(#t-sheen)">daily progress.</tspan></text>
   </g>
   <g class="t-in t-d3">
-    <text class="t-mono" x="1160" y="34" text-anchor="end" font-size="10.5" letter-spacing="2.4" fill="#94A3B8">225+ CONTRIBUTIONS · GITHUB</text>
+    <text class="t-mono" x="1160" y="34" text-anchor="end" font-size="10.5" letter-spacing="2.4" fill="#94A3B8">230+ CONTRIBUTIONS · GITHUB</text>
   </g>
   <path class="t-draw" d="M40 106 H1160" stroke="url(#t-line)" stroke-width="1.5"/>
   <circle cx="40" cy="106" r="6" fill="url(#t-pulse)" opacity="0">

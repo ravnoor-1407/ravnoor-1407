@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const photoPath = "C:/Users/trade/.gemini/antigravity/brain/70d3f335-e5df-48cb-9a95-081419d744f2/.user_uploaded/media_1793374842195_ac9dfcae.jpg";
+const photoPath = path.resolve("site/assets/img/ravnoor-kaur.jpeg");
 let photoBase64 = "";
 if (fs.existsSync(photoPath)) {
   photoBase64 = fs.readFileSync(photoPath).toString("base64");
@@ -299,7 +299,7 @@ function makeTitleSvg(num, title, mainWord, italicWord, rightText) {
 
 fs.writeFileSync("assets/title-about.svg", makeTitleSvg("01", "About", "Hello, I'm", "Ravnoor.", "WHO I AM"));
 fs.writeFileSync("assets/title-recognition.svg", makeTitleSvg("02", "Recognition", "Proof, on the", "record.", "HONORS &amp; STATS"));
-fs.writeFileSync("assets/title-work.svg", makeTitleSvg("03", "Selected work", "Products, not", "assignments.", "FEATURED SYSTEMS"));
+fs.writeFileSync("assets/title-work.svg", makeTitleSvg("03", "Selected work", "Shipped apps &amp;", "learning logs.", "FEATURED SYSTEMS"));
 fs.writeFileSync("assets/title-toolkit.svg", makeTitleSvg("04", "Toolkit", "The tools I", "reach for.", "TECH STACK &amp; FLOW"));
 fs.writeFileSync("assets/title-commits.svg", makeTitleSvg("05", "Commit log", "A journey of", "building.", "ACTIVITY &amp; STATS"));
 fs.writeFileSync("assets/title-certifications.svg", makeTitleSvg("06", "Certifications", "Ten credentials,", "verified.", "CONTINUOUS LEARNING"));
@@ -328,8 +328,8 @@ const aboutIntroSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200
     <clipPath id="ab-c11"><rect class="ab-type" x="68" y="376" width="580" height="24" style="animation-delay:7.4s;animation-duration:0.5s;animation-timing-function:steps(1)"/></clipPath>
   </defs>
   <style>
-    .ab-serif { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-    .ab-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    .ab-serif { font-family: 'Playfair Display', Georgia, 'Times New Roman', serif; }
+    .ab-mono { font-family: 'JetBrains Mono', 'Space Mono', ui-monospace, Menlo, Consolas, monospace; }
     .ab-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
     .ab-type { transform-box: fill-box; transform-origin: left center; animation-name: ab-type; animation-fill-mode: both; }
     .ab-card { animation: ab-in 1s cubic-bezier(.16,1,.3,1) both; }
@@ -401,7 +401,7 @@ console.log("About intro SVG written.");
 // 4. RECOGNITION & CODING STATS SVG
 const achievementSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" width="1200" height="430" role="img" aria-labelledby="ach-title ach-desc">
   <title id="ach-title">Recognition &amp; Achievements</title>
-  <desc id="ach-desc">Code-E-Haunt 3.0 National Hackathon. Times of India Community Development Internship. CGPA 8.44. LeetCode 15+ problems. Class XII 82%, Class X 91%.</desc>
+  <desc id="ach-desc">Code-E-Haunt 3.0 National Hackathon. Times of India Community Development Internship. CGPA 8.44. 10 Verified Certifications. Class XII 82%, Class X 91%.</desc>
 
   <defs>
     <linearGradient id="ach-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1020"/><stop offset="1" stop-color="#050814"/></linearGradient>
@@ -415,8 +415,8 @@ const achievementSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120
   </defs>
 
   <style>
-    .ach-serif { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-    .ach-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    .ach-serif { font-family: 'Playfair Display', Georgia, 'Times New Roman', serif; }
+    .ach-mono { font-family: 'JetBrains Mono', 'Space Mono', ui-monospace, Menlo, Consolas, monospace; }
     .ach-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
     .ach-in { animation: ach-in 1.2s cubic-bezier(.16,1,.3,1) both; }
     .a1 { animation-delay: .1s; } .a2 { animation-delay: .35s; } .a3 { animation-delay: .6s; }
@@ -475,9 +475,9 @@ const achievementSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120
     </g>
     <g transform="translate(285 310)">
       <circle cx="0" cy="0" r="3.5" fill="#22D3EE"/>
-      <text class="ach-mono" y="28" font-size="11" letter-spacing="2" fill="#22D3EE">LEETCODE</text>
-      <text class="ach-serif" y="68" font-size="36" font-weight="700" fill="#FFFFFF">15+</text>
-      <text y="92" fill="#94A3B8">DSA problems solved</text>
+      <text class="ach-mono" y="28" font-size="11" letter-spacing="2" fill="#22D3EE">CERTIFICATIONS</text>
+      <text class="ach-serif" y="68" font-size="36" font-weight="700" fill="#FFFFFF">10</text>
+      <text y="92" fill="#94A3B8">Verified credentials</text>
     </g>
     <g transform="translate(525 310)">
       <circle cx="0" cy="0" r="3.5" fill="#22D3EE"/>
@@ -505,9 +505,12 @@ console.log("Achievements SVG written.");
 
 // 5. HELPER FOR PROJECT CARDS
 function makeProjectCard(num, tagsHeader, title, desc, builtText, stat1Num, stat1Label, stat2Num, stat2Label, stat3Num, stat3Label, chips, visualCode) {
+  let currX = 56;
   const chipSvgs = chips.map((c, i) => {
-    const x = 56 + i * 110;
-    return `<g class="p-chip" style="animation-delay:${(0.9 + i * 0.1).toFixed(2)}s"><rect x="${x}" y="314" width="${c.length * 8.5 + 26}" height="26" rx="13" fill="#131B38" stroke="#8B5CF6" stroke-opacity=".4"/><text class="p-mono" x="${x + (c.length * 8.5 + 26)/2}" y="331" text-anchor="middle" font-size="11.5" fill="#22D3EE">${c}</text></g>`;
+    const w = +(c.length * 7.4 + 26).toFixed(1);
+    const x = +currX.toFixed(1);
+    currX += w + 10;
+    return `<g class="p-chip" style="animation-delay:${(0.9 + i * 0.08).toFixed(2)}s"><rect x="${x}" y="314" width="${w}" height="26" rx="13.0" fill="#131B38" stroke="#8B5CF6" stroke-opacity=".4"/><text class="p-mono" x="${(x + w / 2).toFixed(1)}" y="331" text-anchor="middle" font-size="11.5" fill="#22D3EE">${c}</text></g>`;
   }).join("");
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 370" width="1200" height="370" role="img" aria-labelledby="p-t">
@@ -522,13 +525,13 @@ function makeProjectCard(num, tagsHeader, title, desc, builtText, stat1Num, stat
     @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&amp;family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400;1,700&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400&amp;display=swap');
     .p-serif { font-family: 'Playfair Display', Georgia, 'Times New Roman', serif; }
     .p-mono { font-family: 'JetBrains Mono', 'Space Mono', ui-monospace, Menlo, Consolas, monospace; }
-    .p-sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .p-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
     .p-in { animation: p-in 1.2s cubic-bezier(.16,1,.3,1) both; }
     .p-d1 { animation-delay: .15s; } .p-d2 { animation-delay: .4s; }
     .p-chip { animation: p-chip .7s cubic-bezier(.34,1.56,.64,1) both; }
-    @keyframes p-chip { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @keyframes p-chip { from { opacity: 0; } to { opacity: 1; } }
     .p-draw { stroke-dasharray: 600; stroke-dashoffset: 600; animation: p-draw 2s cubic-bezier(.65,0,.35,1) .5s forwards; }
-    @keyframes p-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    @keyframes p-in { from { opacity: 0; } to { opacity: 1; } }
     @keyframes p-draw { to { stroke-dashoffset: 0; } }
     @media (prefers-reduced-motion: reduce) { .p-in, .p-chip { animation: none; } .p-draw { animation: none; stroke-dashoffset: 0; } }
   </style>
@@ -547,9 +550,11 @@ function makeProjectCard(num, tagsHeader, title, desc, builtText, stat1Num, stat
       <g transform="translate(465 256)"><text class="p-serif" font-size="30" font-weight="700" fill="#8B5CF6">${stat3Num}</text><text class="p-sans" y="24" font-size="12.5" fill="#94A3B8">${stat3Label}</text></g>
       ${chipSvgs}
     </g>
-    <!-- Right side visual representation -->
-    <g class="p-in p-d2" transform="translate(800 60)">
-      ${visualCode}
+    <!-- Right side visual representation permanently positioned at (800, 60) -->
+    <g transform="translate(800 60)">
+      <g class="p-in p-d2">
+        ${visualCode}
+      </g>
     </g>
   </g>
   <rect x=".5" y=".5" width="1199" height="369" rx="17.5" fill="none" stroke="#8B5CF6" stroke-opacity=".25"/>
@@ -581,7 +586,6 @@ fs.writeFileSync("assets/project-nyaya-sahayak.svg", makeProjectCard(
   ["React", "FastAPI", "Python", "ChromaDB", "Groq", "Tailwind"],
   nyayaVisual
 ));
-fs.writeFileSync("assets/project-webdev-sahayak.svg", fs.readFileSync("assets/project-nyaya-sahayak.svg"));
 
 // Project 2: Amazon Clone
 const amazonVisual = `
@@ -667,7 +671,6 @@ fs.writeFileSync("assets/project-webdev-progress.svg", makeProjectCard(
   ["HTML/CSS", "JavaScript", "Bootstrap", "Node.js", "Express"],
   webDevVisual
 ));
-fs.writeFileSync("assets/project-multitenant-saas-v2.svg", fs.readFileSync("assets/project-webdev-progress.svg"));
 console.log("Project SVGs written.");
 
 // 6. TECH CONSTELLATION SVG
@@ -680,8 +683,9 @@ const techSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" 
     <radialGradient id="tc-pulse"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#22D3EE" stop-opacity=".7"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></radialGradient>
   </defs>
   <style>
-    .tc-serif { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-    .tc-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    .tc-serif { font-family: 'Playfair Display', Georgia, 'Times New Roman', serif; }
+    .tc-mono { font-family: 'JetBrains Mono', 'Space Mono', ui-monospace, Menlo, Consolas, monospace; }
+    .tc-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
     .tc-panel { animation: tc-in 1.1s cubic-bezier(.16,1,.3,1) both; }
     .tc-web { stroke-dasharray: 1800; stroke-dashoffset: 1800; animation: tc-draw 3s cubic-bezier(.65,0,.35,1) 1s forwards; }
     @keyframes tc-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
@@ -705,7 +709,7 @@ const techSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" 
     <text class="tc-mono" x="0" y="24" font-size="11.5" font-weight="700" letter-spacing="2" fill="#22D3EE">01 · LANGUAGES</text>
     <text class="tc-serif" x="0" y="65" font-size="28" font-weight="700" fill="#FFFFFF">Python &amp; C/C++</text>
     <text class="tc-mono" x="0" y="100" font-size="14" fill="#CBD5E1">Python · JavaScript · C · C++</text>
-    <text font-family="sans-serif" x="0" y="130" font-size="13" fill="#94A3B8">Core algorithmic problem-solving &amp; web logic</text>
+    <text class="tc-sans" x="0" y="130" font-size="13" fill="#94A3B8">Core algorithmic problem-solving &amp; web logic</text>
   </g></g>
 
   <!-- Panel 2: Frontend (Top Mid) -->
@@ -713,7 +717,7 @@ const techSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" 
     <text class="tc-mono" x="0" y="24" font-size="11.5" font-weight="700" letter-spacing="2" fill="#8B5CF6">02 · FRONTEND</text>
     <text class="tc-serif" x="0" y="65" font-size="28" font-weight="700" fill="#FFFFFF">React &amp; Modern UI</text>
     <text class="tc-mono" x="0" y="100" font-size="14" fill="#CBD5E1">React · Next.js · Tailwind · HTML5 · CSS3</text>
-    <text font-family="sans-serif" x="0" y="130" font-size="13" fill="#94A3B8">Responsive component architectures &amp; styling</text>
+    <text class="tc-sans" x="0" y="130" font-size="13" fill="#94A3B8">Responsive component architectures &amp; styling</text>
   </g></g>
 
   <!-- Panel 3: Backend & APIs (Top Right) -->
@@ -721,7 +725,7 @@ const techSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" 
     <text class="tc-mono" x="0" y="24" font-size="11.5" font-weight="700" letter-spacing="2" fill="#22D3EE">03 · BACKEND &amp; APIS</text>
     <text class="tc-serif" x="0" y="65" font-size="28" font-weight="700" fill="#FFFFFF">Node.js &amp; FastAPI</text>
     <text class="tc-mono" x="0" y="100" font-size="14" fill="#CBD5E1">Node.js · Express · FastAPI · REST APIs</text>
-    <text font-family="sans-serif" x="0" y="130" font-size="13" fill="#94A3B8">High-performance asynchronous API services</text>
+    <text class="tc-sans" x="0" y="130" font-size="13" fill="#94A3B8">High-performance asynchronous API services</text>
   </g></g>
 
   <!-- Panel 4: AI / ML / Data (Bottom Left) -->
@@ -729,7 +733,7 @@ const techSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" 
     <text class="tc-mono" x="0" y="24" font-size="11.5" font-weight="700" letter-spacing="2" fill="#8B5CF6">04 · AI / ML &amp; DATA</text>
     <text class="tc-serif" x="0" y="65" font-size="28" font-weight="700" fill="#FFFFFF">Machine Learning</text>
     <text class="tc-mono" x="0" y="100" font-size="14" fill="#CBD5E1">NumPy · Pandas · Scikit-learn · GenAI</text>
-    <text font-family="sans-serif" x="0" y="130" font-size="13" fill="#94A3B8">Data modeling, statistical analysis &amp; RAG</text>
+    <text class="tc-sans" x="0" y="130" font-size="13" fill="#94A3B8">Data modeling, statistical analysis &amp; RAG</text>
   </g></g>
 
   <!-- Panel 5: Databases & Cloud (Bottom Mid) -->
@@ -737,7 +741,7 @@ const techSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" 
     <text class="tc-mono" x="0" y="24" font-size="11.5" font-weight="700" letter-spacing="2" fill="#22D3EE">05 · DATABASES &amp; CLOUD</text>
     <text class="tc-serif" x="0" y="65" font-size="28" font-weight="700" fill="#FFFFFF">SQL &amp; NoSQL</text>
     <text class="tc-mono" x="0" y="100" font-size="14" fill="#CBD5E1">MySQL · MongoDB · PostgreSQL</text>
-    <text font-family="sans-serif" x="0" y="130" font-size="13" fill="#94A3B8">Relational schema design &amp; document storage</text>
+    <text class="tc-sans" x="0" y="130" font-size="13" fill="#94A3B8">Relational schema design &amp; document storage</text>
   </g></g>
 
   <!-- Panel 6: Developer Tools (Bottom Right) -->
@@ -745,7 +749,7 @@ const techSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" 
     <text class="tc-mono" x="0" y="24" font-size="11.5" font-weight="700" letter-spacing="2" fill="#8B5CF6">06 · DEV TOOLS</text>
     <text class="tc-serif" x="0" y="65" font-size="28" font-weight="700" fill="#FFFFFF">Git &amp; Deployment</text>
     <text class="tc-mono" x="0" y="100" font-size="14" fill="#CBD5E1">Git · GitHub · VS Code · Vercel · Netlify</text>
-    <text font-family="sans-serif" x="0" y="130" font-size="13" fill="#94A3B8">Version control, automation &amp; live hosting</text>
+    <text class="tc-sans" x="0" y="130" font-size="13" fill="#94A3B8">Version control, automation &amp; live hosting</text>
   </g></g>
 </svg>`;
 
@@ -763,7 +767,7 @@ const certs = [
   { org: "IBM", name: "Make GenAI Work for You", date: "September 2026" },
   { org: "UPLYX", name: "Industrial Training in ML", date: "June 2026" },
   { org: "TIMES FOUNDATION", name: "Community Dev Project", date: "July 2026" },
-  { org: "TECH VEDA", name: "Effective Time Management", date: "October 2025" }
+  { org: "TECH VEDA", lines: ["Effective Time", "Management"], date: "October 2025" }
 ];
 
 const certTiles = certs.map((c, i) => {
@@ -772,6 +776,9 @@ const certTiles = certs.map((c, i) => {
   const x = 36 + col * 228;
   const y = 36 + row * 185;
   const strokeColor = i % 2 === 0 ? "#22D3EE" : "#8B5CF6";
+  const words = c.lines ? c.lines : [c.name.split(" ").slice(0, 3).join(" "), c.name.split(" ").slice(3).join(" ")].filter(Boolean);
+  const line1 = `<text class="ce-sans" x="18" y="78" font-size="13" font-weight="600" fill="#FFFFFF">${words[0]}</text>`;
+  const line2 = words[1] ? `\n      <text class="ce-sans" x="18" y="98" font-size="13" font-weight="600" fill="#CBD5E1">${words[1]}</text>` : "";
   return `
     <g class="ce-tile" style="animation-delay:${(0.1 + i * 0.08).toFixed(2)}s"><g transform="translate(${x} ${y})">
       <rect width="216" height="165" rx="14" fill="#060913" stroke="#8B5CF6" stroke-opacity=".25"/>
@@ -779,8 +786,7 @@ const certTiles = certs.map((c, i) => {
       <text class="ce-mono" x="18" y="32" font-size="11" font-weight="700" letter-spacing="2" fill="${strokeColor}">${c.org}</text>
       <circle cx="192" cy="28" r="3" fill="${strokeColor}"/>
       <line x1="18" y1="48" x2="198" y2="48" stroke="#8B5CF6" stroke-opacity=".2"/>
-      <text class="ce-sans" x="18" y="78" font-size="13" font-weight="600" fill="#FFFFFF">${c.name.split(" ").slice(0, 3).join(" ")}</text>
-      <text class="ce-sans" x="18" y="98" font-size="13" font-weight="600" fill="#CBD5E1">${c.name.split(" ").slice(3).join(" ")}</text>
+      ${line1}${line2}
       <text class="ce-mono" x="18" y="136" font-size="10.5" fill="#94A3B8">${c.date}</text>
     </g></g>
   `;
@@ -794,8 +800,8 @@ const certsSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420"
     <radialGradient id="ce-glow" cx="15%" cy="100%" r="70%"><stop offset="0" stop-color="#8B5CF6" stop-opacity=".4"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></radialGradient>
   </defs>
   <style>
-    .ce-serif { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-    .ce-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    .ce-serif { font-family: 'Playfair Display', Georgia, 'Times New Roman', serif; }
+    .ce-mono { font-family: 'JetBrains Mono', 'Space Mono', ui-monospace, Menlo, Consolas, monospace; }
     .ce-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
     .ce-tile { animation: ce-in 1s cubic-bezier(.34,1.3,.64,1) both; }
     @keyframes ce-in { from { opacity: 0; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: none; } }

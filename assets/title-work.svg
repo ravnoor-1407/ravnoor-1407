@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" width="1200" height="120" role="img" aria-label="03 Selected work: Products, not assignments..">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" width="1200" height="120" role="img" aria-label="03 Selected work: Shipped apps &amp; learning logs.">
   <defs>
     <linearGradient id="t-line" gradientUnits="userSpaceOnUse" x1="40" y1="0" x2="1160" y2="0">
       <stop offset="0" stop-color="#22D3EE"/><stop offset=".6" stop-color="#8B5CF6"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/>
@@ -26,7 +26,7 @@
     <text class="t-mono" x="40" y="34" font-size="12" font-weight="700" letter-spacing="3" fill="#8B5CF6"><tspan fill="#22D3EE">03</tspan>   SELECTED WORK</text>
   </g>
   <g class="t-in t-d2">
-    <text class="t-serif" x="38" y="84" font-size="44" font-weight="600" letter-spacing="-1" fill="#FFFFFF">Products, not <tspan font-style="italic" fill="url(#t-sheen)">assignments.</tspan></text>
+    <text class="t-serif" x="38" y="84" font-size="44" font-weight="600" letter-spacing="-1" fill="#FFFFFF">Shipped apps &amp; <tspan font-style="italic" fill="url(#t-sheen)">learning logs.</tspan></text>
   </g>
   <g class="t-in t-d3">
     <text class="t-mono" x="1160" y="34" text-anchor="end" font-size="10.5" letter-spacing="2.4" fill="#94A3B8">FEATURED SYSTEMS</text>

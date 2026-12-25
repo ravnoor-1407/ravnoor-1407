@@ -3,19 +3,26 @@
 </a>
 
 <p align="center">
-  <a href="https://ravnoor-portfolio.vercel.app/"><img src="https://img.shields.io/badge/Portfolio-ravnoor--portfolio.vercel.app-8B5CF6?style=for-the-badge&labelColor=0B1020&logoColor=22D3EE&logo=vercel" alt="Portfolio website"></a>
-  <a href="https://www.linkedin.com/in/ravnoor-kaur-rk2007/"><img src="https://img.shields.io/badge/LinkedIn-ravnoor--kaur-8B5CF6?style=for-the-badge&labelColor=0B1020&logoColor=22D3EE&logo=linkedin" alt="LinkedIn profile"></a>
-  <a href="https://github.com/ravnoor-1407"><img src="https://img.shields.io/badge/GitHub-ravnoor--1407-8B5CF6?style=for-the-badge&labelColor=0B1020&logoColor=22D3EE&logo=github" alt="GitHub profile"></a>
-  <a href="mailto:shineravnoor.2007@gmail.com"><img src="https://img.shields.io/badge/Email-shineravnoor.2007@gmail.com-8B5CF6?style=for-the-badge&labelColor=0B1020&logoColor=22D3EE&logo=gmail" alt="Email shineravnoor.2007@gmail.com"></a>
+  <img src="https://img.shields.io/badge/Status-Open_to_Internships-22D3EE?style=flat-square&labelColor=0B1020" alt="Open to internships">
+  <a href="https://ravnoor-portfolio.vercel.app/"><img src="https://img.shields.io/badge/Portfolio-Live_Site-8B5CF6?style=flat-square&labelColor=0B1020&logoColor=22D3EE&logo=vercel" alt="Portfolio website"></a>
+  <a href="https://ravnoor-portfolio.vercel.app/resume.html"><img src="https://img.shields.io/badge/Resume-View_Online-8B5CF6?style=flat-square&labelColor=0B1020&logoColor=22D3EE&logo=readthedocs" alt="Online resume"></a>
 </p>
+
+<details>
+  <summary><strong>Quick text overview (mobile &amp; screen-reader friendly)</strong></summary>
+  <br>
+  <strong>Ravnoor Kaur</strong> — Aspiring Software Developer · B.Tech CSE (AI &amp; ML) at Lovely Professional University (CGPA 8.44).<br>
+  Former Community Development Intern at Times of India and AI/ML Intern at Uplyx Solutions.
+  Building full-stack web apps and AI/ML tools with Python, FastAPI, React, Next.js, Node.js, and Scikit-learn.
+</details>
 
 <img src="assets/title-about.svg" width="100%" alt="01 About — Hello, I'm Ravnoor.">
 <img src="assets/about-intro.svg" width="100%" alt="About: Aspiring Software Developer. B.Tech in CSE (AI &amp; ML) at Lovely Professional University, CGPA 8.44. Community Development Intern at Times of India and AI/ML Intern at Uplyx Solutions. Shipped Nyaya Sahayak, Amazon Clone, CodeCaffeine and WebDev Progress Log.">
 
 <img src="assets/title-recognition.svg" width="100%" alt="02 Recognition — Hackathons &amp; Academics.">
-<img src="assets/achievement-motif-v2.svg" width="100%" alt="Code-E-Haunt 3.0 National Hackathon; Times of India Community Development Internship; CGPA 8.44; LeetCode 15+ problems; Class XII 82%; Class X 91%.">
+<img src="assets/achievement-motif-v2.svg" width="100%" alt="Code-E-Haunt 3.0 National Hackathon; Times of India Community Development Internship; CGPA 8.44; 10 Verified Certifications; Class XII 82%; Class X 91%; 2 Internships.">
 
-<img src="assets/title-work.svg" width="100%" alt="03 Selected work — Products, not assignments.">
+<img src="assets/title-work.svg" width="100%" alt="03 Selected work — Shipped apps &amp; learning logs.">
 
 <!-- Project 1: Nyaya Sahayak -->
 <a href="https://github.com/ravnoor-1407/Nyaya-Sahayak-Legal-AI-Assistant"><img src="assets/project-nyaya-sahayak.svg" width="100%" alt="Nyaya Sahayak: AI-powered legal assistance platform designed to simplify access to legal information and help users understand legal concepts through an interactive interface. React, Vite, Tailwind CSS, FastAPI, ChromaDB, Gemini, Groq."></a>
@@ -43,7 +50,25 @@
 <img src="assets/contribution-snake.svg" width="100%" alt="Animated GitHub contribution grid. Re-rendered daily via GitHub Actions.">
 
 <img src="assets/title-certifications.svg" width="100%" alt="06 Certifications — 10 Verified credentials.">
-<a href="https://ravnoor-portfolio.vercel.app/"><img src="assets/certifications.svg" width="100%" alt="Certifications: Infosys Introduction to AI; Cisco C++ Essentials 1 and Python Essentials 1; Coursera Python for Data Science, AI &amp; Development; IBM Artificial Intelligence Fundamentals, Generative AI in Action, Make a Generative AI Work for You; Uplyx Solutions Industrial Program in Machine Learning; Times Foundation Community Development Project Intern; Tech Veda Effective Time Management."></a>
+<a href="https://ravnoor-portfolio.vercel.app/"><img src="assets/certifications.svg" width="100%" alt="Certifications: Infosys Introduction to AI; Cisco C++ Essentials 1 and Python Essentials 1; Coursera Python for Data Science, AI &amp; Development; IBM Artificial Intelligence Fundamentals, Generative AI in Action, Make Generative AI Work for You; Uplyx Solutions Industrial Program in Machine Learning; Times Foundation Community Development Project Intern; Tech Veda Effective Time Management."></a>
+
+<details>
+  <summary><strong>View full credentials list (10)</strong></summary>
+
+| Credential | Issuer | Date |
+| :--- | :--- | :--- |
+| Introduction to Artificial Intelligence | Infosys Springboard | March 2026 |
+| C++ Essentials 1 | Cisco Networking Academy | February 2026 |
+| Python Essentials 1 | Cisco Networking Academy | January 2026 |
+| Python for Data Science, AI &amp; Development | Coursera | January 2026 |
+| Artificial Intelligence Fundamentals | IBM | September 2026 |
+| Generative AI in Action | IBM | September 2026 |
+| Make Generative AI Work for You | IBM | September 2026 |
+| Industrial Program Training in Machine Learning | Uplyx Solutions | June 2026 |
+| Community Development Project Intern | The Times Foundation | July 2026 |
+| Effective Time Management | Tech Veda | October 2025 |
+
+</details>
 
 <img src="assets/title-connect.svg" width="100%" alt="07 Connect — Let's build something impactful.">
 

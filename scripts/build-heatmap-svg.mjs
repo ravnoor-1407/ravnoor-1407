@@ -275,3 +275,33 @@ const out = path.resolve(OUTPUT);
 fs.mkdirSync(path.dirname(out), { recursive: true });
 fs.writeFileSync(out, svg, "utf8");
 console.log(`Wrote ${OUTPUT}: ${days.length} days, ${total} contributions (snapshot ${fetched}).`);
+
+// Keep companion profile SVGs in sync when rendering the default profile asset.
+if (OUTPUT === "assets/contribution-snake.svg") {
+  const commitsTitlePath = path.resolve("assets/title-commits.svg");
+  if (fs.existsSync(commitsTitlePath)) {
+    const titleSvg = fs.readFileSync(commitsTitlePath, "utf8");
+    const updatedTitle = titleSvg.replace(
+      /[\d,]+\+\s+CONTRIBUTIONS\s*·\s*GITHUB/,
+      `${total.toLocaleString("en-US")}+ CONTRIBUTIONS · GITHUB`
+    );
+    if (updatedTitle !== titleSvg) {
+      fs.writeFileSync(commitsTitlePath, updatedTitle, "utf8");
+      console.log(`Synced assets/title-commits.svg → ${total.toLocaleString("en-US")}+ CONTRIBUTIONS · GITHUB`);
+    }
+  }
+
+  const footerPath = path.resolve("assets/footer-signature-v2.svg");
+  if (fs.existsSync(footerPath)) {
+    const footerSvg = fs.readFileSync(footerPath, "utf8");
+    const snapshotYear = String(last.getUTCFullYear());
+    const updatedFooter = footerSvg.replace(
+      /(<text[^>]*>)\d{4}(<\/text>)/,
+      `$1${snapshotYear}$2`
+    );
+    if (updatedFooter !== footerSvg) {
+      fs.writeFileSync(footerPath, updatedFooter, "utf8");
+      console.log(`Synced assets/footer-signature-v2.svg → ${snapshotYear}`);
+    }
+  }
+}

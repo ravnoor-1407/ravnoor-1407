@@ -5,11 +5,7 @@ on:
     branches: [main]
     paths:
       - "site/**"
-      - "scripts/fetch-contributions.mjs"
       - ".github/workflows/pages.yml"
-  schedule:
-    # Refresh the contribution heatmap once a day (06:00 UTC)
-    - cron: "0 6 * * *"
   workflow_dispatch: {}
 
 permissions:
@@ -26,17 +22,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-
-      # Refreshes site/data/contributions.json from the public contribution
-      # calendar. If the fetch fails, the committed snapshot is kept.
-      - name: Refresh contribution data
-        env:
-          GH_USERNAME: ${{ github.repository_owner }}
-        run: node scripts/fetch-contributions.mjs
 
       - uses: actions/configure-pages@v5
 

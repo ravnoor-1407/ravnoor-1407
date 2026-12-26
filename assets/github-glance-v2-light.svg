@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 250" width="1200" height="250" role="img" aria-labelledby="gg-light-t gg-light-d">
   <title id="gg-light-t">GitHub at a glance for @ravnoor-1407</title>
-  <desc id="gg-light-d">6 public repos, 1 star, 6 followers, latest active repo Nyaya-Sahayak-Legal-AI-Assistant.</desc>
+  <desc id="gg-light-d">6 public repos, 1 star, 6 followers, latest active project Nyra: A legal AI assistant.</desc>
   <defs>
     <linearGradient id="gg-light-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FAF8FF"/><stop offset="1" stop-color="#F3EFFE"/></linearGradient>
     <radialGradient id="gg-light-glow" cx="12%" cy="50%" r="55%"><stop offset="0" stop-color="#DDD6FE" stop-opacity=".58"/><stop offset="1" stop-color="#DDD6FE" stop-opacity="0"/></radialGradient>
@@ -14,14 +14,15 @@
   </style>
   <rect width="1200" height="250" rx="22" fill="url(#gg-light-bg)"/>
   <rect width="1200" height="250" rx="22" fill="url(#gg-light-glow)"/>
-  <rect x=".5" y=".5" width="1199" height="249" rx="21.5" fill="none" stroke="#0891B2" stroke-opacity=".30"/>
+  <rect x=".5" y=".5" width="1199" height="249" rx="21.5" fill="none" stroke="#6D28D9" stroke-opacity=".32"/>
 
-  <g transform="translate(38 56)">
+  <g transform="translate(38 52)">
     <circle class="gg-pulse" cx="6" cy="4" r="5" fill="#15803D"/>
     <text class="gg-mono" x="20" y="9" font-size="14" font-weight="600" letter-spacing="2" fill="#6D28D9">CURRENTLY BUILDING</text>
-    <text class="gg-disp" x="0" y="62" font-size="27" font-weight="600" fill="#0F172A">Nyaya-Sahayak-Legal…</text>
-    <text class="gg-mono" x="0" y="98" font-size="13.5" fill="#334155">Updated 25 Dec 2026 · JavaScript</text>
-    <text class="gg-mono" x="0" y="130" font-size="13" font-weight="600" fill="#0E7490">native live stats · no 3rd-party API</text>
+    <text class="gg-disp" x="0" y="56" font-size="34" font-weight="600" fill="#0F172A">Nyra:</text>
+    <text class="gg-disp" x="0" y="92" font-size="27" font-style="italic" font-weight="500" fill="#0E7490">A legal AI assistant</text>
+    <text class="gg-mono" x="0" y="128" font-size="13.5" fill="#334155">Updated 25 Dec 2026 · JavaScript</text>
+    <text class="gg-mono" x="0" y="156" font-size="13" font-weight="600" fill="#0E7490">native live stats · no 3rd-party API</text>
   </g>
 
   <line x1="398" y1="36" x2="398" y2="214" stroke="#0891B2" stroke-opacity=".22"/>

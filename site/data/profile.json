@@ -11,6 +11,9 @@
   "email": "shineravnoor.2007@gmail.com",
   "tagline": "Building grounded AI assistants and clean, fast full-stack web applications.",
   "principle": "practical problem-solving · grounded AI · clean full-stack UI",
+  "repoDisplayNames": {
+    "Nyaya-Sahayak-Legal-AI-Assistant": ["Nyra:", "A legal AI assistant"]
+  },
   "links": {
     "portfolio": "https://ravnoor-portfolio.vercel.app/",
     "resume": "https://ravnoor-portfolio.vercel.app/resume.html",

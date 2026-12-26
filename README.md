@@ -106,15 +106,15 @@
   <img src="assets/title-commits.svg" width="100%" alt="05 Commit log — A year of building.">
 </picture>
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/contribution-snake-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/contribution-snake.svg">
-  <img src="assets/contribution-snake.svg" width="100%" alt="Dark green animated contribution heatmap with smart-paced snake for @ravnoor-1407.">
+  <source media="(prefers-color-scheme: light)" srcset="assets/contribution-snake-purple-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/contribution-snake-purple.svg">
+  <img src="assets/contribution-snake-purple.svg" width="100%" alt="Purple contribution heatmap with dark green dots and animated green snake for @ravnoor-1407.">
 </picture>
 <a href="https://github.com/ravnoor-1407?tab=repositories">
   <picture>
-    <source media="(prefers-color-scheme: light)" srcset="assets/github-glance-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/github-glance.svg">
-    <img src="assets/github-glance.svg" width="100%" alt="GitHub at a glance: live currently building repo, public repos, stars, followers, active days, and top languages.">
+    <source media="(prefers-color-scheme: light)" srcset="assets/github-glance-v2-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/github-glance-v2.svg">
+    <img src="assets/github-glance-v2.svg" width="100%" alt="GitHub at a glance: Currently building Nyra: A legal AI assistant, public repos, stars, followers, active days, and top languages.">
   </picture>
 </a>
 

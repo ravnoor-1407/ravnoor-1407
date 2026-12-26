@@ -14,8 +14,8 @@ import fs from "node:fs";
 import path from "node:path";
 
 const INPUT = process.env.INPUT_PATH || "site/data/contributions.json";
-const OUT_DARK = process.env.OUTPUT_PATH || "assets/contribution-snake.svg";
-const OUT_LIGHT = process.env.OUTPUT_LIGHT_PATH || "assets/contribution-snake-light.svg";
+const OUT_DARK = process.env.OUTPUT_PATH || "assets/contribution-snake-purple.svg";
+const OUT_LIGHT = process.env.OUTPUT_LIGHT_PATH || "assets/contribution-snake-purple-light.svg";
 
 const W = 1200;
 const H = 446;

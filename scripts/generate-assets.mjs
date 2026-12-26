@@ -840,7 +840,14 @@ function buildGithubGlance(tName) {
     })
     .join("");
 
-  const latestName = latestShort ? (latestShort.length > 21 ? latestShort.slice(0, 19).replace(/[-_\s]+$/, "") + "…" : latestShort) : "Active on GitHub";
+  const displayPair = (latestShort && profile.repoDisplayNames?.[latestShort]) || null;
+  const fallbackName = latestShort ? (latestShort.length > 22 ? latestShort.slice(0, 20).replace(/[-_\s]+$/, "") + "…" : latestShort) : "Active on GitHub";
+  const titleLinesSvg = displayPair
+    ? `<text class="gg-disp" x="0" y="56" font-size="34" font-weight="600" fill="${C.ivory}">${esc(displayPair[0])}</text>
+    <text class="gg-disp" x="0" y="92" font-size="27" font-style="italic" font-weight="500" fill="${C.cyanSoft}">${esc(displayPair[1])}</text>`
+    : `<text class="gg-disp" x="0" y="64" font-size="27" font-weight="600" fill="${C.ivory}">${esc(fallbackName)}</text>`;
+  const metaY = displayPair ? 128 : 104;
+  const subY = displayPair ? 156 : 134;
   const latestMeta = gh.latestRepo?.pushedAt
     ? `Updated ${fmtDate(gh.latestRepo.pushedAt)}${gh.latestRepo.language ? ` · ${gh.latestRepo.language}` : ""}`
     : "Live snapshot via GitHub Actions";
@@ -865,7 +872,7 @@ function buildGithubGlance(tName) {
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 250" width="1200" height="250" role="img" aria-labelledby="${uid}-t ${uid}-d">
   <title id="${uid}-t">GitHub at a glance for @${esc(profile.github)}</title>
-  <desc id="${uid}-d">${gh.publicRepos} public repos, ${gh.totalStars} ${starWord}, ${gh.followers} followers, latest active repo ${esc(latestShort)}.</desc>
+  <desc id="${uid}-d">${gh.publicRepos} public repos, ${gh.totalStars} ${starWord}, ${gh.followers} followers, latest active project ${esc(displayPair ? displayPair.join(" ") : latestShort)}.</desc>
   <defs>
     <linearGradient id="${uid}-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${tName === "dark" ? "#120E28" : "#FAF8FF"}"/><stop offset="1" stop-color="${tName === "dark" ? "#070512" : "#F3EFFE"}"/></linearGradient>
     <radialGradient id="${uid}-glow" cx="12%" cy="50%" r="55%"><stop offset="0" stop-color="${tName === "dark" ? "#5B21B6" : "#DDD6FE"}" stop-opacity=".58"/><stop offset="1" stop-color="${tName === "dark" ? "#5B21B6" : "#DDD6FE"}" stop-opacity="0"/></radialGradient>
@@ -879,14 +886,14 @@ function buildGithubGlance(tName) {
   </style>
   <rect width="1200" height="250" rx="22" fill="url(#${uid}-bg)"/>
   <rect width="1200" height="250" rx="22" fill="url(#${uid}-glow)"/>
-  <rect x=".5" y=".5" width="1199" height="249" rx="21.5" fill="none" stroke="${C.cyan}" stroke-opacity="${C.borderOp}"/>
+  <rect x=".5" y=".5" width="1199" height="249" rx="21.5" fill="none" stroke="${C.violet}" stroke-opacity=".32"/>
 
-  <g transform="translate(38 56)">
+  <g transform="translate(38 52)">
     <circle class="gg-pulse" cx="6" cy="4" r="5" fill="${C.green}"/>
     <text class="gg-mono" x="20" y="9" font-size="14" font-weight="600" letter-spacing="2" fill="${C.violet}">CURRENTLY BUILDING</text>
-    <text class="gg-disp" x="0" y="62" font-size="27" font-weight="600" fill="${C.ivory}">${esc(latestName)}</text>
-    <text class="gg-mono" x="0" y="98" font-size="13.5" fill="${C.muted}">${esc(latestMeta)}</text>
-    <text class="gg-mono" x="0" y="130" font-size="13" font-weight="600" fill="${C.cyanSoft}">native live stats · no 3rd-party API</text>
+    ${titleLinesSvg}
+    <text class="gg-mono" x="0" y="${metaY}" font-size="13.5" fill="${C.muted}">${esc(latestMeta)}</text>
+    <text class="gg-mono" x="0" y="${subY}" font-size="13" font-weight="600" fill="${C.cyanSoft}">native live stats · no 3rd-party API</text>
   </g>
 
   <line x1="398" y1="36" x2="398" y2="214" stroke="${C.cyan}" stroke-opacity=".22"/>
@@ -1088,7 +1095,7 @@ for (const theme of ["dark", "light"]) {
     write(`project-${p.slug}`, theme, buildProjectCard(p, theme)); count++;
   }
   write("tech-constellation-v2", theme, buildTechConstellation(theme)); count++;
-  write("github-glance", theme, buildGithubGlance(theme)); count++;
+  write("github-glance-v2", theme, buildGithubGlance(theme)); count++;
   write("certifications", theme, buildCertifications(theme)); count++;
   write("connect-card", theme, buildConnectCard(theme)); count++;
   write("footer-signature-v2", theme, buildFooter(theme)); count++;

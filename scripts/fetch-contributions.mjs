@@ -78,7 +78,12 @@ async function main() {
       days = await viaPublicCalendar();
       method = "public GitHub contribution calendar";
     } catch (err2) {
-      console.warn(`Could not refresh contributions (${err2.message}); keeping existing snapshot.`);
+      const msg = `Could not refresh contributions (${err2.message}); keeping existing snapshot.`;
+      if (process.env.GITHUB_ACTIONS) {
+        console.log(`::warning::${msg}`);
+      } else {
+        console.warn(msg);
+      }
       return;
     }
   }

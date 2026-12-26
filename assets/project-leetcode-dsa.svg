@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 370" width="1200" height="370" role="img" aria-labelledby="p4-t">
+  <title id="p4-t">LeetCode DSA Solutions: Curated C++ solutions auto-synced via LeetHub with clean problem breakdowns.</title>
+  <defs>
+    <linearGradient id="p4-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B1020"/><stop offset="1" stop-color="#050814"/>
+    </linearGradient>
+    <radialGradient id="p4-glow" cx="82%" cy="30%" r="55%">
+      <stop offset="0" stop-color="#4C1D95" stop-opacity=".72"/><stop offset="1" stop-color="#4C1D95" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="p4-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="#22D3EE" stroke-opacity=".07"/>
+    </pattern>
+    <filter id="p4-glowf" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="p4-clip"><rect width="1200" height="370" rx="18"/></clipPath>
+    <linearGradient id="p4-trace" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F8FAFC"/><stop offset=".45" stop-color="#22D3EE"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .p4-serif { font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif; }
+    .p4-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    .p4-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .p4-in { animation: p4-in 1.1s cubic-bezier(.16,1,.3,1) both; }
+    .p4-d1 { animation-delay: .12s; } .p4-d2 { animation-delay: .36s; }
+    .p4-chip { animation: p4-chip .65s cubic-bezier(.34,1.56,.64,1) both; }
+    .p4-draw { stroke-dasharray: 640; stroke-dashoffset: 640; animation: p4-draw 1.8s cubic-bezier(.65,0,.35,1) .45s forwards; }
+    .p4-trace { stroke-dasharray: 564 3136; stroke-dashoffset: 3700; animation: p4-trace 7s linear infinite; }
+    @keyframes p4-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    @keyframes p4-chip { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @keyframes p4-draw { to { stroke-dashoffset: 0; } }
+    @keyframes p4-trace { to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .p4-in, .p4-chip { animation: none; }
+      .p4-draw { animation: none; stroke-dashoffset: 0; }
+      .p4-trace, .p4-motion { display: none; }
+    }
+  </style>
+  <g clip-path="url(#p4-clip)">
+    <rect width="1200" height="370" fill="url(#p4-bg)"/>
+    <rect x="720" width="480" height="370" fill="url(#p4-grid)"/>
+    <rect width="1200" height="370" fill="url(#p4-glow)"/>
+    <g class="p4-in p4-d1">
+      <text class="p4-mono" x="56" y="60" font-size="12" letter-spacing="2.6" fill="#22D3EE">04 · C++ · ALGORITHMS · AUTO-SYNCED</text>
+      <text class="p4-serif" x="54" y="122" font-size="50" font-weight="300" letter-spacing="-1.4" fill="#F8FAFC">LeetCode DSA Solutions</text>
+      <text class="p4-sans" x="56" y="162" font-size="16.5" fill="#94A3B8">Curated C++ solutions auto-synced via LeetHub with clean problem breakdowns.</text>
+      <text class="p4-mono" x="56" y="196" font-size="12" fill="#67E8F9"><tspan fill="#8B5CF6">BUILT ›</tspan> arrays, linked lists, trees, binary search, stacks &amp; histograms</text>
+      <line class="p4-draw" x1="56" y1="222" x2="680" y2="222" stroke="#22D3EE" stroke-opacity=".28"/>
+    <g transform="translate(56 266)"><text class="p4-serif" font-size="34" font-weight="300" fill="#F8FAFC">19</text><text class="p4-sans" y="24" font-size="12.5" fill="#94A3B8">total problems solved</text></g>
+    <g transform="translate(261 266)"><text class="p4-serif" font-size="34" font-weight="300" fill="#F8FAFC">11</text><text class="p4-sans" y="24" font-size="12.5" fill="#94A3B8">Easy problems</text></g>
+    <g transform="translate(466 266)"><text class="p4-serif" font-size="34" font-weight="300" fill="#F8FAFC">8</text><text class="p4-sans" y="24" font-size="12.5" fill="#94A3B8">Medium &amp; Hard</text></g>
+      
+      <g transform="translate(56 296)">
+        <rect x="0" y="0" width="205" height="8" rx="4" fill="#22C55E"/><rect x="208" y="0" width="130" height="8" rx="4" fill="#F59E0B"/><rect x="341" y="0" width="19" height="8" rx="4" fill="#F43F5E"/>
+        <text class="p4-mono" x="374" y="8" font-size="11.5" fill="#94A3B8">11E · 7M · 1H</text>
+      </g>
+      <g class="p4-chip" style="animation-delay:0.95s"><rect x="56" y="320" width="51" height="26" rx="13" fill="#10162F" stroke="#22D3EE" stroke-opacity=".36"/><text class="p4-mono" x="81.5" y="337" text-anchor="middle" font-size="11.5" fill="#67E8F9">C++</text></g><g class="p4-chip" style="animation-delay:1.05s"><rect x="115" y="320" width="139" height="26" rx="13" fill="#10162F" stroke="#22D3EE" stroke-opacity=".36"/><text class="p4-mono" x="184.5" y="337" text-anchor="middle" font-size="11.5" fill="#67E8F9">Data Structures</text></g><g class="p4-chip" style="animation-delay:1.15s"><rect x="262" y="320" width="102" height="26" rx="13" fill="#10162F" stroke="#22D3EE" stroke-opacity=".36"/><text class="p4-mono" x="313" y="337" text-anchor="middle" font-size="11.5" fill="#67E8F9">Algorithms</text></g><g class="p4-chip" style="animation-delay:1.25s"><rect x="372" y="320" width="80" height="26" rx="13" fill="#10162F" stroke="#22D3EE" stroke-opacity=".36"/><text class="p4-mono" x="412" y="337" text-anchor="middle" font-size="11.5" fill="#67E8F9">LeetHub</text></g>
+    </g>
+    <g class="p4-in p4-d2"><g transform="translate(828 74)">
+      <rect width="308" height="222" rx="14" fill="#0B1020" stroke="#22D3EE" stroke-opacity=".35"/>
+      <!-- Stylized binary tree / histogram motif -->
+      <g stroke="#8B5CF6" stroke-opacity=".48" stroke-width="1.5">
+        <line x1="154" y1="54" x2="96" y2="108"/>
+        <line x1="154" y1="54" x2="212" y2="108"/>
+        <line x1="96" y1="108" x2="62" y2="162"/>
+        <line x1="96" y1="108" x2="130" y2="162"/>
+        <line x1="212" y1="108" x2="178" y2="162"/>
+        <line x1="212" y1="108" x2="246" y2="162"/>
+      </g>
+      <circle cx="154" cy="54" r="14" fill="#10162F" stroke="#22D3EE" stroke-width="1.8"/>
+      <text class="p4-mono" x="154" y="58" text-anchor="middle" font-size="11" fill="#F8FAFC">O</text>
+      <circle cx="96" cy="108" r="12" fill="#10162F" stroke="#22C55E" stroke-width="1.6"/>
+      <circle cx="212" cy="108" r="12" fill="#10162F" stroke="#F59E0B" stroke-width="1.6"/>
+      <circle cx="62" cy="162" r="10" fill="#10162F" stroke="#22C55E" stroke-width="1.4"/>
+      <circle cx="130" cy="162" r="10" fill="#10162F" stroke="#22C55E" stroke-width="1.4"/>
+      <circle cx="178" cy="162" r="10" fill="#10162F" stroke="#F59E0B" stroke-width="1.4"/>
+      <circle cx="246" cy="162" r="10" fill="#10162F" stroke="#F43F5E" stroke-width="1.6" filter="url(#p4-glowf)"/>
+      <text class="p4-mono" x="154" y="198" text-anchor="middle" font-size="11" letter-spacing="1.4" fill="#94A3B8">AUTO-SYNCED · LEETHUB · C++</text>
+    </g></g>
+    <rect x=".5" y=".5" width="1199" height="369" rx="17.5" fill="none" stroke="#22D3EE" stroke-opacity=".22"/>
+    <rect class="p4-trace" x=".5" y=".5" width="1199" height="369" rx="17.5" fill="none" stroke="url(#p4-trace)" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+</svg>

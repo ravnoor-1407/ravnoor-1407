@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" width="1200" height="430" role="img" aria-labelledby="ach-title ach-desc">
+  <title id="ach-title">Recognition &amp; Experience</title>
+  <desc id="ach-desc">Code-E-Haunt 3.0 National-Level Inter-University Hackathon (CodingBlocks LPU, March 2026). Times of India Community Development Intern (Jun 2025 – Jul 2026): 250+ students across 2 government schools. Uplyx Solutions AI/ML Intern (Jun 2026). CGPA 8.44, Class XII 82%, Class X 91%, 19 LeetCode C++ solutions, 10 certifications.</desc>
+
+  <defs>
+    <linearGradient id="ach-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0B1020"/><stop offset="1" stop-color="#050814"/>
+    </linearGradient>
+    <radialGradient id="ach-glow-a" cx="85%" cy="0%" r="90%">
+      <stop offset="0" stop-color="#4C1D95" stop-opacity=".85"/><stop offset="1" stop-color="#4C1D95" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ach-glow-b" cx="90%" cy="0%" r="90%">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity=".28"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ach-hair" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8B5CF6" stop-opacity="0"/><stop offset=".4" stop-color="#8B5CF6"/><stop offset=".6" stop-color="#22D3EE"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ach-outline" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#67E8F9" stop-opacity=".42"/><stop offset="1" stop-color="#67E8F9" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ach-sheen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F8FAFC" stop-opacity="0"/><stop offset=".5" stop-color="#F8FAFC" stop-opacity=".08"/><stop offset="1" stop-color="#F8FAFC" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="ach-clip-a"><rect x="0" y="0" width="700" height="250" rx="16"/></clipPath>
+    <clipPath id="ach-clip-b"><rect x="0" y="0" width="476" height="250" rx="16"/></clipPath>
+    <linearGradient id="ach-trace" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F8FAFC"/><stop offset=".45" stop-color="#22D3EE"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    .ach-serif { font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif; }
+    .ach-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    .ach-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .ach-in { animation: ach-in 1.1s cubic-bezier(.16,1,.3,1) both; }
+    .a1 { animation-delay: .1s; } .a2 { animation-delay: .32s; } .a3 { animation-delay: .55s; }
+    .ach-draw { stroke-dasharray: 1200; stroke-dashoffset: 1200; animation: ach-draw 2.4s cubic-bezier(.65,0,.35,1) .7s forwards; }
+    .ach-trace-a { stroke-dasharray: 340 1900; stroke-dashoffset: 2240; animation: ach-trace-a 6s linear infinite; }
+    .ach-trace-b { stroke-dasharray: 260 1452; stroke-dashoffset: 1712; animation: ach-trace-b 6s linear -3s infinite; }
+    @keyframes ach-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    @keyframes ach-draw { to { stroke-dashoffset: 0; } }
+    @keyframes ach-trace-a { to { stroke-dashoffset: 0; } }
+    @keyframes ach-trace-b { to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .ach-in { animation: none; }
+      .ach-draw { animation: none; stroke-dashoffset: 0; }
+      .ach-trace-a, .ach-trace-b { display: none; }
+    }
+  </style>
+
+  <rect width="1200" height="430" rx="20" fill="url(#ach-bg)"/>
+  <rect x=".5" y=".5" width="1199" height="429" rx="19.5" fill="none" stroke="#22D3EE" stroke-opacity=".18"/>
+
+  <!-- Card A: Times of India Community Dev Internship -->
+  <g class="ach-in a1"><g transform="translate(24 24)">
+    <g clip-path="url(#ach-clip-a)">
+      <rect width="700" height="250" fill="#0B1020"/>
+      <rect width="700" height="250" fill="url(#ach-glow-a)"/>
+      <text class="ach-serif" x="680" y="124" text-anchor="end" font-size="136" font-weight="300" letter-spacing="-6" fill="url(#ach-outline)">250+</text>
+      <rect x="-300" y="0" width="260" height="250" fill="url(#ach-sheen)" transform="skewX(-18)">
+        <animate attributeName="x" values="-300;900;900" keyTimes="0;.35;1" dur="9s" begin="2s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+    <rect x=".5" y=".5" width="699" height="249" rx="15.5" fill="none" stroke="#8B5CF6" stroke-opacity=".4"/>
+    <rect class="ach-trace-a" x=".5" y=".5" width="699" height="249" rx="15.5" fill="none" stroke="url(#ach-trace)" stroke-width="1.8" stroke-linecap="round"/>
+    <rect x="40" y="0" width="300" height="1" fill="url(#ach-hair)"/>
+    <text class="ach-mono" x="36" y="152" font-size="12" letter-spacing="2.4" fill="#22D3EE">TIMES OF INDIA · TIMES FOUNDATION · 2025 – 2026</text>
+    <text class="ach-serif" x="34" y="202" font-size="42" font-weight="300" letter-spacing="-1" fill="#F8FAFC">Community Dev Intern</text>
+    <text class="ach-sans" x="36" y="230" font-size="14" fill="#94A3B8">2 govt schools · 250+ students in Critical Thinking Championship</text>
+  </g></g>
+
+  <!-- Card B: Uplyx AI/ML Internship + Code-E-Haunt 3.0 -->
+  <g class="ach-in a2"><g transform="translate(700 24)">
+    <g transform="translate(24 0)">
+      <g clip-path="url(#ach-clip-b)">
+        <rect width="476" height="250" fill="#0B1020"/>
+        <rect width="476" height="250" fill="url(#ach-glow-b)"/>
+        <text class="ach-serif" x="466" y="128" text-anchor="end" font-size="148" font-style="italic" font-weight="300" letter-spacing="-6" fill="none" stroke="#22D3EE" stroke-opacity=".26">3.0</text>
+      </g>
+      <rect x=".5" y=".5" width="475" height="249" rx="15.5" fill="none" stroke="#22D3EE" stroke-opacity=".32"/>
+      <rect class="ach-trace-b" x=".5" y=".5" width="475" height="249" rx="15.5" fill="none" stroke="url(#ach-trace)" stroke-width="1.8" stroke-linecap="round"/>
+      <rect x="40" y="0" width="220" height="1" fill="url(#ach-hair)"/>
+      <text class="ach-mono" x="32" y="152" font-size="11.5" letter-spacing="2.2" fill="#8B5CF6">UPLYX · CODINGBLOCKS LPU · 2026</text>
+      <text class="ach-serif" x="30" y="202" font-size="38" font-weight="300" letter-spacing="-1" fill="#F8FAFC">ML Intern &amp; Hackathons</text>
+      <text class="ach-sans" x="32" y="230" font-size="14" fill="#94A3B8">Uplyx AI/ML training · Code-E-Haunt 3.0 National</text>
+    </g>
+  </g></g>
+
+  <path class="ach-draw" d="M24 300 H1176" stroke="#22D3EE" stroke-opacity=".32"/>
+  <g class="ach-in a3 ach-sans" font-size="13" fill="#94A3B8">
+    <g transform="translate(36 300)">
+      <circle cx="0" cy="0" r="3.5" fill="#22D3EE"/>
+      <text class="ach-mono" y="34" font-size="11.5" letter-spacing="2" fill="#22D3EE">UNIVERSITY</text>
+      <text class="ach-serif" y="78" font-size="40" font-weight="300" fill="#F8FAFC">8.44</text>
+      <text y="102" font-size="13" fill="#94A3B8">CGPA · B.Tech AI &amp; ML</text>
+    </g>
+    <g transform="translate(266 300)">
+      <circle cx="0" cy="0" r="3.5" fill="#8B5CF6"/>
+      <text class="ach-mono" y="34" font-size="11.5" letter-spacing="2" fill="#22D3EE">CLASS XII</text>
+      <text class="ach-serif" y="78" font-size="40" font-weight="300" fill="#F8FAFC">82%</text>
+      <text y="102" font-size="13" fill="#94A3B8">CBSE Senior Secondary</text>
+    </g>
+    <g transform="translate(496 300)">
+      <circle cx="0" cy="0" r="3.5" fill="#22D3EE"/>
+      <text class="ach-mono" y="34" font-size="11.5" letter-spacing="2" fill="#22D3EE">CLASS X</text>
+      <text class="ach-serif" y="78" font-size="40" font-weight="300" fill="#F8FAFC">91%</text>
+      <text y="102" font-size="13" fill="#94A3B8">CBSE Board Exam</text>
+    </g>
+    <g transform="translate(726 300)">
+      <circle cx="0" cy="0" r="3.5" fill="#8B5CF6"/>
+      <text class="ach-mono" y="34" font-size="11.5" letter-spacing="2" fill="#22D3EE">LEETCODE</text>
+      <text class="ach-serif" y="78" font-size="40" font-weight="300" fill="#F8FAFC">19</text>
+      <text y="102" font-size="13" fill="#94A3B8">11E · 7M · 1H (C++)</text>
+    </g>
+    <g transform="translate(956 300)">
+      <circle cx="0" cy="0" r="3.5" fill="#22D3EE"/>
+      <text class="ach-mono" y="34" font-size="11.5" letter-spacing="2" fill="#22D3EE">CREDENTIALS</text>
+      <text class="ach-serif" y="78" font-size="40" font-weight="300" fill="#F8FAFC">10</text>
+      <text y="102" font-size="13" fill="#94A3B8">verified certificates</text>
+    </g>
+  </g>
+</svg>

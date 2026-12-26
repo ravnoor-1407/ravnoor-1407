@@ -867,8 +867,8 @@ function buildGithubGlance(tName) {
   <title id="${uid}-t">GitHub at a glance for @${esc(profile.github)}</title>
   <desc id="${uid}-d">${gh.publicRepos} public repos, ${gh.totalStars} ${starWord}, ${gh.followers} followers, latest active repo ${esc(latestShort)}.</desc>
   <defs>
-    <linearGradient id="${uid}-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${C.bg0}"/><stop offset="1" stop-color="${C.bg1}"/></linearGradient>
-    <radialGradient id="${uid}-glow" cx="12%" cy="50%" r="55%"><stop offset="0" stop-color="${C.violetDeep}" stop-opacity="${C.glowOp}"/><stop offset="1" stop-color="${C.violetDeep}" stop-opacity="0"/></radialGradient>
+    <linearGradient id="${uid}-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${tName === "dark" ? "#120E28" : "#FAF8FF"}"/><stop offset="1" stop-color="${tName === "dark" ? "#070512" : "#F3EFFE"}"/></linearGradient>
+    <radialGradient id="${uid}-glow" cx="12%" cy="50%" r="55%"><stop offset="0" stop-color="${tName === "dark" ? "#5B21B6" : "#DDD6FE"}" stop-opacity=".58"/><stop offset="1" stop-color="${tName === "dark" ? "#5B21B6" : "#DDD6FE"}" stop-opacity="0"/></radialGradient>
   </defs>
   <style>
     .gg-disp { font-family: ${DISPLAY}; }

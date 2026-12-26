@@ -18,44 +18,44 @@ const OUT_DARK = process.env.OUTPUT_PATH || "assets/contribution-snake.svg";
 const OUT_LIGHT = process.env.OUTPUT_LIGHT_PATH || "assets/contribution-snake-light.svg";
 
 const W = 1200;
-const H = 430;
+const H = 446;
 const CELL = 15;
 const GAP = 4;
 const STEP = CELL + GAP;
-const GRID_Y = 192;
+const GRID_Y = 204;
 
 const PALETTES = {
   dark: {
-    bg0: "#0B1020",
-    bg1: "#050814",
-    glow: "#4C1D95",
-    glowOp: ".68",
-    border: "#22D3EE",
-    borderOp: ".24",
+    bg0: "#120E28",
+    bg1: "#070512",
+    glow: "#5B21B6",
+    glowOp: ".58",
+    border: "#8B5CF6",
+    borderOp: ".32",
     ink: "#F8FAFC",
     muted: "#A8B6C8",
     accent: "#22D3EE",
     accentSoft: "#67E8F9",
-    subAccent: "#8B5CF6",
+    subAccent: "#A78BFA",
     eye: "#052E16",
-    levels: ["#151C36", "#0E4429", "#006D32", "#26A641", "#39D353"],
-    snake: ["#F0FDF4", "#86EFAC", "#3FB950", "#15803D"],
+    levels: ["#1A1733", "#0E4429", "#006D32", "#26A641", "#39D353"],
+    snake: ["#4ADE80", "#22C55E", "#16A34A", "#15803D"],
   },
   light: {
-    bg0: "#F8FAFC",
-    bg1: "#EEF2FF",
+    bg0: "#FAF8FF",
+    bg1: "#F3EFFE",
     glow: "#DDD6FE",
-    glowOp: ".52",
-    border: "#0891B2",
-    borderOp: ".28",
-    ink: "#0F172A",
-    muted: "#334155",
+    glowOp: ".55",
+    border: "#7C3AED",
+    borderOp: ".26",
+    ink: "#1E1B4B",
+    muted: "#475569",
     accent: "#0891B2",
     accentSoft: "#6D28D9",
     subAccent: "#6D28D9",
     eye: "#FFFFFF",
-    levels: ["#E2E8F0", "#9BE9A8", "#40C463", "#30A14E", "#216E39"],
-    snake: ["#052E16", "#16A34A", "#15803D", "#14532D"],
+    levels: ["#E9E5F5", "#9BE9A8", "#40C463", "#30A14E", "#216E39"],
+    snake: ["#16A34A", "#22C55E", "#15803D", "#14532D"],
   },
 };
 
@@ -227,32 +227,31 @@ function renderTheme(mode) {
   }
 
   const stats = [
-    ["CONTRIBUTIONS", total.toLocaleString("en-US"), `${MONTHS[first.getUTCMonth()]} '${String(first.getUTCFullYear()).slice(2)} – ${MONTHS[last.getUTCMonth()]} '${String(last.getUTCFullYear()).slice(2)}`],
     ["ACTIVE DAYS", String(active), `of ${days.length} days`],
-    ["LONGEST STREAK", `${best}d`, "consecutive days"],
+    ["LONGEST STREAK", `${best}d`, "consecutive"],
     ["BUSIEST DAY", String(peak.count || 0), fmt(toDate(peak.date))],
   ];
-  const statXs = [560, 720, 868, 1020];
+  const statXs = [626, 796, 972];
   const statsSvg = stats
     .map(([label, value, sub], i) => {
-      return `<g transform="translate(${statXs[i]} 54)">
-      <text class="hm-mono" font-size="12.5" font-weight="600" letter-spacing="1.2" fill="${P.accent}">${label}</text>
-      <text class="hm-disp" y="48" font-size="42" font-weight="600" fill="${P.ink}">${esc(value)}</text>
-      <text class="hm-mono" y="72" font-size="12" fill="${P.muted}">${esc(sub)}</text>
+      return `<g transform="translate(${statXs[i]} 58)">
+      <text class="hm-mono" font-size="13" font-weight="600" letter-spacing="1.4" fill="${P.accent}">${label}</text>
+      <text class="hm-disp" y="50" font-size="44" font-weight="600" fill="${P.ink}">${esc(value)}</text>
+      <text class="hm-mono" y="76" font-size="12.5" fill="${P.muted}">${esc(sub)}</text>
     </g>`;
     })
     .join("\n    ");
 
   const legendX = GRID_X + actualGridW - (5 * 20 + 96);
-  const legend = P.levels.map((c, i) => `<rect x="${legendX + 46 + i * 20}" y="388" width="14" height="14" rx="3.5" fill="${c}"/>`).join("");
+  const legend = P.levels.map((c, i) => `<rect x="${legendX + 46 + i * 20}" y="402" width="14" height="14" rx="3.5" fill="${c}"/>`).join("");
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-labelledby="${uid}-title ${uid}-desc">
   <title id="${uid}-title">GitHub contributions for @${esc(data.login)}</title>
   <desc id="${uid}-desc">${total} contributions from ${fmt(first)} to ${fmt(last)}: ${active} active days, longest streak ${best} days, busiest day ${peak.count || 0} contributions on ${fmt(toDate(peak.date))}.</desc>
   <defs>
     <path id="${uid}-route" d="${routeD}"/>
-    <linearGradient id="${uid}-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.bg0}"/><stop offset="1" stop-color="${P.bg1}"/></linearGradient>
-    <radialGradient id="${uid}-light" cx="86%" cy="0%" r="72%"><stop offset="0" stop-color="${P.glow}" stop-opacity="${P.glowOp}"/><stop offset="1" stop-color="${P.glow}" stop-opacity="0"/></radialGradient>
+    <linearGradient id="${uid}-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${P.bg0}"/><stop offset="1" stop-color="${P.bg1}"/></linearGradient>
+    <radialGradient id="${uid}-light" cx="84%" cy="10%" r="76%"><stop offset="0" stop-color="${P.glow}" stop-opacity="${P.glowOp}"/><stop offset="1" stop-color="${P.glow}" stop-opacity="0"/></radialGradient>
     <filter id="${uid}-glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   </defs>
   <style>
@@ -270,8 +269,10 @@ function renderTheme(mode) {
   <rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="21.5" fill="none" stroke="${P.border}" stroke-opacity="${P.borderOp}"/>
 
   <g class="hm-fade">
-    <text class="hm-mono" x="${GRID_X}" y="60" font-size="14" font-weight="600" letter-spacing="2.2" fill="${P.subAccent}">GITHUB ACTIVITY · LIVE CALENDAR</text>
-    <text class="hm-disp" x="${GRID_X - 2}" y="108" font-size="34" font-weight="600" fill="${P.ink}">One square <tspan font-style="italic" font-weight="500" fill="${P.accentSoft}">at a time.</tspan></text>
+    <text class="hm-mono" x="${GRID_X}" y="58" font-size="13.5" font-weight="600" letter-spacing="2.2" fill="${P.subAccent}">COMMIT ACTIVITY</text>
+    <text class="hm-disp" x="${GRID_X - 2}" y="108" font-size="44" font-weight="600" fill="${P.ink}">${total.toLocaleString("en-US")} <tspan font-style="italic" font-weight="500" fill="${P.accentSoft}">contributions</tspan></text>
+    <text class="hm-mono" x="${GRID_X}" y="134" font-size="13" fill="${P.muted}">${MONTHS[first.getUTCMonth()]} '${String(first.getUTCFullYear()).slice(2)} – ${MONTHS[last.getUTCMonth()]} '${String(last.getUTCFullYear()).slice(2)} · @${esc(data.login)}</text>
+    <line x1="588" y1="44" x2="588" y2="142" stroke="${P.border}" stroke-opacity=".28"/>
     ${statsSvg}
   </g>
 
@@ -294,10 +295,10 @@ function renderTheme(mode) {
   ${streakSvg}
 
   <g class="hm-fade">
-    <text class="hm-mono" x="${GRID_X}" y="400" font-size="13" fill="${P.muted}">Source: @${esc(data.login)} public calendar · snapshot ${fetched}</text>
-    <text class="hm-mono" x="${legendX}" y="400" font-size="13" fill="${P.muted}">Less</text>
+    <text class="hm-mono" x="${GRID_X}" y="414" font-size="13" fill="${P.muted}">Updated ${fetched} · refreshed daily</text>
+    <text class="hm-mono" x="${legendX}" y="414" font-size="13" fill="${P.muted}">Less</text>
     ${legend}
-    <text class="hm-mono" x="${legendX + 46 + 5 * 20 + 6}" y="400" font-size="13" fill="${P.muted}">More</text>
+    <text class="hm-mono" x="${legendX + 46 + 5 * 20 + 6}" y="414" font-size="13" fill="${P.muted}">More</text>
   </g>
 </svg>
 `;

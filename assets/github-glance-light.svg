@@ -2,8 +2,8 @@
   <title id="gg-light-t">GitHub at a glance for @ravnoor-1407</title>
   <desc id="gg-light-d">6 public repos, 1 star, 6 followers, latest active repo Nyaya-Sahayak-Legal-AI-Assistant.</desc>
   <defs>
-    <linearGradient id="gg-light-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8FAFC"/><stop offset="1" stop-color="#EEF2FF"/></linearGradient>
-    <radialGradient id="gg-light-glow" cx="12%" cy="50%" r="55%"><stop offset="0" stop-color="#DDD6FE" stop-opacity=".40"/><stop offset="1" stop-color="#DDD6FE" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gg-light-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FAF8FF"/><stop offset="1" stop-color="#F3EFFE"/></linearGradient>
+    <radialGradient id="gg-light-glow" cx="12%" cy="50%" r="55%"><stop offset="0" stop-color="#DDD6FE" stop-opacity=".58"/><stop offset="1" stop-color="#DDD6FE" stop-opacity="0"/></radialGradient>
   </defs>
   <style>
     .gg-disp { font-family: "Playfair Display", Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif; }

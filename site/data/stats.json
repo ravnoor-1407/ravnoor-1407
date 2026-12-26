@@ -1,6 +1,6 @@
 {
   "source": "api.github.com/users/ravnoor-1407",
-  "fetchedAt": "2026-12-26T12:38:52.722Z",
+  "fetchedAt": "2026-12-26T13:12:18.624Z",
   "github": {
     "login": "ravnoor-1407",
     "publicRepos": 6,
@@ -30,10 +30,69 @@
     ],
     "latestRepo": {
       "name": "Nyaya-Sahayak-Legal-AI-Assistant",
+      "fullName": "ravnoor-1407/Nyaya-Sahayak-Legal-AI-Assistant",
       "description": "An AI-powered intelligent legal assistance platform providing accessible legal insights and curated automated assistance in legal advices",
-      "language": "JavaScript",
+      "primaryLanguage": "JavaScript",
+      "homepage": "https://nyaya-sahayak-legal-ai-assistant.vercel.app",
+      "url": "https://github.com/ravnoor-1407/Nyaya-Sahayak-Legal-AI-Assistant",
+      "stars": 1,
+      "forks": 0,
+      "openIssues": 0,
+      "defaultBranch": "main",
+      "createdAt": "2026-10-24T13:01:07Z",
       "pushedAt": "2026-12-25T05:36:38Z",
-      "url": "https://github.com/ravnoor-1407/Nyaya-Sahayak-Legal-AI-Assistant"
+      "sizeKb": 105742,
+      "topics": [],
+      "languages": [
+        {
+          "name": "JavaScript",
+          "bytes": 985450,
+          "pct": 73
+        },
+        {
+          "name": "Python",
+          "bytes": 310893,
+          "pct": 23
+        },
+        {
+          "name": "CSS",
+          "bytes": 20608,
+          "pct": 2
+        },
+        {
+          "name": "Jupyter Notebook",
+          "bytes": 15353,
+          "pct": 1
+        },
+        {
+          "name": "HTML",
+          "bytes": 8258,
+          "pct": 1
+        }
+      ],
+      "commits": {
+        "count": 139,
+        "countExact": true,
+        "latestMessage": "chore: remove unused Chroma binary files to optimize storage",
+        "latestDate": "2026-12-25T05:36:19Z",
+        "recent": [
+          {
+            "sha": "1f0bacd",
+            "message": "chore: remove unused Chroma binary files to optimize storage",
+            "date": "2026-12-25T05:36:19Z"
+          },
+          {
+            "sha": "de637e4",
+            "message": "chore: remove ~44 MB of unused files, orphaned Chroma segments & add .pytest_cache to .gitignore",
+            "date": "2026-12-25T05:33:36Z"
+          },
+          {
+            "sha": "8d4c347",
+            "message": "chore(ml): sync train_topic.py and model_training.ipynb on 3,725 chunks / 14 categories",
+            "date": "2026-12-25T04:40:27Z"
+          }
+        ]
+      }
     }
   }
 }

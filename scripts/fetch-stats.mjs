@@ -1,11 +1,9 @@
 #!/usr/bin/env node
 /**
- * Fetches live public GitHub stats (repos, stars, followers, top languages,
- * and most recently pushed project repo) into site/data/stats.json.
+ * Fetches live public GitHub stats AND detailed progress metrics for the most
+ * recently pushed active project repo (currently Nyaya-Sahayak-Legal-AI-Assistant)
+ * into site/data/stats.json.
  * Optionally fetches live LeetCode solved counts when LC_USERNAME is set.
- *
- * If requests fail (offline/rate-limit), keeps any existing snapshot and
- * exits 0 so deploys never break.
  *
  * Env: GH_USERNAME (default from site/data/profile.json),
  *      GH_TOKEN (optional), LC_USERNAME (optional),
@@ -38,13 +36,87 @@ async function fetchJson(url, opts = {}) {
   return res.json();
 }
 
+async function fetchRepoCommitInfo(owner, repoName) {
+  const [recentRes, countRes] = await Promise.all([
+    fetch(`https://api.github.com/repos/${owner}/${repoName}/commits?per_page=3`, { headers }),
+    fetch(`https://api.github.com/repos/${owner}/${repoName}/commits?per_page=1`, { headers }),
+  ]);
+  if (!recentRes.ok) throw new Error(`${recentRes.status} commits`);
+  const commits = await recentRes.json();
+  if (!Array.isArray(commits) || commits.length === 0) {
+    return { count: 0, countExact: true, latestMessage: "", latestDate: null, recent: [] };
+  }
+
+  let count = commits.length;
+  const link = countRes.ok ? countRes.headers.get("link") || "" : "";
+  const lastMatch = link.match(/page=(\d+)>;\s*rel="last"/);
+  if (lastMatch) count = Number(lastMatch[1]);
+
+  const cleanMsg = (m) => String(m || "").split("\n")[0].trim();
+  const recent = commits.slice(0, 3).map((c) => ({
+    sha: (c.sha || "").slice(0, 7),
+    message: cleanMsg(c.commit?.message),
+    date: c.commit?.author?.date || c.commit?.committer?.date || null,
+  }));
+
+  return {
+    count,
+    countExact: true,
+    latestMessage: recent[0]?.message || "",
+    latestDate: recent[0]?.date || null,
+    recent,
+  };
+}
+
+async function fetchLatestProjectDetails(latest) {
+  const repoFull = latest.full_name || `${LOGIN}/${latest.name}`;
+  const [languagesMap, commitInfo] = await Promise.all([
+    fetchJson(`https://api.github.com/repos/${repoFull}/languages`).catch(() => ({})),
+    fetchRepoCommitInfo(LOGIN, latest.name).catch(() => ({
+      count: 0,
+      countExact: true,
+      latestMessage: "",
+      latestDate: latest.pushed_at,
+      recent: [],
+    })),
+  ]);
+
+  const totalBytes = Object.values(languagesMap).reduce((s, n) => s + Number(n || 0), 0);
+  const languages = Object.entries(languagesMap)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 5)
+    .map(([name, bytes]) => ({
+      name,
+      bytes,
+      pct: totalBytes > 0 ? Math.round((bytes / totalBytes) * 100) : 0,
+    }));
+
+  return {
+    name: latest.name,
+    fullName: repoFull,
+    description: latest.description || "",
+    primaryLanguage: latest.language || languages[0]?.name || "",
+    homepage: latest.homepage || "",
+    url: latest.html_url,
+    stars: latest.stargazers_count || 0,
+    forks: latest.forks_count || 0,
+    openIssues: latest.open_issues_count || 0,
+    defaultBranch: latest.default_branch || "main",
+    createdAt: latest.created_at || null,
+    pushedAt: latest.pushed_at || null,
+    sizeKb: latest.size || 0,
+    topics: Array.isArray(latest.topics) ? latest.topics : [],
+    languages,
+    commits: commitInfo,
+  };
+}
+
 async function fetchGitHubStats() {
   const user = await fetchJson(`https://api.github.com/users/${LOGIN}`);
   const repos = await fetchJson(`https://api.github.com/users/${LOGIN}/repos?per_page=100&sort=pushed`);
   const own = repos.filter((r) => !r.fork && !r.archived);
   const totalStars = own.reduce((s, r) => s + (r.stargazers_count || 0), 0);
 
-  // Aggregate primary languages across owned repos (fast, 1 API call)
   const langCounts = new Map();
   for (const r of own) {
     if (r.language) langCounts.set(r.language, (langCounts.get(r.language) || 0) + 1);
@@ -54,8 +126,15 @@ async function fetchGitHubStats() {
     .slice(0, 5)
     .map(([name, count]) => ({ name, repos: count }));
 
-  // Latest active project repo (skip the profile repo itself)
-  const latest = own.find((r) => r.name.toLowerCase() !== LOGIN.toLowerCase()) || own[0] || null;
+  // Pin to featured flagship if present, else most recently pushed non-profile repo
+  const featuredRepoName = profile.currentlyBuildingRepo || "Nyaya-Sahayak-Legal-AI-Assistant";
+  const latest =
+    own.find((r) => r.name.toLowerCase() === featuredRepoName.toLowerCase()) ||
+    own.find((r) => r.name.toLowerCase() !== LOGIN.toLowerCase()) ||
+    own[0] ||
+    null;
+
+  const latestRepo = latest ? await fetchLatestProjectDetails(latest) : null;
 
   return {
     login: LOGIN,
@@ -63,15 +142,7 @@ async function fetchGitHubStats() {
     followers: user.followers ?? 0,
     totalStars,
     topLanguages,
-    latestRepo: latest
-      ? {
-          name: latest.name,
-          description: latest.description || "",
-          language: latest.language || "",
-          pushedAt: latest.pushed_at,
-          url: latest.html_url,
-        }
-      : null,
+    latestRepo,
   };
 }
 
@@ -127,8 +198,9 @@ async function main() {
 
   fs.mkdirSync(path.dirname(existingPath), { recursive: true });
   fs.writeFileSync(existingPath, JSON.stringify(out, null, 2) + "\n", "utf8");
+  const lr = githubStats.latestRepo;
   console.log(
-    `Wrote ${OUTPUT}: ${githubStats.publicRepos} repos, ${githubStats.totalStars} stars, latest=${githubStats.latestRepo?.name || "none"}.`
+    `Wrote ${OUTPUT}: ${lr?.name || "none"} — ${lr?.commits?.count ?? 0} commits, ${lr?.stars ?? 0} stars, ${lr?.languages?.length ?? 0} langs.`
   );
 }
 

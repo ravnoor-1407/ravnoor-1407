@@ -110,11 +110,11 @@
   <source media="(prefers-color-scheme: dark)" srcset="assets/contribution-snake-purple.svg">
   <img src="assets/contribution-snake-purple.svg" width="100%" alt="Purple contribution heatmap with dark green dots and animated green snake for @ravnoor-1407.">
 </picture>
-<a href="https://github.com/ravnoor-1407?tab=repositories">
+<a href="https://github.com/ravnoor-1407/Nyaya-Sahayak-Legal-AI-Assistant">
   <picture>
-    <source media="(prefers-color-scheme: light)" srcset="assets/github-glance-v3-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/github-glance-v3.svg">
-    <img src="assets/github-glance-v3.svg" width="100%" alt="GitHub at a glance: Currently building Nyaya Sahayak: RAG based Legal AI Assistant, public repos, stars, followers, active days, and top languages.">
+    <source media="(prefers-color-scheme: light)" srcset="assets/github-glance-v4-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/github-glance-v4.svg">
+    <img src="assets/github-glance-v4.svg" width="100%" alt="Currently building Nyaya Sahayak: RAG based Legal AI Assistant — 139 commits, recent live commits, and exact codebase language breakdown.">
   </picture>
 </a>
 

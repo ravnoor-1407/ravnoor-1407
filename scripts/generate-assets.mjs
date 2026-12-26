@@ -96,6 +96,7 @@ const LANG_COLORS = {
   JavaScript: "#F59E0B",
   CSS: "#22D3EE",
   HTML: "#F43F5E",
+  "Jupyter Notebook": "#F97316",
   TypeScript: "#3178C6",
   C: "#64748B",
 };
@@ -806,73 +807,101 @@ function buildTechConstellation(tName) {
 }
 
 /* ---------------------------------------------------------- GITHUB GLANCE */
+function fmtShortDate(iso) {
+  if (!iso) return "";
+  const d = new Date(iso);
+  return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}`;
+}
+
 function buildGithubGlance(tName) {
   const C = THEMES[tName];
   const uid = `gg-${tName}`;
-  const gh = stats?.github || {
-    publicRepos: profile.projects.length,
-    followers: 0,
-    totalStars: 0,
-    topLanguages: [],
-    latestRepo: null,
+  const lr = stats?.github?.latestRepo || null;
+  const displayPair = (lr?.name && profile.repoDisplayNames?.[lr.name]) || null;
+  const fallbackName = lr?.name || "Active Project";
+  const titleLinesSvg = displayPair
+    ? `<text class="gg-disp" x="0" y="54" font-size="31" font-weight="600" fill="${C.ivory}">${esc(displayPair[0])}</text>
+    <text class="gg-disp" x="0" y="88" font-size="${displayPair[1].length > 22 ? 21.5 : 26}" font-style="italic" font-weight="500" fill="${C.cyanSoft}">${esc(displayPair[1])}</text>`
+    : `<text class="gg-disp" x="0" y="64" font-size="27" font-weight="600" fill="${C.ivory}">${esc(fallbackName.slice(0, 22))}</text>`;
+
+  const commitCount = lr?.commits?.count ?? 0;
+  const stars = lr?.stars ?? 0;
+  const daysSpan = lr?.createdAt && lr?.pushedAt
+    ? Math.max(1, Math.round((new Date(lr.pushedAt) - new Date(lr.createdAt)) / 86400000))
+    : 0;
+  const latestMeta = lr?.pushedAt
+    ? `Updated ${fmtDate(lr.pushedAt)} · branch: ${lr.defaultBranch || "main"}`
+    : "Live snapshot via GitHub Actions";
+  const starWord = stars === 1 ? "star" : "stars";
+
+  // Left-bottom compact real project stats
+  const miniStats = [
+    [String(commitCount), "COMMITS"],
+    [`${daysSpan}d`, "ACTIVE SPAN"],
+    [String(stars), starWord.toUpperCase()],
+  ];
+  const miniStatsSvg = miniStats
+    .map(
+      ([val, lbl], i) => `
+    <g transform="translate(${i * 114} 170)">
+      <text class="gg-disp" font-size="34" font-weight="600" fill="${C.ivory}">${esc(val)}</text>
+      <text class="gg-mono" y="22" font-size="11.5" font-weight="600" letter-spacing="1.2" fill="${C.cyan}">${lbl}</text>
+    </g>`
+    )
+    .join("");
+
+  // Middle column: top 3 REAL recent commits from this project
+  const recentCommits = (lr?.commits?.recent || []).slice(0, 3);
+  const truncWord = (str, max = 46) => {
+    const s = str.trim();
+    const cap = s ? s[0].toUpperCase() + s.slice(1) : s;
+    if (cap.length <= max) return cap;
+    const cut = cap.slice(0, max - 1);
+    const sp = cut.lastIndexOf(" ");
+    return (sp > 20 ? cut.slice(0, sp) : cut).replace(/[,:;.&-]+$/, "").trimEnd() + "…";
   };
-  const langs = (gh.topLanguages || []).slice(0, 5);
-  const langTotal = Math.max(1, langs.reduce((s, l) => s + l.repos, 0));
-  const barW = 360;
-  const gap = 4;
+  const commitsSvg = recentCommits
+    .map((c, i) => {
+      const y = 36 + i * 62;
+      const msg = truncWord(String(c.message || "commit").replace(/^[a-z]+(\([^)]+\))?:\s*/i, ""), 46);
+      return `
+    <g transform="translate(0 ${y})">
+      <rect x="0" y="0" width="76" height="22" rx="6" fill="${C.panelSoft}" stroke="${C.violet}" stroke-opacity=".42"/>
+      <text class="gg-mono" x="38" y="15" text-anchor="middle" font-size="11.5" font-weight="600" fill="${C.cyanSoft}">${esc(c.sha)}</text>
+      <text class="gg-mono" x="86" y="15" font-size="11.5" fill="${C.muted}">${esc(fmtShortDate(c.date))}</text>
+      <text class="gg-sans" x="0" y="42" font-size="14.5" fill="${C.ivory}">${esc(msg)}</text>
+    </g>`;
+    })
+    .join("");
+
+  // Right column: exact byte-weighted repo languages
+  const langs = (lr?.languages || []).slice(0, 5);
+  const totalBytes = Math.max(1, langs.reduce((s, l) => s + (l.bytes || l.pct || 0), 0));
+  const barW = 290;
+  const gap = 3;
   const usable = barW - gap * Math.max(0, langs.length - 1);
+  const rawWidths = langs.map((l) => Math.max(5, Math.round(((l.bytes || l.pct || 0) / totalBytes) * usable)));
+  const widthDiff = usable - rawWidths.reduce((s, w) => s + w, 0);
+  if (rawWidths.length) rawWidths[0] = Math.max(10, rawWidths[0] + widthDiff);
   let lx = 0;
   const langRects = langs
     .map((l, i) => {
-      const isLast = i === langs.length - 1;
-      const w = isLast ? barW - lx : Math.max(14, Math.round((l.repos / langTotal) * usable));
-      const r = `<rect x="${lx}" y="0" width="${w}" height="12" rx="6" fill="${LANG_COLORS[l.name] || C.green}"/>`;
+      const w = rawWidths[i];
+      const r = `<rect x="${lx}" y="0" width="${w}" height="12" rx="${w < 10 ? 3 : 6}" fill="${LANG_COLORS[l.name] || C.violet}"/>`;
       lx += w + gap;
       return r;
     })
     .join("");
   const langLegend = langs
     .map((l, i) => {
-      const col = i % 2;
-      const row = Math.floor(i / 2);
-      const pct = Math.round((l.repos / langTotal) * 100);
-      return `<g transform="translate(${col * 176} ${38 + row * 28})"><circle cx="5" cy="-5" r="4.5" fill="${LANG_COLORS[l.name] || C.green}"/><text class="gg-mono" x="16" y="0" font-size="14" fill="${C.muted}">${esc(l.name)} <tspan fill="${C.ivory}" font-weight="600">${pct}%</tspan></text></g>`;
+      const label = l.name === "Jupyter Notebook" ? "Notebook" : l.name;
+      return `<g transform="translate(0 ${38 + i * 28})"><circle cx="5" cy="-5" r="4.5" fill="${LANG_COLORS[l.name] || C.violet}"/><text class="gg-mono" x="18" y="0" font-size="13.5" fill="${C.muted}">${esc(label)}</text><text class="gg-mono" x="${barW}" y="0" text-anchor="end" font-size="13.5" font-weight="600" fill="${C.ivory}">${l.pct}%</text></g>`;
     })
     .join("");
 
-  const displayPair = (latestShort && profile.repoDisplayNames?.[latestShort]) || null;
-  const fallbackName = latestShort ? (latestShort.length > 22 ? latestShort.slice(0, 20).replace(/[-_\s]+$/, "") + "…" : latestShort) : "Active on GitHub";
-  const titleLinesSvg = displayPair
-    ? `<text class="gg-disp" x="0" y="56" font-size="31" font-weight="600" fill="${C.ivory}">${esc(displayPair[0])}</text>
-    <text class="gg-disp" x="0" y="90" font-size="${displayPair[1].length > 22 ? 22 : 27}" font-style="italic" font-weight="500" fill="${C.cyanSoft}">${esc(displayPair[1])}</text>`
-    : `<text class="gg-disp" x="0" y="64" font-size="27" font-weight="600" fill="${C.ivory}">${esc(fallbackName)}</text>`;
-  const metaY = displayPair ? 128 : 104;
-  const subY = displayPair ? 156 : 134;
-  const latestMeta = gh.latestRepo?.pushedAt
-    ? `Updated ${fmtDate(gh.latestRepo.pushedAt)}${gh.latestRepo.language ? ` · ${gh.latestRepo.language}` : ""}`
-    : "Live snapshot via GitHub Actions";
-  const starWord = gh.totalStars === 1 ? "star" : "stars";
-
-  const metrics = [
-    ["REPOS", String(gh.publicRepos)],
-    ["STARS", String(gh.totalStars)],
-    ["FOLLOWERS", String(gh.followers)],
-    ["ACTIVE", String(CONTRIB_ACTIVE || 0)],
-  ];
-  const metricsSvg = metrics
-    .map(
-      ([lbl, val], i) => `
-    <g transform="translate(${420 + i * 92} 84)">
-      <text class="gg-mono" font-size="12.5" font-weight="600" letter-spacing="1.2" fill="${C.cyan}">${lbl}</text>
-      <text class="gg-disp" y="48" font-size="42" font-weight="600" fill="${C.ivory}">${esc(val)}</text>
-      <text class="gg-mono" y="74" font-size="12" fill="${C.muted}">${lbl === "ACTIVE" ? `${CONTRIB_TOTAL} commits` : "public"}</text>
-    </g>`
-    )
-    .join("");
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 250" width="1200" height="250" role="img" aria-labelledby="${uid}-t ${uid}-d">
-  <title id="${uid}-t">GitHub at a glance for @${esc(profile.github)}</title>
-  <desc id="${uid}-d">${gh.publicRepos} public repos, ${gh.totalStars} ${starWord}, ${gh.followers} followers, latest active project ${esc(displayPair ? displayPair.join(" ") : latestShort)}.</desc>
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 286" width="1200" height="286" role="img" aria-labelledby="${uid}-t ${uid}-d">
+  <title id="${uid}-t">Currently building: ${esc(displayPair ? displayPair.join(" ") : fallbackName)}</title>
+  <desc id="${uid}-d">${commitCount} commits across ${daysSpan} days, ${stars} ${starWord}, live progress from ${esc(lr?.fullName || fallbackName)}.</desc>
   <defs>
     <linearGradient id="${uid}-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${tName === "dark" ? "#120E28" : "#FAF8FF"}"/><stop offset="1" stop-color="${tName === "dark" ? "#070512" : "#F3EFFE"}"/></linearGradient>
     <radialGradient id="${uid}-glow" cx="12%" cy="50%" r="55%"><stop offset="0" stop-color="${tName === "dark" ? "#5B21B6" : "#DDD6FE"}" stop-opacity=".58"/><stop offset="1" stop-color="${tName === "dark" ? "#5B21B6" : "#DDD6FE"}" stop-opacity="0"/></radialGradient>
@@ -880,29 +909,38 @@ function buildGithubGlance(tName) {
   <style>
     .gg-disp { font-family: ${DISPLAY}; }
     .gg-mono { font-family: ${MONO}; }
+    .gg-sans { font-family: ${SANS}; }
     .gg-pulse { animation: ggp 2.4s ease-in-out infinite; }
     @keyframes ggp { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
     @media (prefers-reduced-motion: reduce) { .gg-pulse { animation: none; } }
   </style>
-  <rect width="1200" height="250" rx="22" fill="url(#${uid}-bg)"/>
-  <rect width="1200" height="250" rx="22" fill="url(#${uid}-glow)"/>
-  <rect x=".5" y=".5" width="1199" height="249" rx="21.5" fill="none" stroke="${C.violet}" stroke-opacity=".32"/>
+  <rect width="1200" height="286" rx="22" fill="url(#${uid}-bg)"/>
+  <rect width="1200" height="286" rx="22" fill="url(#${uid}-glow)"/>
+  <rect x=".5" y=".5" width="1199" height="285" rx="21.5" fill="none" stroke="${C.violet}" stroke-opacity=".34"/>
 
-  <g transform="translate(38 52)">
+  <!-- Left: Live Project Identity + Stats -->
+  <g transform="translate(38 42)">
     <circle class="gg-pulse" cx="6" cy="4" r="5" fill="${C.green}"/>
-    <text class="gg-mono" x="20" y="9" font-size="14" font-weight="600" letter-spacing="2" fill="${C.violet}">CURRENTLY BUILDING</text>
+    <text class="gg-mono" x="20" y="9" font-size="13.5" font-weight="600" letter-spacing="2" fill="${C.violet}">CURRENTLY BUILDING</text>
     ${titleLinesSvg}
-    <text class="gg-mono" x="0" y="${metaY}" font-size="13.5" fill="${C.muted}">${esc(latestMeta)}</text>
-    <text class="gg-mono" x="0" y="${subY}" font-size="13" font-weight="600" fill="${C.cyanSoft}">native live stats · no 3rd-party API</text>
+    <text class="gg-mono" x="0" y="120" font-size="12.5" fill="${C.muted}">${esc(latestMeta)}</text>
+    ${miniStatsSvg}
   </g>
 
-  <line x1="398" y1="36" x2="398" y2="214" stroke="${C.cyan}" stroke-opacity=".22"/>
-  ${metricsSvg}
-  <line x1="792" y1="36" x2="792" y2="214" stroke="${C.cyan}" stroke-opacity=".22"/>
+  <line x1="404" y1="34" x2="404" y2="252" stroke="${C.violet}" stroke-opacity=".26"/>
 
-  <g transform="translate(814 54)">
-    <text class="gg-mono" font-size="14" font-weight="600" letter-spacing="1.8" fill="${C.cyan}">TOP LANGUAGES (BY REPO)</text>
-    <g transform="translate(0 28)">
+  <!-- Middle: Live Recent Commits -->
+  <g transform="translate(432 42)">
+    <text class="gg-mono" x="0" y="9" font-size="13.5" font-weight="600" letter-spacing="2" fill="${C.cyan}">RECENT PROGRESS (LIVE COMMITS)</text>
+    ${commitsSvg || `<text class="gg-sans" x="0" y="64" font-size="15" fill="${C.muted}">Live commit history syncs daily.</text>`}
+  </g>
+
+  <line x1="846" y1="34" x2="846" y2="252" stroke="${C.violet}" stroke-opacity=".26"/>
+
+  <!-- Right: Exact Project Languages (by bytes) -->
+  <g transform="translate(874 42)">
+    <text class="gg-mono" x="0" y="9" font-size="13.5" font-weight="600" letter-spacing="2" fill="${C.cyan}">CODEBASE BREAKDOWN</text>
+    <g transform="translate(0 36)">
       ${langRects}
       ${langLegend}
     </g>
@@ -1095,7 +1133,7 @@ for (const theme of ["dark", "light"]) {
     write(`project-${p.slug}`, theme, buildProjectCard(p, theme)); count++;
   }
   write("tech-constellation-v2", theme, buildTechConstellation(theme)); count++;
-  write("github-glance-v3", theme, buildGithubGlance(theme)); count++;
+  write("github-glance-v4", theme, buildGithubGlance(theme)); count++;
   write("certifications", theme, buildCertifications(theme)); count++;
   write("connect-card", theme, buildConnectCard(theme)); count++;
   write("footer-signature-v2", theme, buildFooter(theme)); count++;

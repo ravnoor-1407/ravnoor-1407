@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 286" width="1200" height="286" role="img" aria-labelledby="gg-light-t gg-light-d">
+  <title id="gg-light-t">Currently building: Nyaya Sahayak: RAG based Legal AI Assistant</title>
+  <desc id="gg-light-d">139 commits across 62 days, 1 star, live progress from ravnoor-1407/Nyaya-Sahayak-Legal-AI-Assistant.</desc>
+  <defs>
+    <linearGradient id="gg-light-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FAF8FF"/><stop offset="1" stop-color="#F3EFFE"/></linearGradient>
+    <radialGradient id="gg-light-glow" cx="12%" cy="50%" r="55%"><stop offset="0" stop-color="#DDD6FE" stop-opacity=".58"/><stop offset="1" stop-color="#DDD6FE" stop-opacity="0"/></radialGradient>
+  </defs>
+  <style>
+    .gg-disp { font-family: "Playfair Display", Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif; }
+    .gg-mono { font-family: "Space Mono", "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .gg-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .gg-pulse { animation: ggp 2.4s ease-in-out infinite; }
+    @keyframes ggp { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+    @media (prefers-reduced-motion: reduce) { .gg-pulse { animation: none; } }
+  </style>
+  <rect width="1200" height="286" rx="22" fill="url(#gg-light-bg)"/>
+  <rect width="1200" height="286" rx="22" fill="url(#gg-light-glow)"/>
+  <rect x=".5" y=".5" width="1199" height="285" rx="21.5" fill="none" stroke="#6D28D9" stroke-opacity=".34"/>
+
+  <!-- Left: Live Project Identity + Stats -->
+  <g transform="translate(38 42)">
+    <circle class="gg-pulse" cx="6" cy="4" r="5" fill="#15803D"/>
+    <text class="gg-mono" x="20" y="9" font-size="13.5" font-weight="600" letter-spacing="2" fill="#6D28D9">CURRENTLY BUILDING</text>
+    <text class="gg-disp" x="0" y="54" font-size="31" font-weight="600" fill="#0F172A">Nyaya Sahayak:</text>
+    <text class="gg-disp" x="0" y="88" font-size="21.5" font-style="italic" font-weight="500" fill="#0E7490">RAG based Legal AI Assistant</text>
+    <text class="gg-mono" x="0" y="120" font-size="12.5" fill="#334155">Updated 25 Dec 2026 · branch: main</text>
+    
+    <g transform="translate(0 170)">
+      <text class="gg-disp" font-size="34" font-weight="600" fill="#0F172A">139</text>
+      <text class="gg-mono" y="22" font-size="11.5" font-weight="600" letter-spacing="1.2" fill="#0891B2">COMMITS</text>
+    </g>
+    <g transform="translate(114 170)">
+      <text class="gg-disp" font-size="34" font-weight="600" fill="#0F172A">62d</text>
+      <text class="gg-mono" y="22" font-size="11.5" font-weight="600" letter-spacing="1.2" fill="#0891B2">ACTIVE SPAN</text>
+    </g>
+    <g transform="translate(228 170)">
+      <text class="gg-disp" font-size="34" font-weight="600" fill="#0F172A">1</text>
+      <text class="gg-mono" y="22" font-size="11.5" font-weight="600" letter-spacing="1.2" fill="#0891B2">STAR</text>
+    </g>
+  </g>
+
+  <line x1="404" y1="34" x2="404" y2="252" stroke="#6D28D9" stroke-opacity=".26"/>
+
+  <!-- Middle: Live Recent Commits -->
+  <g transform="translate(432 42)">
+    <text class="gg-mono" x="0" y="9" font-size="13.5" font-weight="600" letter-spacing="2" fill="#0891B2">RECENT PROGRESS (LIVE COMMITS)</text>
+    
+    <g transform="translate(0 36)">
+      <rect x="0" y="0" width="76" height="22" rx="6" fill="#E2E8F0" stroke="#6D28D9" stroke-opacity=".42"/>
+      <text class="gg-mono" x="38" y="15" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0E7490">1f0bacd</text>
+      <text class="gg-mono" x="86" y="15" font-size="11.5" fill="#334155">25 Dec</text>
+      <text class="gg-sans" x="0" y="42" font-size="14.5" fill="#0F172A">Remove unused Chroma binary files to…</text>
+    </g>
+    <g transform="translate(0 98)">
+      <rect x="0" y="0" width="76" height="22" rx="6" fill="#E2E8F0" stroke="#6D28D9" stroke-opacity=".42"/>
+      <text class="gg-mono" x="38" y="15" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0E7490">de637e4</text>
+      <text class="gg-mono" x="86" y="15" font-size="11.5" fill="#334155">25 Dec</text>
+      <text class="gg-sans" x="0" y="42" font-size="14.5" fill="#0F172A">Remove ~44 MB of unused files, orphaned…</text>
+    </g>
+    <g transform="translate(0 160)">
+      <rect x="0" y="0" width="76" height="22" rx="6" fill="#E2E8F0" stroke="#6D28D9" stroke-opacity=".42"/>
+      <text class="gg-mono" x="38" y="15" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0E7490">8d4c347</text>
+      <text class="gg-mono" x="86" y="15" font-size="11.5" fill="#334155">25 Dec</text>
+      <text class="gg-sans" x="0" y="42" font-size="14.5" fill="#0F172A">Sync train_topic.py and model_training.ipynb…</text>
+    </g>
+  </g>
+
+  <line x1="846" y1="34" x2="846" y2="252" stroke="#6D28D9" stroke-opacity=".26"/>
+
+  <!-- Right: Exact Project Languages (by bytes) -->
+  <g transform="translate(874 42)">
+    <text class="gg-mono" x="0" y="9" font-size="13.5" font-weight="600" letter-spacing="2" fill="#0891B2">CODEBASE BREAKDOWN</text>
+    <g transform="translate(0 36)">
+      <rect x="0" y="0" width="199" height="12" rx="6" fill="#F59E0B"/><rect x="202" y="0" width="64" height="12" rx="6" fill="#3776AB"/><rect x="269" y="0" width="5" height="12" rx="3" fill="#22D3EE"/><rect x="277" y="0" width="5" height="12" rx="3" fill="#F97316"/><rect x="285" y="0" width="5" height="12" rx="3" fill="#F43F5E"/>
+      <g transform="translate(0 38)"><circle cx="5" cy="-5" r="4.5" fill="#F59E0B"/><text class="gg-mono" x="18" y="0" font-size="13.5" fill="#334155">JavaScript</text><text class="gg-mono" x="290" y="0" text-anchor="end" font-size="13.5" font-weight="600" fill="#0F172A">73%</text></g><g transform="translate(0 66)"><circle cx="5" cy="-5" r="4.5" fill="#3776AB"/><text class="gg-mono" x="18" y="0" font-size="13.5" fill="#334155">Python</text><text class="gg-mono" x="290" y="0" text-anchor="end" font-size="13.5" font-weight="600" fill="#0F172A">23%</text></g><g transform="translate(0 94)"><circle cx="5" cy="-5" r="4.5" fill="#22D3EE"/><text class="gg-mono" x="18" y="0" font-size="13.5" fill="#334155">CSS</text><text class="gg-mono" x="290" y="0" text-anchor="end" font-size="13.5" font-weight="600" fill="#0F172A">2%</text></g><g transform="translate(0 122)"><circle cx="5" cy="-5" r="4.5" fill="#F97316"/><text class="gg-mono" x="18" y="0" font-size="13.5" fill="#334155">Notebook</text><text class="gg-mono" x="290" y="0" text-anchor="end" font-size="13.5" font-weight="600" fill="#0F172A">1%</text></g><g transform="translate(0 150)"><circle cx="5" cy="-5" r="4.5" fill="#F43F5E"/><text class="gg-mono" x="18" y="0" font-size="13.5" fill="#334155">HTML</text><text class="gg-mono" x="290" y="0" text-anchor="end" font-size="13.5" font-weight="600" fill="#0F172A">1%</text></g>
+    </g>
+  </g>
+</svg>

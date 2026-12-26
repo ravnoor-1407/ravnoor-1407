@@ -1,81 +1,78 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-labelledby="ab-t ab-d">
-  <title id="ab-t">About Ravnoor Kaur</title>
-  <desc id="ab-d">Aspiring Software Developer and B.Tech CSE (AI &amp; ML) undergraduate at Lovely Professional University (8.44 CGPA). Interned at Times of India (Jun 2025 – Jul 2026) and Uplyx Solutions (Jun 2026). Shipped Nyaya Sahayak, Ravnoor Portfolio, WebDev Progress Log, and LeetCode DSA Solutions.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="1200" height="460" role="img" aria-labelledby="ab-dark-t ab-dark-d">
+  <title id="ab-dark-t">About Ravnoor Kaur</title>
+  <desc id="ab-dark-d">Aspiring Software Developer and B.Tech CSE (AI &amp; ML) undergraduate at Lovely Professional University (8.44 CGPA, 2025 – Present).</desc>
   <defs>
-    <linearGradient id="ab-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B1020"/><stop offset="1" stop-color="#050814"/></linearGradient>
-    <radialGradient id="ab-glow" cx="80%" cy="20%" r="70%"><stop offset="0" stop-color="#4C1D95" stop-opacity=".62"/><stop offset="1" stop-color="#4C1D95" stop-opacity="0"/></radialGradient>
-    <pattern id="ab-scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#F8FAFC" opacity=".022"/></pattern>
-    <clipPath id="ab-c0"><rect class="ab-type" x="68" y="112" width="93" height="22" style="animation-delay:0.55s;animation-duration:0.38s;animation-timing-function:steps(6)"/></clipPath>
-    <clipPath id="ab-c1"><rect class="ab-type" x="68" y="137" width="563" height="22" style="animation-delay:1.20s;animation-duration:0.50s;animation-timing-function:steps(1)"/></clipPath>
-    <clipPath id="ab-c2"><rect class="ab-type" x="68" y="162" width="185" height="22" style="animation-delay:1.85s;animation-duration:0.54s;animation-timing-function:steps(17)"/></clipPath>
-    <clipPath id="ab-c3"><rect class="ab-type" x="68" y="187" width="588" height="22" style="animation-delay:2.50s;animation-duration:0.50s;animation-timing-function:steps(1)"/></clipPath>
-    <clipPath id="ab-c4"><rect class="ab-type" x="68" y="212" width="194" height="22" style="animation-delay:3.15s;animation-duration:0.58s;animation-timing-function:steps(18)"/></clipPath>
-    <clipPath id="ab-c5"><rect class="ab-type" x="68" y="237" width="588" height="22" style="animation-delay:3.80s;animation-duration:0.50s;animation-timing-function:steps(1)"/></clipPath>
-    <clipPath id="ab-c6"><rect class="ab-type" x="68" y="262" width="143" height="22" style="animation-delay:4.45s;animation-duration:0.38s;animation-timing-function:steps(12)"/></clipPath>
-    <clipPath id="ab-c7"><rect class="ab-type" x="68" y="287" width="538" height="22" style="animation-delay:5.10s;animation-duration:0.50s;animation-timing-function:steps(1)"/></clipPath>
-    <clipPath id="ab-c8"><rect class="ab-type" x="68" y="312" width="168" height="22" style="animation-delay:5.75s;animation-duration:0.48s;animation-timing-function:steps(15)"/></clipPath>
-    <clipPath id="ab-c9"><rect class="ab-type" x="68" y="337" width="555" height="22" style="animation-delay:6.40s;animation-duration:0.50s;animation-timing-function:steps(1)"/></clipPath>
+    <linearGradient id="ab-dark-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B1020"/><stop offset="1" stop-color="#050814"/></linearGradient>
+    <radialGradient id="ab-dark-glow" cx="80%" cy="20%" r="70%"><stop offset="0" stop-color="#4C1D95" stop-opacity=".55"/><stop offset="1" stop-color="#4C1D95" stop-opacity="0"/></radialGradient>
+    <clipPath id="ab-dark-c0"><rect class="ab-type" x="58" y="108" width="728" height="26" style="animation-delay:0.50s;animation-duration:0.36s;animation-timing-function:steps(6)"/></clipPath>
+    <clipPath id="ab-dark-c1"><rect class="ab-type" x="58" y="139" width="728" height="26" style="animation-delay:1.10s;animation-duration:0.48s;animation-timing-function:steps(1)"/></clipPath>
+    <clipPath id="ab-dark-c2"><rect class="ab-type" x="58" y="170" width="728" height="26" style="animation-delay:1.70s;animation-duration:0.51s;animation-timing-function:steps(17)"/></clipPath>
+    <clipPath id="ab-dark-c3"><rect class="ab-type" x="58" y="201" width="728" height="26" style="animation-delay:2.30s;animation-duration:0.48s;animation-timing-function:steps(1)"/></clipPath>
+    <clipPath id="ab-dark-c4"><rect class="ab-type" x="58" y="232" width="728" height="26" style="animation-delay:2.90s;animation-duration:0.54s;animation-timing-function:steps(18)"/></clipPath>
+    <clipPath id="ab-dark-c5"><rect class="ab-type" x="58" y="263" width="728" height="26" style="animation-delay:3.50s;animation-duration:0.48s;animation-timing-function:steps(1)"/></clipPath>
+    <clipPath id="ab-dark-c6"><rect class="ab-type" x="58" y="294" width="728" height="26" style="animation-delay:4.10s;animation-duration:0.36s;animation-timing-function:steps(12)"/></clipPath>
+    <clipPath id="ab-dark-c7"><rect class="ab-type" x="58" y="325" width="728" height="26" style="animation-delay:4.70s;animation-duration:0.48s;animation-timing-function:steps(1)"/></clipPath>
+    <clipPath id="ab-dark-c8"><rect class="ab-type" x="58" y="356" width="728" height="26" style="animation-delay:5.30s;animation-duration:0.45s;animation-timing-function:steps(15)"/></clipPath>
+    <clipPath id="ab-dark-c9"><rect class="ab-type" x="58" y="387" width="728" height="26" style="animation-delay:5.90s;animation-duration:0.48s;animation-timing-function:steps(1)"/></clipPath>
   </defs>
   <style>
-    .ab-serif { font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif; }
-    .ab-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    .ab-disp { font-family: "Playfair Display", Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif; }
+    .ab-mono { font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
     .ab-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
     .ab-type { transform-box: fill-box; transform-origin: left center; animation-name: ab-type; animation-fill-mode: both; }
     .ab-card { animation: ab-in 1s cubic-bezier(.16,1,.3,1) both; }
     .ab-fade { animation: ab-fade 1s ease both; }
     @keyframes ab-type { 0% { transform: scaleX(0); } 85%, 100% { transform: scaleX(1); } }
-    @keyframes ab-in { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+    @keyframes ab-in { from { opacity: 0; transform: translateX(22px); } to { opacity: 1; transform: none; } }
     @keyframes ab-fade { from { opacity: 0; } to { opacity: 1; } }
     @media (prefers-reduced-motion: reduce) { .ab-type, .ab-card, .ab-fade { animation: none; } }
   </style>
-  <rect width="1200" height="420" rx="20" fill="url(#ab-bg)"/>
-  <rect width="1200" height="420" rx="20" fill="url(#ab-glow)"/>
-  <rect x=".5" y=".5" width="1199" height="419" rx="19.5" fill="none" stroke="#22D3EE" stroke-opacity=".18"/>
+  <rect width="1200" height="460" rx="22" fill="url(#ab-dark-bg)"/>
+  <rect width="1200" height="460" rx="22" fill="url(#ab-dark-glow)"/>
+  <rect x=".5" y=".5" width="1199" height="459" rx="21.5" fill="none" stroke="#22D3EE" stroke-opacity=".24"/>
 
-  <!-- Terminal window -->
   <g class="ab-fade">
-    <rect x="40" y="40" width="760" height="340" rx="14" fill="#050814" stroke="#22D3EE" stroke-opacity=".28"/>
-    <rect x="40" y="40" width="760" height="340" rx="14" fill="url(#ab-scan)"/>
-    <path d="M40 54 a14 14 0 0 1 14 -14 H786 a14 14 0 0 1 14 14 V76 H40 Z" fill="#0B1020"/>
-    <line x1="40" y1="76" x2="800" y2="76" stroke="#22D3EE" stroke-opacity=".2"/>
-    <circle cx="62" cy="58" r="5" fill="#22D3EE"/><circle cx="80" cy="58" r="5" fill="#8B5CF6"/><circle cx="98" cy="58" r="5" fill="#4C1D95"/>
-    <text class="ab-mono" x="420" y="62" text-anchor="middle" font-size="11.5" letter-spacing="1.5" fill="#94A3B8">ravnoor@portfolio: ~</text>
+    <rect x="36" y="36" width="768" height="388" rx="16" fill="#10162F" stroke="#22D3EE" stroke-opacity=".3"/>
+    <path d="M36 52 a16 16 0 0 1 16 -16 H788 a16 16 0 0 1 16 16 V78 H36 Z" fill="#161F3F"/>
+    <line x1="36" y1="78" x2="804" y2="78" stroke="#22D3EE" stroke-opacity=".22"/>
+    <circle cx="62" cy="57" r="6" fill="#22D3EE"/><circle cx="82" cy="57" r="6" fill="#8B5CF6"/><circle cx="102" cy="57" r="6" fill="#64748B"/>
+    <text class="ab-mono" x="420" y="62" text-anchor="middle" font-size="13.5" font-weight="600" letter-spacing="1.6" fill="#A8B6C8">ravnoor@portfolio: ~</text>
   </g>
-  <g class="ab-mono" font-size="13.5">
-      <g clip-path="url(#ab-c0)"><text x="72" y="128" fill="#22D3EE">$</text><text x="94" y="128" fill="#F8FAFC">whoami</text></g>
-      <g clip-path="url(#ab-c1)"><text x="72" y="153" fill="#8B5CF6">→</text><text x="94" y="153" fill="#94A3B8">Ravnoor Kaur · Aspiring Software Developer · AI &amp; ML Undergrad</text></g>
-      <g clip-path="url(#ab-c2)"><text x="72" y="178" fill="#22D3EE">$</text><text x="94" y="178" fill="#F8FAFC">cat education.txt</text></g>
-      <g clip-path="url(#ab-c3)"><text x="72" y="203" fill="#8B5CF6">→</text><text x="94" y="203" fill="#94A3B8">B.Tech CSE (AI &amp; ML) · Lovely Professional University · 8.44 CGPA</text></g>
-      <g clip-path="url(#ab-c4)"><text x="72" y="228" fill="#22D3EE">$</text><text x="94" y="228" fill="#F8FAFC">cat experience.txt</text></g>
-      <g clip-path="url(#ab-c5)"><text x="72" y="253" fill="#8B5CF6">→</text><text x="94" y="253" fill="#94A3B8">Times of India (Jun 2025 – Jul 2026) · Uplyx Solutions (Jun 2026)</text></g>
-      <g clip-path="url(#ab-c6)"><text x="72" y="278" fill="#22D3EE">$</text><text x="94" y="278" fill="#F8FAFC">ls ./shipped</text></g>
-      <g clip-path="url(#ab-c7)"><text x="72" y="303" fill="#8B5CF6">→</text><text x="94" y="303" fill="#94A3B8">nyaya-sahayak  portfolio  webdev-progress-log  leetcode-dsa</text></g>
-      <g clip-path="url(#ab-c8)"><text x="72" y="328" fill="#22D3EE">$</text><text x="94" y="328" fill="#F8FAFC">echo $PRINCIPLE</text></g>
-      <g clip-path="url(#ab-c9)"><text x="72" y="353" fill="#8B5CF6">→</text><text x="94" y="353" fill="#94A3B8">practical problem-solving · grounded AI · clean full-stack UI</text></g>
+  <g class="ab-mono" font-size="15.5">
+      <g clip-path="url(#ab-dark-c0)"><text x="64" y="128" fill="#22D3EE" font-weight="700">$</text><text x="88" y="128" fill="#F8FAFC" font-weight="600">whoami</text></g>
+      <g clip-path="url(#ab-dark-c1)"><text x="64" y="159" fill="#8B5CF6" font-weight="700">→</text><text x="88" y="159" fill="#A8B6C8" font-weight="400">Ravnoor Kaur · Aspiring Software Developer</text></g>
+      <g clip-path="url(#ab-dark-c2)"><text x="64" y="190" fill="#22D3EE" font-weight="700">$</text><text x="88" y="190" fill="#F8FAFC" font-weight="600">cat education.txt</text></g>
+      <g clip-path="url(#ab-dark-c3)"><text x="64" y="221" fill="#8B5CF6" font-weight="700">→</text><text x="88" y="221" fill="#A8B6C8" font-weight="400">B.Tech CSE (AI &amp; ML) · LPU (2025 – Present)</text></g>
+      <g clip-path="url(#ab-dark-c4)"><text x="64" y="252" fill="#22D3EE" font-weight="700">$</text><text x="88" y="252" fill="#F8FAFC" font-weight="600">cat experience.txt</text></g>
+      <g clip-path="url(#ab-dark-c5)"><text x="64" y="283" fill="#8B5CF6" font-weight="700">→</text><text x="88" y="283" fill="#A8B6C8" font-weight="400">Times of India (Jun 2025 – Jul 2026) · Uplyx Solutions (June 2026)</text></g>
+      <g clip-path="url(#ab-dark-c6)"><text x="64" y="314" fill="#22D3EE" font-weight="700">$</text><text x="88" y="314" fill="#F8FAFC" font-weight="600">ls ./shipped</text></g>
+      <g clip-path="url(#ab-dark-c7)"><text x="64" y="345" fill="#8B5CF6" font-weight="700">→</text><text x="88" y="345" fill="#A8B6C8" font-weight="400">nyaya-sahayak  portfolio  webdev-log  dsa</text></g>
+      <g clip-path="url(#ab-dark-c8)"><text x="64" y="376" fill="#22D3EE" font-weight="700">$</text><text x="88" y="376" fill="#F8FAFC" font-weight="600">echo $PRINCIPLE</text></g>
+      <g clip-path="url(#ab-dark-c9)"><text x="64" y="407" fill="#8B5CF6" font-weight="700">→</text><text x="88" y="407" fill="#A8B6C8" font-weight="400">practical problem-solving · grounded AI · clean full-stack UI</text></g>
   </g>
-  <rect x="72" y="364" width="8" height="14" fill="#67E8F9" class="ab-fade" style="animation-delay:7.4s">
+  <rect x="64" y="400" width="9" height="16" fill="#67E8F9" class="ab-fade" style="animation-delay:6.8s">
     <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.5;.5;1" dur="1.1s" repeatCount="indefinite"/>
   </rect>
   
-  <g class="ab-card" style="animation-delay:1.1s"><g transform="translate(836 70)">
-    <rect width="324" height="88" rx="14" fill="#0B1020" stroke="#22D3EE" stroke-opacity=".26"/>
-    <rect x="0" y="0" width="3" height="88" rx="1.5" fill="#22D3EE"/>
-    <text class="ab-mono" x="22" y="26" font-size="11" letter-spacing="2" fill="#22D3EE">PRIMARY STACK</text>
-    <text class="ab-serif" x="22" y="58" font-size="27" font-weight="300" fill="#F8FAFC">Python &amp; C++</text>
-    <text class="ab-sans" x="22" y="78" font-size="12.5" fill="#94A3B8">DSA practice · Cisco certified</text>
+  <g class="ab-card" style="animation-delay:1.0s"><g transform="translate(828 48)">
+    <rect width="336" height="106" rx="16" fill="#0E1529" stroke="#22D3EE" stroke-opacity=".28"/>
+    <rect x="0" y="0" width="4" height="106" rx="2" fill="#22D3EE"/>
+    <text class="ab-mono" x="24" y="30" font-size="13.5" font-weight="600" letter-spacing="1.8" fill="#22D3EE">PRIMARY STACK</text>
+    <text class="ab-disp" x="24" y="66" font-size="33" font-weight="600" fill="#F8FAFC">Python &amp; C++</text>
+    <text class="ab-sans" x="24" y="92" font-size="15" fill="#A8B6C8">DSA practice · Cisco certified</text>
   </g></g>
-  <g class="ab-card" style="animation-delay:1.55s"><g transform="translate(836 174)">
-    <rect width="324" height="88" rx="14" fill="#0B1020" stroke="#22D3EE" stroke-opacity=".26"/>
-    <rect x="0" y="0" width="3" height="88" rx="1.5" fill="#8B5CF6"/>
-    <text class="ab-mono" x="22" y="26" font-size="11" letter-spacing="2" fill="#8B5CF6">WHERE AI LIVES</text>
-    <text class="ab-serif" x="22" y="58" font-size="27" font-weight="300" fill="#F8FAFC">RAG &amp; LLMs</text>
-    <text class="ab-sans" x="22" y="78" font-size="12.5" fill="#94A3B8">ChromaDB · Gemini · Groq · FastAPI</text>
+  <g class="ab-card" style="animation-delay:1.45s"><g transform="translate(828 172)">
+    <rect width="336" height="106" rx="16" fill="#0E1529" stroke="#22D3EE" stroke-opacity=".28"/>
+    <rect x="0" y="0" width="4" height="106" rx="2" fill="#8B5CF6"/>
+    <text class="ab-mono" x="24" y="30" font-size="13.5" font-weight="600" letter-spacing="1.8" fill="#8B5CF6">WHERE AI LIVES</text>
+    <text class="ab-disp" x="24" y="66" font-size="33" font-weight="600" fill="#F8FAFC">RAG &amp; LLMs</text>
+    <text class="ab-sans" x="24" y="92" font-size="15" fill="#A8B6C8">ChromaDB · Gemini · Groq · FastAPI</text>
   </g></g>
-  <g class="ab-card" style="animation-delay:2.0s"><g transform="translate(836 278)">
-    <rect width="324" height="88" rx="14" fill="#0B1020" stroke="#22D3EE" stroke-opacity=".26"/>
-    <rect x="0" y="0" width="3" height="88" rx="1.5" fill="#22D3EE"/>
-    <text class="ab-mono" x="22" y="26" font-size="11" letter-spacing="2" fill="#22D3EE">DRAWN TO</text>
-    <text class="ab-serif" x="22" y="58" font-size="27" font-weight="300" fill="#F8FAFC">Full-Stack Web</text>
-    <text class="ab-sans" x="22" y="78" font-size="12.5" fill="#94A3B8">React · Node.js · Express · SQL</text>
+  <g class="ab-card" style="animation-delay:1.9s"><g transform="translate(828 296)">
+    <rect width="336" height="106" rx="16" fill="#0E1529" stroke="#22D3EE" stroke-opacity=".28"/>
+    <rect x="0" y="0" width="4" height="106" rx="2" fill="#22D3EE"/>
+    <text class="ab-mono" x="24" y="30" font-size="13.5" font-weight="600" letter-spacing="1.8" fill="#22D3EE">DRAWN TO</text>
+    <text class="ab-disp" x="24" y="66" font-size="33" font-weight="600" fill="#F8FAFC">Full-Stack Web</text>
+    <text class="ab-sans" x="24" y="92" font-size="15" fill="#A8B6C8">React · Node.js · Express · SQL</text>
   </g></g>
 </svg>

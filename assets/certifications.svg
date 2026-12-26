@@ -1,86 +1,86 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-labelledby="ce-t ce-d">
-  <title id="ce-t">Certifications &amp; Academics</title>
-  <desc id="ce-d">10 verified credentials: IBM (Artificial Intelligence Fundamentals, Generative AI in Action, Make Generative AI Work for You), Cisco (C++ Essentials 1, Python Essentials 1), The Times Foundation (Community Development Project Intern), Uplyx Solutions (Industrial Program Training in Machine Learning), Infosys Springboard (Introduction to Artificial Intelligence), Coursera (Python for Data Science, AI &amp; Development), Tech Veda (Effective Time Management).</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" width="1200" height="470" role="img" aria-labelledby="ce-dark-t ce-dark-d">
+  <title id="ce-dark-t">Certifications &amp; Academics</title>
+  <desc id="ce-dark-d">10 verified credentials and academic summary.</desc>
   <defs>
-    <linearGradient id="ce-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1020"/><stop offset="1" stop-color="#050814"/></linearGradient>
-    <radialGradient id="ce-glow" cx="15%" cy="100%" r="70%"><stop offset="0" stop-color="#4C1D95" stop-opacity=".55"/><stop offset="1" stop-color="#4C1D95" stop-opacity="0"/></radialGradient>
-    <linearGradient id="ce-edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8FAFC"/><stop offset=".5" stop-color="#22D3EE"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></linearGradient>
+    <linearGradient id="ce-dark-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1020"/><stop offset="1" stop-color="#050814"/></linearGradient>
+    <radialGradient id="ce-dark-glow" cx="15%" cy="100%" r="70%"><stop offset="0" stop-color="#4C1D95" stop-opacity=".5"/><stop offset="1" stop-color="#4C1D95" stop-opacity="0"/></radialGradient>
+    <linearGradient id="ce-dark-edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8FAFC"/><stop offset=".5" stop-color="#22D3EE"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></linearGradient>
   </defs>
   <style>
-    .ce-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    .ce-mono { font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
     .ce-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
     .ce-tile { animation: ce-in .95s cubic-bezier(.34,1.3,.64,1) both; }
-    .ce-edge { stroke-dasharray: 870; stroke-dashoffset: 870; animation: ce-edge 6s cubic-bezier(.65,0,.35,1) infinite; }
+    .ce-edge { stroke-dasharray: 920; stroke-dashoffset: 920; animation: ce-edge 6s cubic-bezier(.65,0,.35,1) infinite; }
     @keyframes ce-in { from { opacity: 0; transform: translateY(16px) scale(.97); } to { opacity: 1; transform: none; } }
-    @keyframes ce-edge { 0% { stroke-dashoffset: 870; opacity: 1; } 40% { stroke-dashoffset: 0; opacity: 1; } 60%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+    @keyframes ce-edge { 0% { stroke-dashoffset: 920; opacity: 1; } 40% { stroke-dashoffset: 0; opacity: 1; } 60%, 100% { stroke-dashoffset: 0; opacity: 0; } }
     @media (prefers-reduced-motion: reduce) { .ce-tile { animation: none; } .ce-edge { display: none; } }
   </style>
-  <rect width="1200" height="420" rx="20" fill="url(#ce-bg)"/>
-  <rect width="1200" height="420" rx="20" fill="url(#ce-glow)"/>
-  <rect x=".5" y=".5" width="1199" height="419" rx="19.5" fill="none" stroke="#22D3EE" stroke-opacity=".18"/>
+  <rect width="1200" height="470" rx="22" fill="url(#ce-dark-bg)"/>
+  <rect width="1200" height="470" rx="22" fill="url(#ce-dark-glow)"/>
+  <rect x=".5" y=".5" width="1199" height="469" rx="21.5" fill="none" stroke="#22D3EE" stroke-opacity=".24"/>
   
-  <g class="ce-tile" style="animation-delay:0.18s"><g transform="translate(40 40)">
-    <rect width="265" height="170" rx="14" fill="#0B1020" stroke="#22D3EE" stroke-opacity=".24"/>
-    <rect width="265" height="170" rx="14" fill="none" stroke="url(#ce-edge)" stroke-width="1.2" class="ce-edge" style="animation-delay:1.80s"/>
-    <text class="ce-mono" x="22" y="36" font-size="11.5" letter-spacing="2" fill="#8B5CF6">IBM</text>
-    <circle cx="238" cy="31" r="3.5" fill="#22D3EE"/><circle cx="227" cy="31" r="3.5" fill="#22D3EE"/><circle cx="216" cy="31" r="3.5" fill="#22D3EE"/>
-    <line x1="22" y1="54" x2="243" y2="54" stroke="#22D3EE" stroke-opacity=".18"/>
-    <text class="ce-sans" x="22" y="88" font-size="13.5" fill="#F8FAFC">AI Fundamentals</text><text class="ce-sans" x="22" y="111" font-size="13.5" fill="#F8FAFC">Generative AI in Action</text><text class="ce-sans" x="22" y="134" font-size="13.5" fill="#67E8F9">Make Generative AI Work for You</text>
+  <g class="ce-tile" style="animation-delay:0.14s"><g transform="translate(32 34)">
+    <rect width="272" height="190" rx="16" fill="#0E1529" stroke="#22D3EE" stroke-opacity=".28"/>
+    <rect width="272" height="190" rx="16" fill="none" stroke="url(#ce-dark-edge)" stroke-width="1.3" class="ce-edge" style="animation-delay:1.60s"/>
+    <text class="ce-mono" x="22" y="39" font-size="13" font-weight="600" letter-spacing="1.4" fill="#8B5CF6">IBM · SEP 2026</text>
+    <circle cx="246" cy="34" r="4" fill="#22D3EE"/><circle cx="234" cy="34" r="4" fill="#22D3EE"/><circle cx="222" cy="34" r="4" fill="#22D3EE"/>
+    <line x1="22" y1="58" x2="250" y2="58" stroke="#22D3EE" stroke-opacity=".22"/>
+    <text class="ce-sans" x="22" y="96" font-size="16" font-weight="600" fill="#F8FAFC">AI Fundamentals</text><text class="ce-sans" x="22" y="124" font-size="16" font-weight="400" fill="#F8FAFC">Generative AI in Action</text><text class="ce-sans" x="22" y="152" font-size="16" font-weight="400" fill="#67E8F9">Make Generative AI Work</text>
   </g></g>
-  <g class="ce-tile" style="animation-delay:0.28s"><g transform="translate(325 40)">
-    <rect width="265" height="170" rx="14" fill="#0B1020" stroke="#22D3EE" stroke-opacity=".24"/>
-    <rect width="265" height="170" rx="14" fill="none" stroke="url(#ce-edge)" stroke-width="1.2" class="ce-edge" style="animation-delay:2.15s"/>
-    <text class="ce-mono" x="22" y="36" font-size="11.5" letter-spacing="2" fill="#8B5CF6">CISCO</text>
-    <circle cx="238" cy="31" r="3.5" fill="#22D3EE"/><circle cx="227" cy="31" r="3.5" fill="#22D3EE"/>
-    <line x1="22" y1="54" x2="243" y2="54" stroke="#22D3EE" stroke-opacity=".18"/>
-    <text class="ce-sans" x="22" y="88" font-size="13.5" fill="#F8FAFC">C++ Essentials 1</text><text class="ce-sans" x="22" y="111" font-size="13.5" fill="#67E8F9">Python Essentials 1</text>
+  <g class="ce-tile" style="animation-delay:0.22s"><g transform="translate(320 34)">
+    <rect width="272" height="190" rx="16" fill="#0E1529" stroke="#22D3EE" stroke-opacity=".28"/>
+    <rect width="272" height="190" rx="16" fill="none" stroke="url(#ce-dark-edge)" stroke-width="1.3" class="ce-edge" style="animation-delay:1.95s"/>
+    <text class="ce-mono" x="22" y="39" font-size="13" font-weight="600" letter-spacing="1.4" fill="#8B5CF6">CISCO · 2026</text>
+    <circle cx="246" cy="34" r="4" fill="#22D3EE"/><circle cx="234" cy="34" r="4" fill="#22D3EE"/>
+    <line x1="22" y1="58" x2="250" y2="58" stroke="#22D3EE" stroke-opacity=".22"/>
+    <text class="ce-sans" x="22" y="96" font-size="16" font-weight="600" fill="#F8FAFC">C++ Essentials 1 (Feb)</text><text class="ce-sans" x="22" y="124" font-size="16" font-weight="400" fill="#67E8F9">Python Essentials 1 (Jan)</text>
   </g></g>
-  <g class="ce-tile" style="animation-delay:0.38s"><g transform="translate(610 40)">
-    <rect width="265" height="170" rx="14" fill="#0B1020" stroke="#22D3EE" stroke-opacity=".24"/>
-    <rect width="265" height="170" rx="14" fill="none" stroke="url(#ce-edge)" stroke-width="1.2" class="ce-edge" style="animation-delay:2.50s"/>
-    <text class="ce-mono" x="22" y="36" font-size="11.5" letter-spacing="2" fill="#8B5CF6">TIMES FOUNDATION</text>
-    <circle cx="238" cy="31" r="3.5" fill="#22D3EE"/>
-    <line x1="22" y1="54" x2="243" y2="54" stroke="#22D3EE" stroke-opacity=".18"/>
-    <text class="ce-sans" x="22" y="88" font-size="13.5" fill="#F8FAFC">Community Development</text><text class="ce-sans" x="22" y="111" font-size="13.5" fill="#67E8F9">Project Intern · Jul 2026</text>
+  <g class="ce-tile" style="animation-delay:0.30s"><g transform="translate(608 34)">
+    <rect width="272" height="190" rx="16" fill="#0E1529" stroke="#22D3EE" stroke-opacity=".28"/>
+    <rect width="272" height="190" rx="16" fill="none" stroke="url(#ce-dark-edge)" stroke-width="1.3" class="ce-edge" style="animation-delay:2.30s"/>
+    <text class="ce-mono" x="22" y="39" font-size="13" font-weight="600" letter-spacing="1.4" fill="#8B5CF6">TIMES FOUNDATION</text>
+    <circle cx="246" cy="34" r="4" fill="#22D3EE"/>
+    <line x1="22" y1="58" x2="250" y2="58" stroke="#22D3EE" stroke-opacity=".22"/>
+    <text class="ce-sans" x="22" y="96" font-size="16" font-weight="600" fill="#F8FAFC">Community Development</text><text class="ce-sans" x="22" y="124" font-size="16" font-weight="400" fill="#67E8F9">Project Intern · Jul 2026</text>
   </g></g>
-  <g class="ce-tile" style="animation-delay:0.48s"><g transform="translate(895 40)">
-    <rect width="265" height="170" rx="14" fill="#0B1020" stroke="#22D3EE" stroke-opacity=".24"/>
-    <rect width="265" height="170" rx="14" fill="none" stroke="url(#ce-edge)" stroke-width="1.2" class="ce-edge" style="animation-delay:2.85s"/>
-    <text class="ce-mono" x="22" y="36" font-size="11.5" letter-spacing="2" fill="#8B5CF6">UPLYX SOLUTIONS</text>
-    <circle cx="238" cy="31" r="3.5" fill="#22D3EE"/>
-    <line x1="22" y1="54" x2="243" y2="54" stroke="#22D3EE" stroke-opacity=".18"/>
-    <text class="ce-sans" x="22" y="88" font-size="13.5" fill="#F8FAFC">Industrial Program Training</text><text class="ce-sans" x="22" y="111" font-size="13.5" fill="#67E8F9">in Machine Learning · Jun 2026</text>
+  <g class="ce-tile" style="animation-delay:0.38s"><g transform="translate(896 34)">
+    <rect width="272" height="190" rx="16" fill="#0E1529" stroke="#22D3EE" stroke-opacity=".28"/>
+    <rect width="272" height="190" rx="16" fill="none" stroke="url(#ce-dark-edge)" stroke-width="1.3" class="ce-edge" style="animation-delay:2.65s"/>
+    <text class="ce-mono" x="22" y="39" font-size="13" font-weight="600" letter-spacing="1.4" fill="#8B5CF6">UPLYX SOLUTIONS</text>
+    <circle cx="246" cy="34" r="4" fill="#22D3EE"/>
+    <line x1="22" y1="58" x2="250" y2="58" stroke="#22D3EE" stroke-opacity=".22"/>
+    <text class="ce-sans" x="22" y="96" font-size="14.5" font-weight="600" fill="#F8FAFC">Industrial Program Training</text><text class="ce-sans" x="22" y="124" font-size="14.5" font-weight="400" fill="#67E8F9">in Machine Learning · Jun 2026</text>
   </g></g>
-  <g class="ce-tile" style="animation-delay:0.58s"><g transform="translate(40 230)">
-    <rect width="265" height="170" rx="14" fill="#0B1020" stroke="#22D3EE" stroke-opacity=".24"/>
-    <rect width="265" height="170" rx="14" fill="none" stroke="url(#ce-edge)" stroke-width="1.2" class="ce-edge" style="animation-delay:3.20s"/>
-    <text class="ce-mono" x="22" y="36" font-size="11.5" letter-spacing="2" fill="#8B5CF6">INFOSYS</text>
-    <circle cx="238" cy="31" r="3.5" fill="#22D3EE"/>
-    <line x1="22" y1="54" x2="243" y2="54" stroke="#22D3EE" stroke-opacity=".18"/>
-    <text class="ce-sans" x="22" y="88" font-size="13.5" fill="#F8FAFC">Introduction to</text><text class="ce-sans" x="22" y="111" font-size="13.5" fill="#67E8F9">Artificial Intelligence · Mar 2026</text>
+  <g class="ce-tile" style="animation-delay:0.46s"><g transform="translate(32 246)">
+    <rect width="272" height="190" rx="16" fill="#0E1529" stroke="#22D3EE" stroke-opacity=".28"/>
+    <rect width="272" height="190" rx="16" fill="none" stroke="url(#ce-dark-edge)" stroke-width="1.3" class="ce-edge" style="animation-delay:3.00s"/>
+    <text class="ce-mono" x="22" y="39" font-size="13" font-weight="600" letter-spacing="1.4" fill="#8B5CF6">INFOSYS · MAR 2026</text>
+    <circle cx="246" cy="34" r="4" fill="#22D3EE"/>
+    <line x1="22" y1="58" x2="250" y2="58" stroke="#22D3EE" stroke-opacity=".22"/>
+    <text class="ce-sans" x="22" y="96" font-size="16" font-weight="600" fill="#F8FAFC">Introduction to</text><text class="ce-sans" x="22" y="124" font-size="16" font-weight="400" fill="#67E8F9">Artificial Intelligence</text>
   </g></g>
-  <g class="ce-tile" style="animation-delay:0.68s"><g transform="translate(325 230)">
-    <rect width="265" height="170" rx="14" fill="#0B1020" stroke="#22D3EE" stroke-opacity=".24"/>
-    <rect width="265" height="170" rx="14" fill="none" stroke="url(#ce-edge)" stroke-width="1.2" class="ce-edge" style="animation-delay:3.55s"/>
-    <text class="ce-mono" x="22" y="36" font-size="11.5" letter-spacing="2" fill="#8B5CF6">COURSERA</text>
-    <circle cx="238" cy="31" r="3.5" fill="#22D3EE"/>
-    <line x1="22" y1="54" x2="243" y2="54" stroke="#22D3EE" stroke-opacity=".18"/>
-    <text class="ce-sans" x="22" y="88" font-size="13.5" fill="#F8FAFC">Python for Data Science,</text><text class="ce-sans" x="22" y="111" font-size="13.5" fill="#67E8F9">AI &amp; Development · Jan 2026</text>
+  <g class="ce-tile" style="animation-delay:0.54s"><g transform="translate(320 246)">
+    <rect width="272" height="190" rx="16" fill="#0E1529" stroke="#22D3EE" stroke-opacity=".28"/>
+    <rect width="272" height="190" rx="16" fill="none" stroke="url(#ce-dark-edge)" stroke-width="1.3" class="ce-edge" style="animation-delay:3.35s"/>
+    <text class="ce-mono" x="22" y="39" font-size="13" font-weight="600" letter-spacing="1.4" fill="#8B5CF6">COURSERA · JAN 2026</text>
+    <circle cx="246" cy="34" r="4" fill="#22D3EE"/>
+    <line x1="22" y1="58" x2="250" y2="58" stroke="#22D3EE" stroke-opacity=".22"/>
+    <text class="ce-sans" x="22" y="96" font-size="16" font-weight="600" fill="#F8FAFC">Python for Data Science,</text><text class="ce-sans" x="22" y="124" font-size="16" font-weight="400" fill="#67E8F9">AI &amp; Development</text>
   </g></g>
-  <g class="ce-tile" style="animation-delay:0.78s"><g transform="translate(610 230)">
-    <rect width="265" height="170" rx="14" fill="#0B1020" stroke="#22D3EE" stroke-opacity=".24"/>
-    <rect width="265" height="170" rx="14" fill="none" stroke="url(#ce-edge)" stroke-width="1.2" class="ce-edge" style="animation-delay:3.90s"/>
-    <text class="ce-mono" x="22" y="36" font-size="11.5" letter-spacing="2" fill="#8B5CF6">TECH VEDA</text>
-    <circle cx="238" cy="31" r="3.5" fill="#22D3EE"/>
-    <line x1="22" y1="54" x2="243" y2="54" stroke="#22D3EE" stroke-opacity=".18"/>
-    <text class="ce-sans" x="22" y="88" font-size="13.5" fill="#F8FAFC">Effective Time</text><text class="ce-sans" x="22" y="111" font-size="13.5" fill="#67E8F9">Management · Oct 2025</text>
+  <g class="ce-tile" style="animation-delay:0.62s"><g transform="translate(608 246)">
+    <rect width="272" height="190" rx="16" fill="#0E1529" stroke="#22D3EE" stroke-opacity=".28"/>
+    <rect width="272" height="190" rx="16" fill="none" stroke="url(#ce-dark-edge)" stroke-width="1.3" class="ce-edge" style="animation-delay:3.70s"/>
+    <text class="ce-mono" x="22" y="39" font-size="13" font-weight="600" letter-spacing="1.4" fill="#8B5CF6">TECH VEDA · OCT 2025</text>
+    <circle cx="246" cy="34" r="4" fill="#22D3EE"/>
+    <line x1="22" y1="58" x2="250" y2="58" stroke="#22D3EE" stroke-opacity=".22"/>
+    <text class="ce-sans" x="22" y="96" font-size="16" font-weight="600" fill="#F8FAFC">Effective Time</text><text class="ce-sans" x="22" y="124" font-size="16" font-weight="400" fill="#67E8F9">Management</text>
   </g></g>
-  <g class="ce-tile" style="animation-delay:0.88s"><g transform="translate(895 230)">
-    <rect width="265" height="170" rx="14" fill="#0B1020" stroke="#22D3EE" stroke-opacity=".24"/>
-    <rect width="265" height="170" rx="14" fill="none" stroke="url(#ce-edge)" stroke-width="1.2" class="ce-edge" style="animation-delay:4.25s"/>
-    <text class="ce-mono" x="22" y="36" font-size="11.5" letter-spacing="2" fill="#8B5CF6">ACADEMICS</text>
+  <g class="ce-tile" style="animation-delay:0.70s"><g transform="translate(896 246)">
+    <rect width="272" height="190" rx="16" fill="#0E1529" stroke="#22D3EE" stroke-opacity=".28"/>
+    <rect width="272" height="190" rx="16" fill="none" stroke="url(#ce-dark-edge)" stroke-width="1.3" class="ce-edge" style="animation-delay:4.05s"/>
+    <text class="ce-mono" x="22" y="39" font-size="13" font-weight="600" letter-spacing="1.4" fill="#8B5CF6">ACADEMICS</text>
     
-    <line x1="22" y1="54" x2="243" y2="54" stroke="#22D3EE" stroke-opacity=".18"/>
-    <text class="ce-sans" x="22" y="88" font-size="13.5" fill="#F8FAFC">B.Tech CSE (AI &amp; ML) · 8.44</text><text class="ce-sans" x="22" y="111" font-size="13.5" fill="#67E8F9">Class XII 82% · Class X 91%</text>
+    <line x1="22" y1="58" x2="250" y2="58" stroke="#22D3EE" stroke-opacity=".22"/>
+    <text class="ce-sans" x="22" y="96" font-size="14.5" font-weight="600" fill="#F8FAFC">B.Tech CSE (AI &amp; ML) · 8.44</text><text class="ce-sans" x="22" y="124" font-size="16" font-weight="400" fill="#67E8F9">XII 82% · X 91%</text>
   </g></g>
 </svg>

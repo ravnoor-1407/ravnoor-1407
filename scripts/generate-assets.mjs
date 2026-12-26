@@ -1,42 +1,107 @@
 #!/usr/bin/env node
 /**
- * Generates editorial animated SVG assets for Ravnoor Kaur's GitHub profile
- * README, modeled on the Sushmitadasari-main editorial layout and styled with
- * the portfolio's "Cyber Midnight & Electric Purple" palette:
- *   - assets/ravnoor-hero-portrait.svg (1200x480)
- *   - assets/title-{about,recognition,work,toolkit,commits,certifications,connect}.svg (1200x120)
- *   - assets/about-intro.svg (1200x420)
- *   - assets/achievement-motif-v2.svg (1200x430)
- *   - assets/project-{nyaya-sahayak,portfolio,webdev-progress,leetcode-dsa}.svg (1200x370)
- *   - assets/tech-constellation-v2.svg (1200x500)
- *   - assets/certifications.svg (1200x420)
- *   - assets/footer-signature-v2.svg (1200x230)
+ * Generates high-readability, dual-theme (dark & light) editorial animated SVG
+ * assets for Ravnoor Kaur's GitHub profile README directly from
+ * site/data/profile.json (+ live overrides from stats.json & contributions.json).
+ *
+ * Typography:
+ *   - Display headings: Playfair Display (serif fallbacks)
+ *   - Subheadings / eyebrows / labels: JetBrains Mono, IBM Plex Mono (mono fallbacks)
+ *   - Body copy: clean system sans-serif
  */
 
 import fs from "node:fs";
 import path from "node:path";
 
-const C = {
-  bg0: "#0B1020",
-  bg1: "#050814",
-  bgDeep: "#10162F",
-  panel: "#0E1529",
-  panelSoft: "#161F3F",
-  violetDeep: "#4C1D95",
-  violet: "#8B5CF6",
-  cyan: "#22D3EE",
-  cyanSoft: "#67E8F9",
-  ivory: "#F8FAFC",
-  muted: "#94A3B8",
-  faint: "#64748B",
-  gold: "#38BDF8",
-  easy: "#22C55E",
-  med: "#F59E0B",
-  hard: "#F43F5E",
+const profile = JSON.parse(fs.readFileSync(path.resolve("site/data/profile.json"), "utf8"));
+const stats = fs.existsSync(path.resolve("site/data/stats.json"))
+  ? JSON.parse(fs.readFileSync(path.resolve("site/data/stats.json"), "utf8"))
+  : null;
+const contribs = fs.existsSync(path.resolve("site/data/contributions.json"))
+  ? JSON.parse(fs.readFileSync(path.resolve("site/data/contributions.json"), "utf8"))
+  : null;
+
+const LC = stats?.leetcode
+  ? { easy: stats.leetcode.easy, medium: stats.leetcode.medium, hard: stats.leetcode.hard }
+  : profile.leetcode;
+const lcTotal = LC.easy + LC.medium + LC.hard;
+
+const CONTRIB_TOTAL = contribs?.days
+  ? contribs.days.reduce((s, d) => s + (d.count || 0), 0)
+  : contribs?.total ?? 0;
+const CONTRIB_ACTIVE = contribs?.days
+  ? contribs.days.filter((d) => (d.count || 0) > 0).length
+  : 0;
+
+const THEMES = {
+  dark: {
+    suffix: "",
+    bg0: "#0B1020",
+    bg1: "#050814",
+    bgGradMid: "#161F3F",
+    bgDeep: "#10162F",
+    panel: "#0E1529",
+    panelSoft: "#161F3F",
+    violetDeep: "#4C1D95",
+    violet: "#8B5CF6",
+    cyan: "#22D3EE",
+    cyanSoft: "#67E8F9",
+    ivory: "#F8FAFC",
+    muted: "#A8B6C8",
+    faint: "#64748B",
+    gold: "#38BDF8",
+    green: "#3FB950",
+    easy: "#22C55E",
+    med: "#F59E0B",
+    hard: "#F43F5E",
+    sheenMid: "#FFFFFF",
+    glowOp: ".68",
+    borderOp: ".24",
+    scanOp: ".022",
+    photoGradeOp: ".84",
+    panelFillOp: ".90",
+  },
+  light: {
+    suffix: "-light",
+    bg0: "#F8FAFC",
+    bg1: "#EEF2FF",
+    bgGradMid: "#E0E7FF",
+    bgDeep: "#FFFFFF",
+    panel: "#FFFFFF",
+    panelSoft: "#E2E8F0",
+    violetDeep: "#DDD6FE",
+    violet: "#6D28D9",
+    cyan: "#0891B2",
+    cyanSoft: "#0E7490",
+    ivory: "#0F172A",
+    muted: "#334155",
+    faint: "#94A3B8",
+    gold: "#0284C7",
+    green: "#15803D",
+    easy: "#16A34A",
+    med: "#D97706",
+    hard: "#E11D48",
+    sheenMid: "#0891B2",
+    glowOp: ".40",
+    borderOp: ".30",
+    scanOp: ".02",
+    photoGradeOp: ".42",
+    panelFillOp: ".94",
+  },
 };
 
-const SERIF = `Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif`;
-const MONO = `ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace`;
+const LANG_COLORS = {
+  Python: "#3776AB",
+  "C++": "#8B5CF6",
+  JavaScript: "#F59E0B",
+  CSS: "#22D3EE",
+  HTML: "#F43F5E",
+  TypeScript: "#3178C6",
+  C: "#64748B",
+};
+
+const DISPLAY = `"Playfair Display", Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif`;
+const MONO = `"JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
 const SANS = `-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif`;
 
 const esc = (s) =>
@@ -46,301 +111,236 @@ const esc = (s) =>
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 
-// Conservative monospace char width estimate + generous horizontal padding so
-// chips never clip across Windows/macOS/Linux fonts.
-const chipWidth = (text, fontSize = 11.5, padX = 16) =>
-  Math.ceil(text.length * fontSize * 0.64 + padX * 2);
+const chipWidth = (text, fontSize = 13.5, padX = 15) =>
+  Math.ceil(text.length * fontSize * 0.65 + padX * 2);
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const fmtDate = (iso) => {
+  if (!iso) return "";
+  const d = new Date(iso);
+  return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+};
 
 const OUT_DIR = path.resolve("assets");
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
-const write = (name, svg) => {
-  fs.writeFileSync(path.join(OUT_DIR, name), svg.replace(/\r\n/g, "\n"), "utf8");
+const write = (base, themeName, svg) => {
+  const filename = `${base}${THEMES[themeName].suffix}.svg`;
+  fs.writeFileSync(path.join(OUT_DIR, filename), svg.replace(/\r\n/g, "\n"), "utf8");
 };
 
-// Load portrait if present
 const portraitPath = path.resolve("site/assets/img/ravnoor-portrait-editorial.jpg");
 const portraitB64 = fs.existsSync(portraitPath)
   ? fs.readFileSync(portraitPath).toString("base64")
   : "";
 
-// Shared profile stats (single source of truth inside this generator)
-const PROFILE = {
-  cgpa: "8.44",
-  classXII: "82%",
-  classX: "91%",
-  internships: "2",
-  certifications: "10",
-  leetcode: { easy: 11, medium: 7, hard: 1 },
-};
-const lcTotal = PROFILE.leetcode.easy + PROFILE.leetcode.medium + PROFILE.leetcode.hard;
+const latestShort = stats?.github?.latestRepo?.name || "";
 
 /* ------------------------------------------------------------------ HERO */
-function buildHero() {
+function buildHero(tName) {
+  const C = THEMES[tName];
+  const uid = `hero-${tName}`;
   const portraitBlock = portraitB64
-    ? `<image href="data:image/jpeg;base64,${portraitB64}" x="847" y="84" width="236" height="296" preserveAspectRatio="xMidYMin slice"/>`
-    : `<rect x="847" y="84" width="236" height="296" fill="${C.panelSoft}"/>`;
+    ? `<image href="data:image/jpeg;base64,${portraitB64}" x="845" y="78" width="248" height="316" preserveAspectRatio="xMidYMin slice"/>`
+    : `<rect x="845" y="78" width="248" height="316" fill="${C.panelSoft}"/>`;
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" width="1200" height="480" role="img" aria-labelledby="hero-title hero-desc">
-  <title id="hero-title">Ravnoor Kaur — Aspiring Software Developer &amp; AI/ML Undergrad.</title>
-  <desc id="hero-desc">B.Tech CSE (AI &amp; ML) at Lovely Professional University, CGPA ${PROFILE.cgpa}. Building grounded AI assistants and clean, fast full-stack web applications.</desc>
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500" role="img" aria-labelledby="${uid}-title ${uid}-desc">
+  <title id="${uid}-title">${esc(profile.name)} — ${esc(profile.role)}.</title>
+  <desc id="${uid}-desc">${esc(profile.degree)} at ${esc(profile.university)}, CGPA ${esc(profile.academics.cgpa)}. ${esc(profile.tagline)}</desc>
 
   <defs>
-    <radialGradient id="hero-bg" cx="72%" cy="38%" r="80%">
-      <stop offset="0" stop-color="#161F3F"/>
+    <radialGradient id="${uid}-bg" cx="72%" cy="38%" r="80%">
+      <stop offset="0" stop-color="${C.bgGradMid}"/>
       <stop offset=".55" stop-color="${C.bg0}"/>
       <stop offset="1" stop-color="${C.bg1}"/>
     </radialGradient>
-    <radialGradient id="hero-light-a" cx="50%" cy="50%" r="50%">
-      <stop offset="0" stop-color="${C.violetDeep}" stop-opacity=".75"/>
+    <radialGradient id="${uid}-la" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="${C.violetDeep}" stop-opacity="${C.glowOp}"/>
       <stop offset="1" stop-color="${C.violetDeep}" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="hero-light-b" cx="50%" cy="50%" r="50%">
+    <radialGradient id="${uid}-lb" cx="50%" cy="50%" r="50%">
       <stop offset="0" stop-color="${C.cyan}" stop-opacity=".22"/>
       <stop offset="1" stop-color="${C.cyan}" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="hero-name-grad" gradientUnits="userSpaceOnUse" x1="60" y1="0" x2="460" y2="0">
+    <linearGradient id="${uid}-name" gradientUnits="userSpaceOnUse" x1="60" y1="0" x2="480" y2="0">
       <stop offset="0" stop-color="${C.ivory}"/>
       <stop offset=".55" stop-color="${C.cyanSoft}"/>
       <stop offset="1" stop-color="${C.violet}"/>
     </linearGradient>
-    <linearGradient id="hero-sheen" gradientUnits="userSpaceOnUse" x1="-260" y1="0" x2="-40" y2="0">
+    <linearGradient id="${uid}-sheen" gradientUnits="userSpaceOnUse" x1="-260" y1="0" x2="-40" y2="0">
       <stop offset="0" stop-color="${C.ivory}" stop-opacity="0"/>
-      <stop offset=".5" stop-color="#FFFFFF" stop-opacity=".85"/>
+      <stop offset=".5" stop-color="${C.sheenMid}" stop-opacity=".75"/>
       <stop offset="1" stop-color="${C.ivory}" stop-opacity="0"/>
       <animateTransform attributeName="gradientTransform" type="translate" values="0 0;760 0;760 0" keyTimes="0;.35;1" dur="8s" begin="3s" repeatCount="indefinite"/>
     </linearGradient>
-    <linearGradient id="hero-scan" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="${C.cyan}" stop-opacity="0"/>
-      <stop offset=".5" stop-color="${C.cyan}" stop-opacity=".07"/>
-      <stop offset="1" stop-color="${C.cyan}" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="hero-rule" x1="0" y1="0" x2="1" y2="0">
+    <linearGradient id="${uid}-rule" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="${C.violet}" stop-opacity="0"/>
       <stop offset=".2" stop-color="${C.cyan}"/>
       <stop offset=".75" stop-color="${C.violet}"/>
       <stop offset="1" stop-color="${C.violetDeep}" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="hero-orbit-grad" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="${uid}-orbit" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="${C.cyan}" stop-opacity=".6"/>
-      <stop offset="1" stop-color="${C.violetDeep}" stop-opacity=".08"/>
+      <stop offset="1" stop-color="${C.violetDeep}" stop-opacity=".1"/>
     </linearGradient>
-    <pattern id="hero-grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M40 0H0V40" fill="none" stroke="${C.cyan}" stroke-opacity=".07" stroke-width="1"/>
+    <pattern id="${uid}-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="${C.cyan}" stroke-opacity=".09" stroke-width="1"/>
     </pattern>
-    <radialGradient id="hero-grid-fade" cx="68%" cy="45%" r="55%">
-      <stop offset="0" stop-color="#fff"/>
-      <stop offset="1" stop-color="#000"/>
-    </radialGradient>
-    <mask id="hero-grid-mask">
-      <rect width="1200" height="480" fill="url(#hero-grid-fade)"/>
-    </mask>
-    <filter id="hero-glow" x="-20%" y="-200%" width="140%" height="500%">
-      <feGaussianBlur stdDeviation="4" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <clipPath id="hero-arch"><path d="M847 380 V202 A118 118 0 0 1 1083 202 V380 Z"/></clipPath>
-    <linearGradient id="hero-photo-grade" x1="0" y1="0" x2="0" y2="1">
-      <stop offset=".62" stop-color="${C.bg0}" stop-opacity="0"/>
-      <stop offset=".88" stop-color="${C.bg0}" stop-opacity=".42"/>
-      <stop offset="1" stop-color="${C.bg1}" stop-opacity=".86"/>
-    </linearGradient>
-    <linearGradient id="hero-photo-sheen" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
-      <stop offset=".5" stop-color="#FFFFFF" stop-opacity=".18"/>
-      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="hero-frame-grad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="${C.cyan}"/>
-      <stop offset=".5" stop-color="${C.violet}"/>
-      <stop offset="1" stop-color="${C.gold}"/>
-    </linearGradient>
-    <path id="hero-signal-path" d="M600 342 C 680 338, 740 330, 780 318 S 828 300, 847 300"/>
-    <clipPath id="hero-clip"><rect width="1200" height="480" rx="20"/></clipPath>
+    <radialGradient id="${uid}-gfade" cx="68%" cy="45%" r="55%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
+    <mask id="${uid}-gmask"><rect width="1200" height="500" fill="url(#${uid}-gfade)"/></mask>
+    <filter id="${uid}-glow" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <clipPath id="${uid}-arch"><path d="M845 394 V202 A124 124 0 0 1 1093 202 V394 Z"/></clipPath>
+    <linearGradient id="${uid}-pgrade" x1="0" y1="0" x2="0" y2="1"><stop offset=".68" stop-color="${C.bg0}" stop-opacity="0"/><stop offset="1" stop-color="${C.bg1}" stop-opacity="${C.photoGradeOp}"/></linearGradient>
+    <linearGradient id="${uid}-frame" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${C.cyan}"/><stop offset=".5" stop-color="${C.violet}"/><stop offset="1" stop-color="${C.gold}"/></linearGradient>
+    <path id="${uid}-sigpath" d="M620 342 C 700 338, 750 330, 790 318 S 828 300, 845 300"/>
+    <clipPath id="${uid}-clip"><rect width="1200" height="500" rx="22"/></clipPath>
   </defs>
 
   <style>
-    .hero-serif { font-family: ${SERIF}; }
-    .hero-mono { font-family: ${MONO}; }
-    .hero-sans { font-family: ${SANS}; }
-    .hero-rise { animation: hero-rise 1.3s cubic-bezier(.16,1,.3,1) both; }
-    .hero-fade { animation: hero-fade 1.5s cubic-bezier(.16,1,.3,1) both; }
-    .d1 { animation-delay: .12s; } .d2 { animation-delay: .3s; } .d3 { animation-delay: .52s; }
-    .d4 { animation-delay: .78s; } .d5 { animation-delay: 1.05s; } .d6 { animation-delay: 1.35s; }
-    .hero-draw { stroke-dasharray: 900; stroke-dashoffset: 900; animation: hero-draw 2.2s cubic-bezier(.65,0,.35,1) .8s forwards; }
-    .hero-signal { stroke-dasharray: 500; stroke-dashoffset: 500; animation: hero-draw 2s cubic-bezier(.65,0,.35,1) 2s forwards; }
-    .hero-portrait { animation: hero-photo 1.5s cubic-bezier(.16,1,.3,1) .45s both; }
-    .hero-frame { stroke-dasharray: 900; stroke-dashoffset: 900; animation: hero-draw 2.2s cubic-bezier(.65,0,.35,1) .9s forwards; }
-    @keyframes hero-photo { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
-    @keyframes hero-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-    @keyframes hero-fade { from { opacity: 0; } to { opacity: 1; } }
-    @keyframes hero-draw { to { stroke-dashoffset: 0; } }
+    .hr-disp { font-family: ${DISPLAY}; }
+    .hr-mono { font-family: ${MONO}; }
+    .hr-sans { font-family: ${SANS}; }
+    .hr-rise { animation: hr-rise 1.2s cubic-bezier(.16,1,.3,1) both; }
+    .hr-fade { animation: hr-fade 1.4s cubic-bezier(.16,1,.3,1) both; }
+    .d1 { animation-delay: .12s; } .d2 { animation-delay: .28s; } .d3 { animation-delay: .5s; }
+    .d4 { animation-delay: .72s; } .d5 { animation-delay: .96s; } .d6 { animation-delay: 1.2s; }
+    .hr-draw { stroke-dasharray: 900; stroke-dashoffset: 900; animation: hr-draw 2s cubic-bezier(.65,0,.35,1) .75s forwards; }
+    .hr-frame { stroke-dasharray: 960; stroke-dashoffset: 960; animation: hr-draw 2.1s cubic-bezier(.65,0,.35,1) .85s forwards; }
+    @keyframes hr-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+    @keyframes hr-fade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes hr-draw { to { stroke-dashoffset: 0; } }
     @media (prefers-reduced-motion: reduce) {
-      .hero-rise, .hero-fade, .hero-portrait { animation: none; }
-      .hero-frame, .hero-draw, .hero-signal { animation: none; stroke-dashoffset: 0; }
-      .hero-motion { display: none; }
+      .hr-rise, .hr-fade { animation: none; }
+      .hr-frame, .hr-draw { animation: none; stroke-dashoffset: 0; }
+      .hr-motion { display: none; }
     }
   </style>
 
-  <g clip-path="url(#hero-clip)">
-    <rect width="1200" height="480" fill="url(#hero-bg)"/>
-
-    <!-- Ambient glow fields -->
-    <ellipse cx="900" cy="140" rx="420" ry="300" fill="url(#hero-light-a)">
-      <animateTransform attributeName="transform" type="translate" values="0 0; -55 26; 0 0" dur="22s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1; .45 0 .55 1"/>
+  <g clip-path="url(#${uid}-clip)">
+    <rect width="1200" height="500" fill="url(#${uid}-bg)"/>
+    <ellipse cx="900" cy="145" rx="430" ry="310" fill="url(#${uid}-la)">
+      <animateTransform attributeName="transform" type="translate" values="0 0; -50 24; 0 0" dur="22s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1; .45 0 .55 1"/>
     </ellipse>
-    <ellipse cx="180" cy="460" rx="360" ry="220" fill="url(#hero-light-b)">
-      <animateTransform attributeName="transform" type="translate" values="0 0; 65 -22; 0 0" dur="28s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1; .45 0 .55 1"/>
+    <ellipse cx="180" cy="465" rx="370" ry="230" fill="url(#${uid}-lb)">
+      <animateTransform attributeName="transform" type="translate" values="0 0; 60 -20; 0 0" dur="28s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1; .45 0 .55 1"/>
     </ellipse>
+    <rect width="1200" height="500" fill="url(#${uid}-grid)" mask="url(#${uid}-gmask)"/>
 
-    <!-- Grid + scanline -->
-    <rect width="1200" height="480" fill="url(#hero-grid)" mask="url(#hero-grid-mask)"/>
-    <rect class="hero-motion" x="0" y="-140" width="1200" height="140" fill="url(#hero-scan)">
-      <animate attributeName="y" values="-140;480" dur="11s" begin="2s" repeatCount="indefinite"/>
-    </rect>
-
-    <!-- Drifting particles -->
-    <g class="hero-motion" fill="${C.cyanSoft}">
-      <circle cx="560" cy="120" r="1.4"><animate attributeName="opacity" values="0;.9;0" dur="4.2s" repeatCount="indefinite"/><animate attributeName="cy" values="120;96" dur="4.2s" repeatCount="indefinite"/></circle>
-      <circle cx="700" cy="70" r="1.1"><animate attributeName="opacity" values="0;.8;0" dur="5.6s" begin="1s" repeatCount="indefinite"/><animate attributeName="cy" values="70;48" dur="5.6s" begin="1s" repeatCount="indefinite"/></circle>
-      <circle cx="1120" cy="380" r="1.6"><animate attributeName="opacity" values="0;.9;0" dur="4.8s" begin="2s" repeatCount="indefinite"/><animate attributeName="cy" values="380;352" dur="4.8s" begin="2s" repeatCount="indefinite"/></circle>
-      <circle cx="760" cy="420" r="1.2"><animate attributeName="opacity" values="0;.7;0" dur="6s" begin=".5s" repeatCount="indefinite"/><animate attributeName="cy" values="420;396" dur="6s" begin=".5s" repeatCount="indefinite"/></circle>
-      <circle cx="1060" cy="60" r="1.3"><animate attributeName="opacity" values="0;.85;0" dur="5s" begin="3s" repeatCount="indefinite"/><animate attributeName="cy" values="60;40" dur="5s" begin="3s" repeatCount="indefinite"/></circle>
-      <circle cx="640" cy="250" r="1"><animate attributeName="opacity" values="0;.7;0" dur="4.4s" begin="2.5s" repeatCount="indefinite"/><animate attributeName="cy" values="250;226" dur="4.4s" begin="2.5s" repeatCount="indefinite"/></circle>
-    </g>
-
-    <!-- Orbital rings framing portrait -->
-    <g transform="translate(965 232)" class="hero-fade d3">
-      <circle r="212" fill="none" stroke="${C.violet}" stroke-opacity=".18" stroke-dasharray="1 10">
+    <g transform="translate(969 240)" class="hr-fade d3">
+      <circle r="218" fill="none" stroke="${C.violet}" stroke-opacity=".22" stroke-dasharray="1 10">
         <animateTransform attributeName="transform" type="rotate" from="0" to="-360" dur="140s" repeatCount="indefinite"/>
       </circle>
-      <circle r="190" fill="none" stroke="url(#hero-orbit-grad)" stroke-width="1"/>
-      <circle r="160" fill="none" stroke="${C.cyan}" stroke-opacity=".18" stroke-dasharray="2 7"/>
-      <g class="hero-motion">
-        <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="95s" repeatCount="indefinite"/>
-        <circle cx="0" cy="160" r="2.5" fill="${C.ivory}"/>
-        <circle cx="-160" cy="0" r="2" fill="${C.cyan}" fill-opacity=".8"/>
+      <circle r="196" fill="none" stroke="url(#${uid}-orbit)" stroke-width="1.2"/>
+      <circle r="166" fill="none" stroke="${C.cyan}" stroke-opacity=".2" stroke-dasharray="2 7"/>
+      <g class="hr-motion">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="72s" repeatCount="indefinite"/>
+        <circle cx="196" cy="0" r="3.8" fill="${C.cyan}" filter="url(#${uid}-glow)"/>
+        <circle cx="-138" cy="-138" r="2.6" fill="${C.violet}"/>
+      </g>
+      <g class="hr-mono" font-size="13.5" font-weight="600" letter-spacing="1.6" fill="${C.muted}">
+        <g transform="translate(-122 -162)"><circle r="3.5" fill="${C.cyan}"/><text x="10" y="5">RAG</text></g>
+        <g transform="translate(152 -102)"><circle r="3.5" fill="${C.violet}"/><text x="10" y="5">API</text></g>
+        <g transform="translate(152 118)"><circle r="3.5" fill="${C.cyan}"/><text x="10" y="5">DATA</text></g>
+        <g transform="translate(-162 46)"><circle r="3.5" fill="${C.violet}"/><text x="-12" y="5" text-anchor="end">UI</text></g>
       </g>
     </g>
 
-    <!-- Editorial arched portrait (crisp color, subtle bottom vignette) -->
-    <g class="hero-portrait">
-      <path d="M835 392 V202 A130 130 0 0 1 1095 202 V392 Z" fill="none" stroke="${C.violet}" stroke-opacity=".3">
-        <animate attributeName="stroke-opacity" values=".18;.52;.18" dur="5s" repeatCount="indefinite"/>
-      </path>
-      <g clip-path="url(#hero-arch)">
-        <rect x="847" y="84" width="236" height="296" fill="${C.panelSoft}"/>
+    <g class="hr-fade d2">
+      <path d="M833 406 V202 A136 136 0 0 1 1105 202 V406 Z" fill="none" stroke="${C.violet}" stroke-opacity=".32"/>
+      <g clip-path="url(#${uid}-arch)">
+        <rect x="845" y="78" width="248" height="316" fill="${C.panelSoft}"/>
         ${portraitBlock}
-        <rect x="847" y="84" width="236" height="296" fill="url(#hero-photo-grade)"/>
-        <rect class="hero-motion" x="700" y="84" width="90" height="296" fill="url(#hero-photo-sheen)" transform="skewX(-14)">
-          <animate attributeName="x" values="700;1260;1260" keyTimes="0;.3;1" dur="9s" begin="3.5s" repeatCount="indefinite"/>
-        </rect>
+        <rect x="845" y="78" width="248" height="316" fill="url(#${uid}-pgrade)"/>
       </g>
-      <path class="hero-frame" d="M847 380 V202 A118 118 0 0 1 1083 202 V380 Z" fill="none" stroke="url(#hero-frame-grad)" stroke-width="1.6"/>
-      <path d="M829 290 v-22 h22" fill="none" stroke="${C.cyan}" stroke-opacity=".8"/>
-      <path d="M1101 398 v-22 M1101 398 h-22" fill="none" stroke="${C.cyan}" stroke-opacity=".8"/>
+      <path class="hr-frame" d="M845 394 V202 A124 124 0 0 1 1093 202 V394 Z" fill="none" stroke="url(#${uid}-frame)" stroke-width="1.8"/>
+      <path d="M826 296 v-24 h24" fill="none" stroke="${C.cyan}" stroke-opacity=".85" stroke-width="1.4"/>
+      <path d="M1112 414 v-24 M1112 414 h-24" fill="none" stroke="${C.cyan}" stroke-opacity=".85" stroke-width="1.4"/>
     </g>
 
-    <!-- Orbiting nodes & layer labels -->
-    <g transform="translate(965 232)" class="hero-fade d4">
-      <g class="hero-motion">
-        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="70s" repeatCount="indefinite"/>
-        <circle cx="190" cy="0" r="3.5" fill="${C.cyan}" filter="url(#hero-glow)"/>
-        <circle cx="-134" cy="-134" r="2.2" fill="${C.violet}"/>
-      </g>
-      <g class="hero-mono" font-size="11" letter-spacing="1.6" fill="${C.muted}">
-        <g transform="translate(-118 -152)"><circle r="3" fill="${C.cyan}"/><text x="10" y="4">RAG</text></g>
-        <g transform="translate(150 -96)"><circle r="3" fill="${C.violet}"/><text x="10" y="4">API</text></g>
-        <g transform="translate(150 110)"><circle r="3" fill="${C.cyan}"/><text x="10" y="4">DATA</text></g>
-        <g transform="translate(-158 40)"><circle r="3" fill="${C.violet}"/><text x="-14" y="4" text-anchor="end">UI</text></g>
-      </g>
-    </g>
-
-    <!-- Signal path -->
-    <use href="#hero-signal-path" class="hero-signal" fill="none" stroke="${C.cyan}" stroke-opacity=".5" stroke-width="1.2"/>
-    <circle class="hero-motion" r="3" fill="${C.ivory}" filter="url(#hero-glow)" opacity=".9">
-      <animateMotion dur="5s" repeatCount="indefinite" begin="4.2s" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".45 0 .55 1">
-        <mpath href="#hero-signal-path"/>
+    <use href="#${uid}-sigpath" fill="none" stroke="${C.cyan}" stroke-opacity=".5" stroke-width="1.4"/>
+    <circle class="hr-motion" r="3.5" fill="${C.ivory}" filter="url(#${uid}-glow)" opacity=".9">
+      <animateMotion dur="5s" repeatCount="indefinite" begin="3.8s" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".45 0 .55 1">
+        <mpath href="#${uid}-sigpath"/>
       </animateMotion>
     </circle>
 
-    <!-- Terminal indicator pill -->
-    <g class="hero-fade d1" transform="translate(72 62)">
-      <rect width="342" height="34" rx="17" fill="${C.bg0}" stroke="${C.cyan}" stroke-opacity=".32"/>
-      <circle cx="20" cy="17" r="4" fill="${C.cyan}">
-        <animate attributeName="opacity" values="1;.35;1" dur="2.4s" repeatCount="indefinite"/>
+    <!-- Terminal indicator pill (larger readable JetBrains Mono) -->
+    <g class="hr-fade d1" transform="translate(64 52)">
+      <rect width="414" height="42" rx="21" fill="${C.panel}" stroke="${C.cyan}" stroke-opacity=".4"/>
+      <circle cx="22" cy="21" r="4.5" fill="${C.green}">
+        <animate attributeName="opacity" values="1;.35;1" dur="2.2s" repeatCount="indefinite"/>
       </circle>
-      <text class="hero-mono" x="34" y="21.5" font-size="12" fill="${C.muted}">~/ravnoor<tspan fill="${C.cyan}"> $ </tspan><tspan fill="${C.ivory}">build --open-to-intern</tspan></text>
-      <rect x="319" y="10" width="7" height="14" fill="${C.cyanSoft}">
+      <text class="hr-mono" x="38" y="26.5" font-size="14.5" fill="${C.muted}">~/ravnoor<tspan fill="${C.cyan}"> $ </tspan><tspan fill="${C.ivory}" font-weight="600">open --to-internships</tspan></text>
+      <rect x="386" y="13" width="8" height="16" fill="${C.cyanSoft}">
         <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.5;.5;1" dur="1.1s" repeatCount="indefinite"/>
       </rect>
     </g>
 
-    <!-- Eyebrow -->
-    <g class="hero-rise d2">
-      <line x1="72" y1="136" x2="104" y2="136" stroke="${C.cyan}"/>
-      <text class="hero-mono" x="116" y="140" font-size="12.5" letter-spacing="3.2" fill="${C.cyan}">AI &amp; ML · FULL-STACK · PROBLEM SOLVING</text>
+    <!-- Subheading / Eyebrow -->
+    <g class="hr-rise d2">
+      <line x1="64" y1="136" x2="100" y2="136" stroke="${C.cyan}" stroke-width="1.6"/>
+      <text class="hr-mono" x="114" y="142" font-size="15.5" font-weight="600" letter-spacing="2.8" fill="${C.cyan}">AI &amp; ML · FULL-STACK · DSA</text>
     </g>
 
-    <!-- Name -->
-    <text class="hero-serif hero-rise d3" x="68" y="232" font-size="92" font-weight="300" letter-spacing="-2.5" fill="${C.ivory}">Ravnoor</text>
-    <text class="hero-serif hero-rise d4" x="68" y="318" font-size="92" font-style="italic" font-weight="300" letter-spacing="-2.5" fill="url(#hero-name-grad)">Kaur<tspan fill="${C.cyan}">.</tspan></text>
+    <!-- Big Playfair Display name -->
+    <text class="hr-disp hr-rise d3" x="62" y="236" font-size="102" font-weight="600" letter-spacing="-2.5" fill="${C.ivory}">${esc(profile.firstName)}</text>
+    <text class="hr-disp hr-rise d4" x="62" y="324" font-size="102" font-style="italic" font-weight="500" letter-spacing="-2.5" fill="url(#${uid}-name)">${esc(profile.lastName)}<tspan fill="${C.cyan}">.</tspan></text>
 
-    <!-- Sheen sweep -->
-    <g class="hero-fade d6 hero-motion" pointer-events="none">
-      <text class="hero-serif" x="68" y="232" font-size="92" font-weight="300" letter-spacing="-2.5" fill="url(#hero-sheen)">Ravnoor</text>
-      <text class="hero-serif" x="68" y="318" font-size="92" font-style="italic" font-weight="300" letter-spacing="-2.5" fill="url(#hero-sheen)">Kaur.</text>
+    <g class="hr-fade d6 hr-motion" pointer-events="none">
+      <text class="hr-disp" x="62" y="236" font-size="102" font-weight="600" letter-spacing="-2.5" fill="url(#${uid}-sheen)">${esc(profile.firstName)}</text>
+      <text class="hr-disp" x="62" y="324" font-size="102" font-style="italic" font-weight="500" letter-spacing="-2.5" fill="url(#${uid}-sheen)">${esc(profile.lastName)}.</text>
     </g>
 
-    <!-- Rule -->
-    <path class="hero-draw" d="M72 346 C 220 340, 420 352, 600 342" fill="none" stroke="url(#hero-rule)" stroke-width="1.6"/>
+    <path class="hr-draw" d="M64 348 C 230 342, 430 354, 620 342" fill="none" stroke="url(#${uid}-rule)" stroke-width="1.8"/>
 
-    <!-- Subtitle -->
-    <text class="hero-sans hero-rise d5" x="72" y="388" font-size="17.5" fill="${C.ivory}">Aspiring Software Developer <tspan fill="${C.faint}">·</tspan> B.Tech CSE (AI &amp; ML), LPU</text>
-    <text class="hero-sans hero-rise d6" x="72" y="418" font-size="15" fill="${C.muted}">Building grounded AI assistants and clean, fast full-stack web applications.</text>
-    <text class="hero-mono hero-rise d6" x="72" y="446" font-size="12" letter-spacing="1.6" fill="${C.cyanSoft}">${PROFILE.cgpa} CGPA <tspan fill="${C.faint}">·</tspan> ${PROFILE.internships} INTERNSHIPS <tspan fill="${C.faint}">·</tspan> ${PROFILE.certifications} CERTIFICATIONS <tspan fill="${C.faint}">·</tspan> PUNJAB, INDIA</text>
+    <!-- Bold readable subtitle and metadata -->
+    <text class="hr-sans hr-rise d5" x="64" y="394" font-size="22" font-weight="600" fill="${C.ivory}">${esc(profile.role)} <tspan fill="${C.faint}">·</tspan> ${esc(profile.degree)}, ${esc(profile.universityShort)}</text>
+    <text class="hr-sans hr-rise d6" x="64" y="428" font-size="17.5" fill="${C.muted}">${esc(profile.tagline)}</text>
+    <text class="hr-mono hr-rise d6" x="64" y="464" font-size="14.5" font-weight="600" letter-spacing="1.2" fill="${C.cyanSoft}">${esc(profile.academics.cgpa)} CGPA <tspan fill="${C.faint}">·</tspan> ${profile.experience.length} INTERNSHIPS <tspan fill="${C.faint}">·</tspan> ${profile.certifications.length} CERTS <tspan fill="${C.faint}">·</tspan> ${esc(profile.location.toUpperCase())}</text>
   </g>
 
-  <rect x=".5" y=".5" width="1199" height="479" rx="19.5" fill="none" stroke="${C.cyan}" stroke-opacity=".2"/>
+  <rect x=".5" y=".5" width="1199" height="499" rx="21.5" fill="none" stroke="${C.cyan}" stroke-opacity="${C.borderOp}"/>
 </svg>
 `;
 }
 
 /* ---------------------------------------------------------- SECTION TITLES */
-function buildTitle(id, num, label, rightTag, lead, accentWord) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" width="1200" height="120" role="img" aria-label="${num} ${esc(label)}: ${esc(lead)} ${esc(accentWord)}">
+function buildTitle(tName, id, num, label, rightTag, lead, accentWord) {
+  const C = THEMES[tName];
+  const uid = `${id}-${tName}`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 138" width="1200" height="138" role="img" aria-label="${num} ${esc(label)}: ${esc(lead)} ${esc(accentWord)}">
   <defs>
-    <linearGradient id="${id}-line" gradientUnits="userSpaceOnUse" x1="40" y1="0" x2="1160" y2="0">
+    <linearGradient id="${uid}-line" gradientUnits="userSpaceOnUse" x1="36" y1="0" x2="1164" y2="0">
       <stop offset="0" stop-color="${C.cyan}"/><stop offset=".6" stop-color="${C.violet}"/><stop offset="1" stop-color="${C.violetDeep}" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="${id}-sheen" gradientUnits="userSpaceOnUse" x1="-300" y1="0" x2="0" y2="0">
+    <linearGradient id="${uid}-sheen" gradientUnits="userSpaceOnUse" x1="-300" y1="0" x2="0" y2="0">
       <stop offset="0" stop-color="${C.cyanSoft}"/><stop offset=".5" stop-color="${C.ivory}"/><stop offset="1" stop-color="${C.violet}"/>
       <animateTransform attributeName="gradientTransform" type="translate" values="0 0;1500 0;1500 0" keyTimes="0;.4;1" dur="7s" begin="1.5s" repeatCount="indefinite"/>
     </linearGradient>
-    <radialGradient id="${id}-pulse"><stop offset="0" stop-color="${C.ivory}"/><stop offset=".5" stop-color="${C.cyan}" stop-opacity=".6"/><stop offset="1" stop-color="${C.violet}" stop-opacity="0"/></radialGradient>
+    <radialGradient id="${uid}-pulse"><stop offset="0" stop-color="${C.ivory}"/><stop offset=".5" stop-color="${C.cyan}" stop-opacity=".6"/><stop offset="1" stop-color="${C.violet}" stop-opacity="0"/></radialGradient>
   </defs>
   <style>
-    .${id}-serif { font-family: ${SERIF}; }
-    .${id}-mono { font-family: ${MONO}; }
-    .${id}-in { animation: ${id}-in 1s cubic-bezier(.16,1,.3,1) both; }
-    .${id}-d2 { animation-delay: .18s; } .${id}-d3 { animation-delay: .4s; }
-    .${id}-draw { stroke-dasharray: 1200; stroke-dashoffset: 1200; animation: ${id}-draw 1.8s cubic-bezier(.65,0,.35,1) .45s forwards; }
-    @keyframes ${id}-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-    @keyframes ${id}-draw { to { stroke-dashoffset: 0; } }
-    @media (prefers-reduced-motion: reduce) { .${id}-in { animation: none; } .${id}-draw { animation: none; stroke-dashoffset: 0; } .${id}-m { display: none; } }
+    .tt-disp { font-family: ${DISPLAY}; }
+    .tt-mono { font-family: ${MONO}; }
+    .tt-in { animation: tt-in 1s cubic-bezier(.16,1,.3,1) both; }
+    .tt-d2 { animation-delay: .16s; } .tt-d3 { animation-delay: .34s; }
+    .tt-draw { stroke-dasharray: 1200; stroke-dashoffset: 1200; animation: tt-draw 1.8s cubic-bezier(.65,0,.35,1) .4s forwards; }
+    @keyframes tt-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    @keyframes tt-draw { to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) { .tt-in { animation: none; } .tt-draw { animation: none; stroke-dashoffset: 0; } .tt-m { display: none; } }
   </style>
-  <g class="${id}-in">
-    <text class="${id}-mono" x="40" y="34" font-size="12.5" letter-spacing="3" fill="${C.violet}"><tspan fill="${C.cyan}">${num}</tspan>   ${esc(label)}</text>
+  <g class="tt-in">
+    <text class="tt-mono" x="36" y="38" font-size="16" font-weight="600" letter-spacing="2.8" fill="${C.violet}"><tspan fill="${C.cyan}">${num}</tspan>   ${esc(label)}</text>
   </g>
-  <g class="${id}-in ${id}-d2">
-    <text class="${id}-serif" x="38" y="84" font-size="44" font-weight="300" letter-spacing="-1" fill="${C.ivory}">${esc(lead)} <tspan font-style="italic" fill="url(#${id}-sheen)">${esc(accentWord)}</tspan></text>
+  <g class="tt-in tt-d2">
+    <text class="tt-disp" x="34" y="98" font-size="56" font-weight="600" letter-spacing="-1.2" fill="${C.ivory}">${esc(lead)} <tspan font-style="italic" font-weight="500" fill="url(#${uid}-sheen)">${esc(accentWord)}</tspan></text>
   </g>
-  <g class="${id}-in ${id}-d3">
-    <text class="${id}-mono" x="1160" y="34" text-anchor="end" font-size="11.5" letter-spacing="2.4" fill="${C.muted}">${esc(rightTag)}</text>
+  <g class="tt-in tt-d3">
+    <text class="tt-mono" x="1164" y="38" text-anchor="end" font-size="14" font-weight="600" letter-spacing="2.2" fill="${C.muted}">${esc(rightTag)}</text>
   </g>
-  <path class="${id}-draw" d="M40 106 H1160" stroke="url(#${id}-line)" stroke-width="1"/>
-  <circle class="${id}-m" cx="40" cy="106" r="7" fill="url(#${id}-pulse)" opacity="0">
-    <animate attributeName="cx" values="40;1160" dur="6s" begin="2.2s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .55 1"/>
+  <path class="tt-draw" d="M36 122 H1164" stroke="url(#${uid}-line)" stroke-width="1.4"/>
+  <circle class="tt-m" cx="36" cy="122" r="7.5" fill="url(#${uid}-pulse)" opacity="0">
+    <animate attributeName="cx" values="36;1164" dur="6s" begin="2.2s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .55 1"/>
     <animate attributeName="opacity" values="0;1;0" keyTimes="0;.15;1" dur="6s" begin="2.2s" repeatCount="indefinite"/>
   </circle>
 </svg>
@@ -348,96 +348,93 @@ function buildTitle(id, num, label, rightTag, lead, accentWord) {
 }
 
 /* ------------------------------------------------------------------ ABOUT */
-function buildAbout() {
+function buildAbout(tName) {
+  const C = THEMES[tName];
+  const uid = `ab-${tName}`;
+  const expSummary = profile.experience.map((e) => `${e.org} (${e.period})`).join(" · ");
   const lines = [
     ["$", "whoami", true],
-    ["→", "Ravnoor Kaur · Aspiring Software Developer · AI & ML Undergrad", false],
+    ["→", `${profile.name} · ${profile.role}`, false],
     ["$", "cat education.txt", true],
-    ["→", `B.Tech CSE (AI & ML) · Lovely Professional University · ${PROFILE.cgpa} CGPA`, false],
+    ["→", `${profile.degree} · LPU (${profile.education[0].period})`, false],
     ["$", "cat experience.txt", true],
-    ["→", "Times of India (Jun 2025 – Jul 2026) · Uplyx Solutions (Jun 2026)", false],
+    ["→", expSummary, false],
     ["$", "ls ./shipped", true],
-    ["→", "nyaya-sahayak  portfolio  webdev-progress-log  leetcode-dsa", false],
+    ["→", "nyaya-sahayak  portfolio  webdev-log  dsa", false],
     ["$", "echo $PRINCIPLE", true],
-    ["→", "practical problem-solving · grounded AI · clean full-stack UI", false],
+    ["→", profile.principle, false],
   ];
 
   const clips = lines
     .map(([, text, isCmd], i) => {
-      const delay = (0.55 + i * 0.65).toFixed(2);
-      const dur = isCmd ? Math.max(0.38, text.length * 0.032).toFixed(2) : "0.50";
+      const delay = (0.5 + i * 0.6).toFixed(2);
+      const dur = isCmd ? Math.max(0.36, text.length * 0.03).toFixed(2) : "0.48";
       const steps = isCmd ? Math.max(4, text.length) : 1;
-      const w = Math.min(720, Math.ceil(text.length * 8.4 + 42));
-      return `<clipPath id="ab-c${i}"><rect class="ab-type" x="68" y="${112 + i * 25}" width="${w}" height="22" style="animation-delay:${delay}s;animation-duration:${dur}s;animation-timing-function:steps(${steps})"/></clipPath>`;
+      return `<clipPath id="${uid}-c${i}"><rect class="ab-type" x="58" y="${108 + i * 31}" width="728" height="26" style="animation-delay:${delay}s;animation-duration:${dur}s;animation-timing-function:steps(${steps})"/></clipPath>`;
     })
     .join("\n    ");
 
   const rows = lines
     .map(([sig, text, isCmd], i) => {
-      const y = 128 + i * 25;
-      const sc = isCmd ? C.cyan : C.violet;
-      const tc = isCmd ? C.ivory : C.muted;
-      return `<g clip-path="url(#ab-c${i})"><text x="72" y="${y}" fill="${sc}">${sig}</text><text x="94" y="${y}" fill="${tc}">${esc(text)}</text></g>`;
+      const y = 128 + i * 31;
+      return `<g clip-path="url(#${uid}-c${i})"><text x="64" y="${y}" fill="${isCmd ? C.cyan : C.violet}" font-weight="700">${sig}</text><text x="88" y="${y}" fill="${isCmd ? C.ivory : C.muted}" font-weight="${isCmd ? 600 : 400}">${esc(text)}</text></g>`;
     })
     .join("\n      ");
 
   const cards = [
-    ["PRIMARY STACK", "Python & C++", "DSA practice · Cisco certified", "1.1s"],
-    ["WHERE AI LIVES", "RAG & LLMs", "ChromaDB · Gemini · Groq · FastAPI", "1.55s"],
-    ["DRAWN TO", "Full-Stack Web", "React · Node.js · Express · SQL", "2.0s"],
+    ["PRIMARY STACK", "Python & C++", "DSA practice · Cisco certified", "1.0s"],
+    ["WHERE AI LIVES", "RAG & LLMs", "ChromaDB · Gemini · Groq · FastAPI", "1.45s"],
+    ["DRAWN TO", "Full-Stack Web", "React · Node.js · Express · SQL", "1.9s"],
   ];
 
   const cardsSvg = cards
     .map(
       ([kicker, title, sub, delay], i) => `
-  <g class="ab-card" style="animation-delay:${delay}"><g transform="translate(836 ${70 + i * 104})">
-    <rect width="324" height="88" rx="14" fill="${C.bg0}" stroke="${C.cyan}" stroke-opacity=".26"/>
-    <rect x="0" y="0" width="3" height="88" rx="1.5" fill="${i === 1 ? C.violet : C.cyan}"/>
-    <text class="ab-mono" x="22" y="26" font-size="11" letter-spacing="2" fill="${i === 1 ? C.violet : C.cyan}">${esc(kicker)}</text>
-    <text class="ab-serif" x="22" y="58" font-size="27" font-weight="300" fill="${C.ivory}">${esc(title)}</text>
-    <text class="ab-sans" x="22" y="78" font-size="12.5" fill="${C.muted}">${esc(sub)}</text>
+  <g class="ab-card" style="animation-delay:${delay}"><g transform="translate(828 ${48 + i * 124})">
+    <rect width="336" height="106" rx="16" fill="${C.panel}" stroke="${C.cyan}" stroke-opacity=".28"/>
+    <rect x="0" y="0" width="4" height="106" rx="2" fill="${i === 1 ? C.violet : C.cyan}"/>
+    <text class="ab-mono" x="24" y="30" font-size="13.5" font-weight="600" letter-spacing="1.8" fill="${i === 1 ? C.violet : C.cyan}">${esc(kicker)}</text>
+    <text class="ab-disp" x="24" y="66" font-size="33" font-weight="600" fill="${C.ivory}">${esc(title)}</text>
+    <text class="ab-sans" x="24" y="92" font-size="15" fill="${C.muted}">${esc(sub)}</text>
   </g></g>`
     )
     .join("");
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-labelledby="ab-t ab-d">
-  <title id="ab-t">About Ravnoor Kaur</title>
-  <desc id="ab-d">Aspiring Software Developer and B.Tech CSE (AI &amp; ML) undergraduate at Lovely Professional University (${PROFILE.cgpa} CGPA). Interned at Times of India (Jun 2025 – Jul 2026) and Uplyx Solutions (Jun 2026). Shipped Nyaya Sahayak, Ravnoor Portfolio, WebDev Progress Log, and LeetCode DSA Solutions.</desc>
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="1200" height="460" role="img" aria-labelledby="${uid}-t ${uid}-d">
+  <title id="${uid}-t">About ${esc(profile.name)}</title>
+  <desc id="${uid}-d">${esc(profile.role)} and ${esc(profile.degree)} undergraduate at ${esc(profile.university)} (${esc(profile.academics.cgpa)} CGPA, ${esc(profile.education[0].period)}).</desc>
   <defs>
-    <linearGradient id="ab-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${C.bg0}"/><stop offset="1" stop-color="${C.bg1}"/></linearGradient>
-    <radialGradient id="ab-glow" cx="80%" cy="20%" r="70%"><stop offset="0" stop-color="${C.violetDeep}" stop-opacity=".62"/><stop offset="1" stop-color="${C.violetDeep}" stop-opacity="0"/></radialGradient>
-    <pattern id="ab-scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="${C.ivory}" opacity=".022"/></pattern>
+    <linearGradient id="${uid}-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${C.bg0}"/><stop offset="1" stop-color="${C.bg1}"/></linearGradient>
+    <radialGradient id="${uid}-glow" cx="80%" cy="20%" r="70%"><stop offset="0" stop-color="${C.violetDeep}" stop-opacity=".55"/><stop offset="1" stop-color="${C.violetDeep}" stop-opacity="0"/></radialGradient>
     ${clips}
   </defs>
   <style>
-    .ab-serif { font-family: ${SERIF}; }
+    .ab-disp { font-family: ${DISPLAY}; }
     .ab-mono { font-family: ${MONO}; }
     .ab-sans { font-family: ${SANS}; }
     .ab-type { transform-box: fill-box; transform-origin: left center; animation-name: ab-type; animation-fill-mode: both; }
     .ab-card { animation: ab-in 1s cubic-bezier(.16,1,.3,1) both; }
     .ab-fade { animation: ab-fade 1s ease both; }
     @keyframes ab-type { 0% { transform: scaleX(0); } 85%, 100% { transform: scaleX(1); } }
-    @keyframes ab-in { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+    @keyframes ab-in { from { opacity: 0; transform: translateX(22px); } to { opacity: 1; transform: none; } }
     @keyframes ab-fade { from { opacity: 0; } to { opacity: 1; } }
     @media (prefers-reduced-motion: reduce) { .ab-type, .ab-card, .ab-fade { animation: none; } }
   </style>
-  <rect width="1200" height="420" rx="20" fill="url(#ab-bg)"/>
-  <rect width="1200" height="420" rx="20" fill="url(#ab-glow)"/>
-  <rect x=".5" y=".5" width="1199" height="419" rx="19.5" fill="none" stroke="${C.cyan}" stroke-opacity=".18"/>
+  <rect width="1200" height="460" rx="22" fill="url(#${uid}-bg)"/>
+  <rect width="1200" height="460" rx="22" fill="url(#${uid}-glow)"/>
+  <rect x=".5" y=".5" width="1199" height="459" rx="21.5" fill="none" stroke="${C.cyan}" stroke-opacity="${C.borderOp}"/>
 
-  <!-- Terminal window -->
   <g class="ab-fade">
-    <rect x="40" y="40" width="760" height="340" rx="14" fill="${C.bg1}" stroke="${C.cyan}" stroke-opacity=".28"/>
-    <rect x="40" y="40" width="760" height="340" rx="14" fill="url(#ab-scan)"/>
-    <path d="M40 54 a14 14 0 0 1 14 -14 H786 a14 14 0 0 1 14 14 V76 H40 Z" fill="${C.bg0}"/>
-    <line x1="40" y1="76" x2="800" y2="76" stroke="${C.cyan}" stroke-opacity=".2"/>
-    <circle cx="62" cy="58" r="5" fill="${C.cyan}"/><circle cx="80" cy="58" r="5" fill="${C.violet}"/><circle cx="98" cy="58" r="5" fill="${C.violetDeep}"/>
-    <text class="ab-mono" x="420" y="62" text-anchor="middle" font-size="11.5" letter-spacing="1.5" fill="${C.muted}">ravnoor@portfolio: ~</text>
+    <rect x="36" y="36" width="768" height="388" rx="16" fill="${C.bgDeep}" stroke="${C.cyan}" stroke-opacity=".3"/>
+    <path d="M36 52 a16 16 0 0 1 16 -16 H788 a16 16 0 0 1 16 16 V78 H36 Z" fill="${C.panelSoft}"/>
+    <line x1="36" y1="78" x2="804" y2="78" stroke="${C.cyan}" stroke-opacity=".22"/>
+    <circle cx="62" cy="57" r="6" fill="${C.cyan}"/><circle cx="82" cy="57" r="6" fill="${C.violet}"/><circle cx="102" cy="57" r="6" fill="${C.faint}"/>
+    <text class="ab-mono" x="420" y="62" text-anchor="middle" font-size="13.5" font-weight="600" letter-spacing="1.6" fill="${C.muted}">ravnoor@portfolio: ~</text>
   </g>
-  <g class="ab-mono" font-size="13.5">
+  <g class="ab-mono" font-size="15.5">
       ${rows}
   </g>
-  <rect x="72" y="364" width="8" height="14" fill="${C.cyanSoft}" class="ab-fade" style="animation-delay:7.4s">
+  <rect x="64" y="400" width="9" height="16" fill="${C.cyanSoft}" class="ab-fade" style="animation-delay:6.8s">
     <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.5;.5;1" dur="1.1s" repeatCount="indefinite"/>
   </rect>
   ${cardsSvg}
@@ -445,598 +442,656 @@ function buildAbout() {
 `;
 }
 
-/* ------------------------------------------------------------ RECOGNITION */
-function buildAchievements() {
+/* ------------------------------------------- RECOGNITION (3 SEPARATE CARDS) */
+function buildAchievements(tName) {
+  const C = THEMES[tName];
+  const uid = `ach-${tName}`;
+
+  const cards = [
+    {
+      x: 24,
+      accent: C.violet,
+      watermark: profile.experience[0].watermark,
+      kicker: `${profile.experience[0].org.toUpperCase()} · ${profile.experience[0].period.toUpperCase()}`,
+      title: profile.experience[0].role,
+      sub: profile.experience[0].subOrg,
+      bullets: profile.experience[0].bullets,
+      delay: ".08s",
+    },
+    {
+      x: 412,
+      accent: C.cyan,
+      watermark: profile.experience[1].watermark,
+      kicker: `${profile.experience[1].org.toUpperCase()} · ${profile.experience[1].period.toUpperCase()}`,
+      title: profile.experience[1].role,
+      sub: profile.experience[1].subOrg,
+      bullets: profile.experience[1].bullets,
+      delay: ".24s",
+    },
+    {
+      x: 800,
+      accent: C.green,
+      watermark: profile.hackathons[0].watermark,
+      kicker: `${profile.hackathons[0].org.toUpperCase()} · ${profile.hackathons[0].date.toUpperCase()}`,
+      title: profile.hackathons[0].name,
+      sub: "National Hackathon",
+      bullets: profile.hackathons[0].bullets,
+      delay: ".40s",
+    },
+  ];
+
+  const cardsSvg = cards
+    .map((cd, idx) => {
+      const bulletsSvg = cd.bullets
+        .map(
+          (b, bi) =>
+            `<g transform="translate(26 ${206 + bi * 28})"><circle cx="4" cy="-5" r="3" fill="${cd.accent}"/><text class="ach-sans" x="16" y="0" font-size="15" fill="${C.muted}">${esc(b)}</text></g>`
+        )
+        .join("");
+      return `
+  <g class="ach-in" style="animation-delay:${cd.delay}"><g transform="translate(${cd.x} 24)">
+    <g clip-path="url(#${uid}-c${idx})">
+      <rect width="376" height="292" fill="${C.panel}"/>
+      <rect width="376" height="292" fill="url(#${uid}-g${idx})"/>
+      <text class="ach-disp" x="364" y="102" text-anchor="end" font-size="96" font-style="italic" font-weight="600" letter-spacing="-4" fill="${cd.accent}" fill-opacity=".16">${esc(cd.watermark)}</text>
+    </g>
+    <rect x=".5" y=".5" width="375" height="291" rx="17.5" fill="none" stroke="${cd.accent}" stroke-opacity=".42"/>
+    <rect x="26" y="0" width="160" height="3" rx="1.5" fill="${cd.accent}"/>
+    <text class="ach-mono" x="26" y="42" font-size="12" font-weight="600" letter-spacing="1.4" fill="${cd.accent}">${esc(cd.kicker)}</text>
+    <text class="ach-disp" x="26" y="128" font-size="31" font-weight="600" letter-spacing="-0.6" fill="${C.ivory}">${esc(cd.title)}</text>
+    <text class="ach-mono" x="26" y="158" font-size="13.5" fill="${C.cyanSoft}">${esc(cd.sub)}</text>
+    <line x1="26" y1="176" x2="350" y2="176" stroke="${cd.accent}" stroke-opacity=".22"/>
+    ${bulletsSvg}
+  </g></g>`;
+    })
+    .join("");
+
   const scores = [
-    ["UNIVERSITY", PROFILE.cgpa, "CGPA · B.Tech AI & ML"],
-    ["CLASS XII", PROFILE.classXII, "CBSE Senior Secondary"],
-    ["CLASS X", PROFILE.classX, "CBSE Board Exam"],
-    ["LEETCODE", `${lcTotal}`, `${PROFILE.leetcode.easy}E · ${PROFILE.leetcode.medium}M · ${PROFILE.leetcode.hard}H (C++)`],
-    ["CREDENTIALS", PROFILE.certifications, "verified certificates"],
+    ["UNIVERSITY", profile.academics.cgpa, `CGPA · LPU (${profile.education[0].period})`],
+    ["CLASS XII", profile.academics.classXII, `CBSE · ${profile.education[1].period}`],
+    ["CLASS X", profile.academics.classX, `CBSE · ${profile.education[2].period}`],
+    ["LEETCODE", String(lcTotal), `${LC.easy}E · ${LC.medium}M · ${LC.hard}H (C++)`],
+    ["CREDENTIALS", String(profile.certifications.length), "verified certificates"],
   ];
 
   const scoresSvg = scores
     .map(
       ([kicker, val, sub], i) => `
-    <g transform="translate(${36 + i * 230} 300)">
-      <circle cx="0" cy="0" r="3.5" fill="${i % 2 === 0 ? C.cyan : C.violet}"/>
-      <text class="ach-mono" y="34" font-size="11.5" letter-spacing="2" fill="${C.cyan}">${esc(kicker)}</text>
-      <text class="ach-serif" y="78" font-size="40" font-weight="300" fill="${C.ivory}">${esc(val)}</text>
-      <text y="102" font-size="13" fill="${C.muted}">${esc(sub)}</text>
+    <g transform="translate(${36 + i * 230} 348)">
+      <circle cx="0" cy="0" r="4" fill="${i % 2 === 0 ? C.cyan : C.violet}"/>
+      <text class="ach-mono" y="34" font-size="13.5" font-weight="600" letter-spacing="1.8" fill="${C.cyan}">${esc(kicker)}</text>
+      <text class="ach-disp" y="84" font-size="46" font-weight="600" fill="${C.ivory}">${esc(val)}</text>
+      <text y="112" font-size="14.5" fill="${C.muted}">${esc(sub)}</text>
     </g>`
     )
     .join("");
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" width="1200" height="430" role="img" aria-labelledby="ach-title ach-desc">
-  <title id="ach-title">Recognition &amp; Experience</title>
-  <desc id="ach-desc">Code-E-Haunt 3.0 National-Level Inter-University Hackathon (CodingBlocks LPU, March 2026). Times of India Community Development Intern (Jun 2025 – Jul 2026): 250+ students across 2 government schools. Uplyx Solutions AI/ML Intern (Jun 2026). CGPA ${PROFILE.cgpa}, Class XII ${PROFILE.classXII}, Class X ${PROFILE.classX}, ${lcTotal} LeetCode C++ solutions, ${PROFILE.certifications} certifications.</desc>
-
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 486" width="1200" height="486" role="img" aria-labelledby="${uid}-title ${uid}-desc">
+  <title id="${uid}-title">Recognition &amp; Experience</title>
+  <desc id="${uid}-desc">Three separate cards: Community Dev Intern at Times of India, AI/ML Intern at Uplyx Solutions, and Code-E-Haunt 3.0 Hackathon at CodingBlocks LPU. Plus academics, LeetCode, and certifications.</desc>
   <defs>
-    <linearGradient id="ach-bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="${C.bg0}"/><stop offset="1" stop-color="${C.bg1}"/>
-    </linearGradient>
-    <radialGradient id="ach-glow-a" cx="85%" cy="0%" r="90%">
-      <stop offset="0" stop-color="${C.violetDeep}" stop-opacity=".85"/><stop offset="1" stop-color="${C.violetDeep}" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="ach-glow-b" cx="90%" cy="0%" r="90%">
-      <stop offset="0" stop-color="${C.cyan}" stop-opacity=".28"/><stop offset="1" stop-color="${C.cyan}" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="ach-hair" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="${C.violet}" stop-opacity="0"/><stop offset=".4" stop-color="${C.violet}"/><stop offset=".6" stop-color="${C.cyan}"/><stop offset="1" stop-color="${C.cyan}" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="ach-outline" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="${C.cyanSoft}" stop-opacity=".42"/><stop offset="1" stop-color="${C.cyanSoft}" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="ach-sheen" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="${C.ivory}" stop-opacity="0"/><stop offset=".5" stop-color="${C.ivory}" stop-opacity=".08"/><stop offset="1" stop-color="${C.ivory}" stop-opacity="0"/>
-    </linearGradient>
-    <clipPath id="ach-clip-a"><rect x="0" y="0" width="700" height="250" rx="16"/></clipPath>
-    <clipPath id="ach-clip-b"><rect x="0" y="0" width="476" height="250" rx="16"/></clipPath>
-    <linearGradient id="ach-trace" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="${C.ivory}"/><stop offset=".45" stop-color="${C.cyan}"/><stop offset="1" stop-color="${C.violet}" stop-opacity="0"/>
-    </linearGradient>
+    <linearGradient id="${uid}-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.bg0}"/><stop offset="1" stop-color="${C.bg1}"/></linearGradient>
+    <radialGradient id="${uid}-g0" cx="90%" cy="0%" r="85%"><stop offset="0" stop-color="${C.violet}" stop-opacity=".28"/><stop offset="1" stop-color="${C.violet}" stop-opacity="0"/></radialGradient>
+    <radialGradient id="${uid}-g1" cx="90%" cy="0%" r="85%"><stop offset="0" stop-color="${C.cyan}" stop-opacity=".26"/><stop offset="1" stop-color="${C.cyan}" stop-opacity="0"/></radialGradient>
+    <radialGradient id="${uid}-g2" cx="90%" cy="0%" r="85%"><stop offset="0" stop-color="${C.green}" stop-opacity=".24"/><stop offset="1" stop-color="${C.green}" stop-opacity="0"/></radialGradient>
+    <clipPath id="${uid}-c0"><rect width="376" height="292" rx="18"/></clipPath>
+    <clipPath id="${uid}-c1"><rect width="376" height="292" rx="18"/></clipPath>
+    <clipPath id="${uid}-c2"><rect width="376" height="292" rx="18"/></clipPath>
   </defs>
-
   <style>
-    .ach-serif { font-family: ${SERIF}; }
+    .ach-disp { font-family: ${DISPLAY}; }
     .ach-mono { font-family: ${MONO}; }
     .ach-sans { font-family: ${SANS}; }
-    .ach-in { animation: ach-in 1.1s cubic-bezier(.16,1,.3,1) both; }
-    .a1 { animation-delay: .1s; } .a2 { animation-delay: .32s; } .a3 { animation-delay: .55s; }
-    .ach-draw { stroke-dasharray: 1200; stroke-dashoffset: 1200; animation: ach-draw 2.4s cubic-bezier(.65,0,.35,1) .7s forwards; }
-    .ach-trace-a { stroke-dasharray: 340 1900; stroke-dashoffset: 2240; animation: ach-trace-a 6s linear infinite; }
-    .ach-trace-b { stroke-dasharray: 260 1452; stroke-dashoffset: 1712; animation: ach-trace-b 6s linear -3s infinite; }
+    .ach-in { animation: ach-in 1s cubic-bezier(.16,1,.3,1) both; }
+    .ach-draw { stroke-dasharray: 1200; stroke-dashoffset: 1200; animation: ach-draw 2.2s cubic-bezier(.65,0,.35,1) .55s forwards; }
     @keyframes ach-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
     @keyframes ach-draw { to { stroke-dashoffset: 0; } }
-    @keyframes ach-trace-a { to { stroke-dashoffset: 0; } }
-    @keyframes ach-trace-b { to { stroke-dashoffset: 0; } }
-    @media (prefers-reduced-motion: reduce) {
-      .ach-in { animation: none; }
-      .ach-draw { animation: none; stroke-dashoffset: 0; }
-      .ach-trace-a, .ach-trace-b { display: none; }
-    }
+    @media (prefers-reduced-motion: reduce) { .ach-in { animation: none; } .ach-draw { animation: none; stroke-dashoffset: 0; } }
   </style>
 
-  <rect width="1200" height="430" rx="20" fill="url(#ach-bg)"/>
-  <rect x=".5" y=".5" width="1199" height="429" rx="19.5" fill="none" stroke="${C.cyan}" stroke-opacity=".18"/>
-
-  <!-- Card A: Times of India Community Dev Internship -->
-  <g class="ach-in a1"><g transform="translate(24 24)">
-    <g clip-path="url(#ach-clip-a)">
-      <rect width="700" height="250" fill="${C.bg0}"/>
-      <rect width="700" height="250" fill="url(#ach-glow-a)"/>
-      <text class="ach-serif" x="680" y="124" text-anchor="end" font-size="136" font-weight="300" letter-spacing="-6" fill="url(#ach-outline)">250+</text>
-      <rect x="-300" y="0" width="260" height="250" fill="url(#ach-sheen)" transform="skewX(-18)">
-        <animate attributeName="x" values="-300;900;900" keyTimes="0;.35;1" dur="9s" begin="2s" repeatCount="indefinite"/>
-      </rect>
-    </g>
-    <rect x=".5" y=".5" width="699" height="249" rx="15.5" fill="none" stroke="${C.violet}" stroke-opacity=".4"/>
-    <rect class="ach-trace-a" x=".5" y=".5" width="699" height="249" rx="15.5" fill="none" stroke="url(#ach-trace)" stroke-width="1.8" stroke-linecap="round"/>
-    <rect x="40" y="0" width="300" height="1" fill="url(#ach-hair)"/>
-    <text class="ach-mono" x="36" y="152" font-size="12" letter-spacing="2.4" fill="${C.cyan}">TIMES OF INDIA · TIMES FOUNDATION · 2025 – 2026</text>
-    <text class="ach-serif" x="34" y="202" font-size="42" font-weight="300" letter-spacing="-1" fill="${C.ivory}">Community Dev Intern</text>
-    <text class="ach-sans" x="36" y="230" font-size="14" fill="${C.muted}">2 govt schools · 250+ students in Critical Thinking Championship</text>
-  </g></g>
-
-  <!-- Card B: Uplyx AI/ML Internship + Code-E-Haunt 3.0 -->
-  <g class="ach-in a2"><g transform="translate(700 24)">
-    <g transform="translate(24 0)">
-      <g clip-path="url(#ach-clip-b)">
-        <rect width="476" height="250" fill="${C.bg0}"/>
-        <rect width="476" height="250" fill="url(#ach-glow-b)"/>
-        <text class="ach-serif" x="466" y="128" text-anchor="end" font-size="148" font-style="italic" font-weight="300" letter-spacing="-6" fill="none" stroke="${C.cyan}" stroke-opacity=".26">3.0</text>
-      </g>
-      <rect x=".5" y=".5" width="475" height="249" rx="15.5" fill="none" stroke="${C.cyan}" stroke-opacity=".32"/>
-      <rect class="ach-trace-b" x=".5" y=".5" width="475" height="249" rx="15.5" fill="none" stroke="url(#ach-trace)" stroke-width="1.8" stroke-linecap="round"/>
-      <rect x="40" y="0" width="220" height="1" fill="url(#ach-hair)"/>
-      <text class="ach-mono" x="32" y="152" font-size="11.5" letter-spacing="2.2" fill="${C.violet}">UPLYX · CODINGBLOCKS LPU · 2026</text>
-      <text class="ach-serif" x="30" y="202" font-size="38" font-weight="300" letter-spacing="-1" fill="${C.ivory}">ML Intern &amp; Hackathons</text>
-      <text class="ach-sans" x="32" y="230" font-size="14" fill="${C.muted}">Uplyx AI/ML training · Code-E-Haunt 3.0 National</text>
-    </g>
-  </g></g>
-
-  <path class="ach-draw" d="M24 300 H1176" stroke="${C.cyan}" stroke-opacity=".32"/>
-  <g class="ach-in a3 ach-sans" font-size="13" fill="${C.muted}">${scoresSvg}
-  </g>
+  <rect width="1200" height="486" rx="22" fill="url(#${uid}-bg)"/>
+  <rect x=".5" y=".5" width="1199" height="485" rx="21.5" fill="none" stroke="${C.cyan}" stroke-opacity="${C.borderOp}"/>
+  ${cardsSvg}
+  <path class="ach-draw" d="M24 348 H1176" stroke="${C.cyan}" stroke-opacity=".35" stroke-width="1.2"/>
+  <g class="ach-in ach-sans" style="animation-delay:.52s">${scoresSvg}</g>
 </svg>
 `;
 }
 
-/* --------------------------------------------------------------- PROJECTS */
-function renderChips(chips, idPrefix, startX = 56, y = 314) {
-  let x = startX;
-  return chips
-    .map((label, i) => {
-      const w = chipWidth(label, 11.5, 14);
-      const delay = (0.95 + i * 0.1).toFixed(2);
-      const cx = x + w / 2;
-      const svg = `<g class="${idPrefix}-chip" style="animation-delay:${delay}s"><rect x="${x}" y="${y}" width="${w}" height="26" rx="13" fill="${C.bgDeep}" stroke="${C.cyan}" stroke-opacity=".36"/><text class="${idPrefix}-mono" x="${cx}" y="${y + 17}" text-anchor="middle" font-size="11.5" fill="${C.cyanSoft}">${esc(label)}</text></g>`;
-      x += w + 8;
-      return svg;
-    })
-    .join("");
+/* ------------------------------------------- ELABORATIVE PROJECT CARDS */
+function projectRightVisual(slug, C, uid) {
+  if (slug === "nyaya-sahayak") {
+    return `<g transform="translate(838 92)">
+      <rect x="-26" y="22" width="174" height="222" rx="12" fill="${C.bgDeep}" stroke="${C.violet}" stroke-opacity=".32" transform="rotate(-8 60 130)"/>
+      <rect x="6" y="14" width="174" height="222" rx="12" fill="${C.panelSoft}" stroke="${C.cyan}" stroke-opacity=".35" transform="rotate(-2 92 124)"/>
+      <g transform="rotate(4 146 124)">
+        <rect x="52" y="8" width="174" height="224" rx="12" fill="${C.panel}" stroke="${C.cyan}" stroke-opacity=".58" stroke-width="1.4"/>
+        <g fill="${C.ivory}" fill-opacity=".18">
+          <rect x="74" y="38" width="130" height="6" rx="3"/><rect x="74" y="58" width="106" height="6" rx="3"/>
+          <rect x="74" y="98" width="130" height="6" rx="3"/><rect x="74" y="138" width="116" height="6" rx="3"/>
+          <rect x="74" y="178" width="128" height="6" rx="3"/><rect x="74" y="198" width="84" height="6" rx="3"/>
+        </g>
+        <rect x="74" y="78" width="120" height="6" rx="3" fill="${C.cyan}" filter="url(#${uid}-glowf)"/>
+        <rect x="74" y="158" width="92" height="6" rx="3" fill="${C.violet}" filter="url(#${uid}-glowf)"/>
+        <rect class="pr-motion" x="54" y="10" width="170" height="44" fill="${C.cyan}" fill-opacity=".11">
+          <animate attributeName="y" values="10;186;10" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1; .45 0 .55 1"/>
+        </rect>
+      </g>
+      <g transform="translate(88 202)">
+        <rect width="236" height="64" rx="12" fill="${C.panel}" fill-opacity=".96" stroke="${C.cyan}" stroke-opacity=".5"/>
+        <text class="pr-mono" x="16" y="26" font-size="13" font-weight="600" fill="${C.ivory}">Q · BNS bail eligibility?</text>
+        <text class="pr-mono" x="16" y="48" font-size="13" fill="${C.cyanSoft}">A · cited from statute</text>
+      </g>
+    </g>`;
+  }
+  if (slug === "portfolio") {
+    return `<g transform="translate(812 96)">
+      <rect width="346" height="252" rx="16" fill="${C.panel}" stroke="${C.cyan}" stroke-opacity=".42" stroke-width="1.3"/>
+      <path d="M0 16 a16 16 0 0 1 16 -16 H330 a16 16 0 0 1 16 16 V40 H0 Z" fill="${C.panelSoft}"/>
+      <circle cx="22" cy="20" r="5" fill="${C.hard}" fill-opacity=".85"/>
+      <circle cx="40" cy="20" r="5" fill="${C.med}" fill-opacity=".85"/>
+      <circle cx="58" cy="20" r="5" fill="${C.easy}" fill-opacity=".85"/>
+      <rect x="82" y="10" width="218" height="20" rx="10" fill="${C.bgDeep}"/>
+      <text class="pr-mono" x="191" y="24" text-anchor="middle" font-size="11.5" fill="${C.muted}">ravnoor-portfolio.vercel.app</text>
+      <rect x="24" y="62" width="154" height="14" rx="4" fill="${C.ivory}" fill-opacity=".88"/>
+      <rect x="24" y="84" width="114" height="14" rx="4" fill="${C.cyan}" fill-opacity=".88"/>
+      <rect x="24" y="110" width="174" height="7" rx="3.5" fill="${C.muted}" fill-opacity=".4"/>
+      <rect x="24" y="126" width="142" height="7" rx="3.5" fill="${C.muted}" fill-opacity=".3"/>
+      <rect x="24" y="148" width="84" height="26" rx="13" fill="${C.violet}" fill-opacity=".9"/>
+      <rect x="224" y="62" width="98" height="112" rx="14" fill="${C.bgDeep}" stroke="${C.cyan}" stroke-opacity=".38"/>
+      <circle cx="273" cy="102" r="20" fill="${C.cyan}" fill-opacity=".22"/>
+      <rect x="24" y="194" width="94" height="38" rx="9" fill="${C.bgDeep}" stroke="${C.violet}" stroke-opacity=".35"/>
+      <rect x="126" y="194" width="94" height="38" rx="9" fill="${C.bgDeep}" stroke="${C.cyan}" stroke-opacity=".35"/>
+      <rect x="228" y="194" width="94" height="38" rx="9" fill="${C.bgDeep}" stroke="${C.violet}" stroke-opacity=".35"/>
+    </g>`;
+  }
+  if (slug === "webdev-progress") {
+    return `<g transform="translate(812 96)">
+      <rect width="346" height="252" rx="16" fill="${C.panel}" stroke="${C.violet}" stroke-opacity=".45" stroke-width="1.3"/>
+      <line x1="30" y1="42" x2="30" y2="212" stroke="${C.cyan}" stroke-opacity=".35" stroke-width="2"/>
+      <g transform="translate(30 56)"><circle r="7" fill="${C.cyan}"/><text class="pr-mono" x="22" y="5" font-size="13.5" font-weight="600" fill="${C.ivory}">01–06 · HTML, CSS &amp; Clones</text><rect x="22" y="16" width="246" height="5" rx="2.5" fill="${C.cyan}" fill-opacity=".38"/></g>
+      <g transform="translate(30 122)"><circle r="7" fill="${C.violet}"/><text class="pr-mono" x="22" y="5" font-size="13.5" font-weight="600" fill="${C.ivory}">07–12 · JS &amp; Simon Says</text><rect x="22" y="16" width="208" height="5" rx="2.5" fill="${C.violet}" fill-opacity=".48"/></g>
+      <g transform="translate(30 188)"><circle r="7" fill="${C.cyanSoft}"/><text class="pr-mono" x="22" y="5" font-size="13.5" font-weight="600" fill="${C.ivory}">13–18 · Express, EJS &amp; SQL</text><rect x="22" y="16" width="260" height="5" rx="2.5" fill="${C.cyanSoft}" fill-opacity=".42"/></g>
+      <circle class="pr-motion" cx="30" cy="56" r="10" fill="none" stroke="${C.cyan}" stroke-opacity=".75" stroke-width="1.5">
+        <animate attributeName="cy" values="56;122;188;56" dur="6s" repeatCount="indefinite"/>
+      </circle>
+    </g>`;
+  }
+  return `<g transform="translate(818 96)">
+    <rect width="340" height="252" rx="16" fill="${C.panel}" stroke="${C.cyan}" stroke-opacity=".4" stroke-width="1.3"/>
+    <g stroke="${C.violet}" stroke-opacity=".5" stroke-width="1.8">
+      <line x1="170" y1="60" x2="106" y2="122"/><line x1="170" y1="60" x2="234" y2="122"/>
+      <line x1="106" y1="122" x2="66" y2="182"/><line x1="106" y1="122" x2="144" y2="182"/>
+      <line x1="234" y1="122" x2="196" y2="182"/><line x1="234" y1="122" x2="274" y2="182"/>
+    </g>
+    <circle cx="170" cy="60" r="16" fill="${C.bgDeep}" stroke="${C.cyan}" stroke-width="2"/>
+    <text class="pr-mono" x="170" y="65" text-anchor="middle" font-size="13" font-weight="700" fill="${C.ivory}">O</text>
+    <circle cx="106" cy="122" r="13.5" fill="${C.bgDeep}" stroke="${C.easy}" stroke-width="1.8"/>
+    <circle cx="234" cy="122" r="13.5" fill="${C.bgDeep}" stroke="${C.med}" stroke-width="1.8"/>
+    <circle cx="66" cy="182" r="11.5" fill="${C.bgDeep}" stroke="${C.easy}" stroke-width="1.6"/>
+    <circle cx="144" cy="182" r="11.5" fill="${C.bgDeep}" stroke="${C.easy}" stroke-width="1.6"/>
+    <circle cx="196" cy="182" r="11.5" fill="${C.bgDeep}" stroke="${C.med}" stroke-width="1.6"/>
+    <circle cx="274" cy="182" r="11.5" fill="${C.bgDeep}" stroke="${C.hard}" stroke-width="1.8" filter="url(#${uid}-glowf)"/>
+    <text class="pr-mono" x="170" y="226" text-anchor="middle" font-size="13" font-weight="600" letter-spacing="1.4" fill="${C.muted}">AUTO-SYNCED · LEETHUB</text>
+  </g>`;
 }
 
-function buildProjectCard(p) {
-  const { id, kicker, title, tagline, built, metrics, chips, rightVisual, bar } = p;
+function buildProjectCard(p, tName) {
+  const C = THEMES[tName];
+  const uid = `${p.id}-${tName}`;
+  const metrics = p.useLeetCodeBar
+    ? [
+        [String(lcTotal), "total solved"],
+        [String(LC.easy), "Easy problems"],
+        [String(LC.medium + LC.hard), "Medium & Hard"],
+      ]
+    : p.metrics;
+
+  const metricsY = p.useLeetCodeBar ? 298 : 316;
   const metricsSvg = metrics
     .map(
       ([val, label], i) =>
-        `<g transform="translate(${56 + i * 205} 266)"><text class="${id}-serif" font-size="34" font-weight="300" fill="${C.ivory}">${esc(val)}</text><text class="${id}-sans" y="24" font-size="12.5" fill="${C.muted}">${esc(label)}</text></g>`
+        `<g transform="translate(${52 + i * 238} ${metricsY})"><text class="pr-disp" font-size="42" font-weight="600" fill="${C.ivory}">${esc(val)}</text><text class="pr-sans" y="26" font-size="14.5" fill="${C.muted}">${esc(label)}</text></g>`
     )
     .join("\n    ");
 
-  // Optional evenly-spaced stacked breakdown bar (computed from structured data)
   let barSvg = "";
-  if (bar) {
-    const total = bar.reduce((s, seg) => s + seg.count, 0);
-    const barW = 360;
-    const gap = 3;
+  if (p.useLeetCodeBar) {
+    const bar = [
+      { count: LC.easy, short: "E", color: C.easy },
+      { count: LC.medium, short: "M", color: C.med },
+      { count: LC.hard, short: "H", color: C.hard },
+    ];
+    const total = Math.max(1, bar.reduce((s, seg) => s + seg.count, 0));
+    const barW = 460;
+    const gap = 4;
     const usable = barW - gap * (bar.length - 1);
     let bx = 0;
     const rects = bar
       .map((seg, i) => {
         const isLast = i === bar.length - 1;
-        const w = isLast ? barW - bx : Math.max(10, Math.round((seg.count / total) * usable));
-        const r = `<rect x="${bx}" y="0" width="${w}" height="8" rx="4" fill="${seg.color}"/>`;
+        const w = isLast ? barW - bx : Math.max(14, Math.round((seg.count / total) * usable));
+        const r = `<rect x="${bx}" y="0" width="${w}" height="11" rx="5.5" fill="${seg.color}"/>`;
         bx += w + gap;
         return r;
       })
       .join("");
-    const legend = bar.map((s) => `${s.count}${s.short}`).join(" · ");
-    barSvg = `
-      <g transform="translate(56 296)">
-        ${rects}
-        <text class="${id}-mono" x="${barW + 14}" y="8" font-size="11.5" fill="${C.muted}">${esc(legend)}</text>
-      </g>`;
+    barSvg = `<g transform="translate(52 344)">${rects}<text class="pr-mono" x="${barW + 18}" y="10" font-size="14" font-weight="600" fill="${C.ivory}">${bar.map((s) => `${s.count}${s.short}`).join(" · ")}</text></g>`;
   }
 
-  const chipY = bar ? 320 : 314;
+  let cx = 52;
+  const chipY = 376;
+  const chipsSvg = p.chips
+    .map((label, i) => {
+      const w = chipWidth(label, 13.5, 16);
+      const delay = (0.9 + i * 0.08).toFixed(2);
+      const svg = `<g class="pr-chip" style="animation-delay:${delay}s"><rect x="${cx}" y="${chipY}" width="${w}" height="32" rx="16" fill="${C.bgDeep}" stroke="${C.cyan}" stroke-opacity=".4"/><text class="pr-mono" x="${cx + w / 2}" y="${chipY + 21}" text-anchor="middle" font-size="13.5" font-weight="600" fill="${C.cyanSoft}">${esc(label)}</text></g>`;
+      cx += w + 10;
+      return svg;
+    })
+    .join("");
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 370" width="1200" height="370" role="img" aria-labelledby="${id}-t">
-  <title id="${id}-t">${esc(title)}: ${esc(tagline)}</title>
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440" role="img" aria-labelledby="${uid}-t">
+  <title id="${uid}-t">${esc(p.title)}: ${esc(p.tagline)}</title>
   <defs>
-    <linearGradient id="${id}-bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="${C.bg0}"/><stop offset="1" stop-color="${C.bg1}"/>
-    </linearGradient>
-    <radialGradient id="${id}-glow" cx="82%" cy="30%" r="55%">
-      <stop offset="0" stop-color="${C.violetDeep}" stop-opacity=".72"/><stop offset="1" stop-color="${C.violetDeep}" stop-opacity="0"/>
-    </radialGradient>
-    <pattern id="${id}-grid" width="28" height="28" patternUnits="userSpaceOnUse">
-      <path d="M28 0H0V28" fill="none" stroke="${C.cyan}" stroke-opacity=".07"/>
-    </pattern>
-    <filter id="${id}-glowf" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <clipPath id="${id}-clip"><rect width="1200" height="370" rx="18"/></clipPath>
-    <linearGradient id="${id}-trace" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="${C.ivory}"/><stop offset=".45" stop-color="${C.cyan}"/><stop offset="1" stop-color="${C.violet}" stop-opacity="0"/>
-    </linearGradient>
+    <linearGradient id="${uid}-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${C.bg0}"/><stop offset="1" stop-color="${C.bg1}"/></linearGradient>
+    <radialGradient id="${uid}-glow" cx="82%" cy="30%" r="55%"><stop offset="0" stop-color="${C.violetDeep}" stop-opacity="${C.glowOp}"/><stop offset="1" stop-color="${C.violetDeep}" stop-opacity="0"/></radialGradient>
+    <pattern id="${uid}-grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="${C.cyan}" stroke-opacity=".08"/></pattern>
+    <filter id="${uid}-glowf" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <clipPath id="${uid}-clip"><rect width="1200" height="440" rx="22"/></clipPath>
+    <linearGradient id="${uid}-trace" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${C.ivory}"/><stop offset=".45" stop-color="${C.cyan}"/><stop offset="1" stop-color="${C.violet}" stop-opacity="0"/></linearGradient>
   </defs>
   <style>
-    .${id}-serif { font-family: ${SERIF}; }
-    .${id}-mono { font-family: ${MONO}; }
-    .${id}-sans { font-family: ${SANS}; }
-    .${id}-in { animation: ${id}-in 1.1s cubic-bezier(.16,1,.3,1) both; }
-    .${id}-d1 { animation-delay: .12s; } .${id}-d2 { animation-delay: .36s; }
-    .${id}-chip { animation: ${id}-chip .65s cubic-bezier(.34,1.56,.64,1) both; }
-    .${id}-draw { stroke-dasharray: 640; stroke-dashoffset: 640; animation: ${id}-draw 1.8s cubic-bezier(.65,0,.35,1) .45s forwards; }
-    .${id}-trace { stroke-dasharray: 564 3136; stroke-dashoffset: 3700; animation: ${id}-trace 7s linear infinite; }
-    @keyframes ${id}-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-    @keyframes ${id}-chip { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-    @keyframes ${id}-draw { to { stroke-dashoffset: 0; } }
-    @keyframes ${id}-trace { to { stroke-dashoffset: 0; } }
-    @media (prefers-reduced-motion: reduce) {
-      .${id}-in, .${id}-chip { animation: none; }
-      .${id}-draw { animation: none; stroke-dashoffset: 0; }
-      .${id}-trace, .${id}-motion { display: none; }
-    }
+    .pr-disp { font-family: ${DISPLAY}; }
+    .pr-mono { font-family: ${MONO}; }
+    .pr-sans { font-family: ${SANS}; }
+    .pr-in { animation: pr-in 1s cubic-bezier(.16,1,.3,1) both; }
+    .pr-d1 { animation-delay: .1s; } .pr-d2 { animation-delay: .32s; }
+    .pr-chip { animation: pr-chip .6s cubic-bezier(.34,1.56,.64,1) both; }
+    .pr-draw { stroke-dasharray: 720; stroke-dashoffset: 720; animation: pr-draw 1.8s cubic-bezier(.65,0,.35,1) .42s forwards; }
+    .pr-trace { stroke-dasharray: 600 3280; stroke-dashoffset: 3880; animation: pr-trace 7s linear infinite; }
+    @keyframes pr-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    @keyframes pr-chip { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @keyframes pr-draw { to { stroke-dashoffset: 0; } }
+    @keyframes pr-trace { to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) { .pr-in, .pr-chip { animation: none; } .pr-draw { animation: none; stroke-dashoffset: 0; } .pr-trace, .pr-motion { display: none; } }
   </style>
-  <g clip-path="url(#${id}-clip)">
-    <rect width="1200" height="370" fill="url(#${id}-bg)"/>
-    <rect x="720" width="480" height="370" fill="url(#${id}-grid)"/>
-    <rect width="1200" height="370" fill="url(#${id}-glow)"/>
-    <g class="${id}-in ${id}-d1">
-      <text class="${id}-mono" x="56" y="60" font-size="12" letter-spacing="2.6" fill="${C.cyan}">${esc(kicker)}</text>
-      <text class="${id}-serif" x="54" y="122" font-size="50" font-weight="300" letter-spacing="-1.4" fill="${C.ivory}">${esc(title)}</text>
-      <text class="${id}-sans" x="56" y="162" font-size="16.5" fill="${C.muted}">${esc(tagline)}</text>
-      <text class="${id}-mono" x="56" y="196" font-size="12" fill="${C.cyanSoft}"><tspan fill="${C.violet}">BUILT ›</tspan> ${esc(built)}</text>
-      <line class="${id}-draw" x1="56" y1="222" x2="680" y2="222" stroke="${C.cyan}" stroke-opacity=".28"/>
+  <g clip-path="url(#${uid}-clip)">
+    <rect width="1200" height="440" fill="url(#${uid}-bg)"/>
+    <rect x="740" width="460" height="440" fill="url(#${uid}-grid)"/>
+    <rect width="1200" height="440" fill="url(#${uid}-glow)"/>
+    <g class="pr-in pr-d1">
+      <text class="pr-mono" x="52" y="54" font-size="15" font-weight="600" letter-spacing="2.4" fill="${C.cyan}">${esc(p.kicker)}</text>
+      <text class="pr-disp" x="50" y="122" font-size="58" font-weight="600" letter-spacing="-1.4" fill="${C.ivory}">${esc(p.title)}</text>
+      <text class="pr-sans" x="52" y="160" font-size="20" font-weight="500" fill="${C.ivory}">${esc(p.tagline)}</text>
+      <text class="pr-sans" x="52" y="192" font-size="16" fill="${C.muted}">${esc(p.detail1)}</text>
+      <text class="pr-sans" x="52" y="216" font-size="16" fill="${C.muted}">${esc(p.detail2)}</text>
+      <text class="pr-mono" x="52" y="246" font-size="13.5" font-weight="600" fill="${C.cyanSoft}"><tspan fill="${C.violet}">STACK ›</tspan> ${esc(p.built)}</text>
+      <line class="pr-draw" x1="52" y1="266" x2="736" y2="266" stroke="${C.cyan}" stroke-opacity=".32" stroke-width="1.2"/>
     ${metricsSvg}
       ${barSvg}
-      ${renderChips(chips, id, 56, chipY)}
+      ${chipsSvg}
     </g>
-    <g class="${id}-in ${id}-d2">${rightVisual}</g>
-    <rect x=".5" y=".5" width="1199" height="369" rx="17.5" fill="none" stroke="${C.cyan}" stroke-opacity=".22"/>
-    <rect class="${id}-trace" x=".5" y=".5" width="1199" height="369" rx="17.5" fill="none" stroke="url(#${id}-trace)" stroke-width="1.6" stroke-linecap="round"/>
+    <g class="pr-in pr-d2">${projectRightVisual(p.slug, C, uid)}</g>
+    <rect x=".5" y=".5" width="1199" height="439" rx="21.5" fill="none" stroke="${C.cyan}" stroke-opacity="${C.borderOp}"/>
+    <rect class="pr-trace" x=".5" y=".5" width="1199" height="439" rx="21.5" fill="none" stroke="url(#${uid}-trace)" stroke-width="1.6" stroke-linecap="round"/>
   </g>
 </svg>
 `;
 }
 
-const PROJECTS = [
-  {
-    file: "project-nyaya-sahayak.svg",
-    id: "p1",
-    kicker: "01 · AI / ML · LEGALTECH · FLAGSHIP",
-    title: "Nyaya Sahayak",
-    tagline: "Grounded multilingual AI legal assistant for India's statutory framework.",
-    built: "RAG citations, bail calculator & risk scanner across 13 Indian languages",
-    metrics: [
-      ["13", "Indian languages (incl. RTL)"],
-      ["RAG", "grounded statutory citations"],
-      ["Live", "deployed on Vercel & Docker"],
-    ],
-    chips: ["React", "FastAPI", "ChromaDB", "Gemini", "Groq", "Docker"],
-    rightVisual: `<g transform="translate(0 35)">
-      <g transform="translate(860 46)">
-        <rect x="-40" y="22" width="150" height="196" rx="10" fill="${C.bgDeep}" stroke="${C.violet}" stroke-opacity=".28" transform="rotate(-9 35 120)"/>
-        <rect x="-10" y="14" width="150" height="196" rx="10" fill="${C.panelSoft}" stroke="${C.cyan}" stroke-opacity=".3" transform="rotate(-3 65 112)"/>
-        <g transform="rotate(4 120 110)">
-          <rect x="44" y="8" width="150" height="200" rx="10" fill="#131B36" stroke="${C.cyan}" stroke-opacity=".5"/>
-          <g fill="${C.ivory}" fill-opacity=".16">
-            <rect x="64" y="34" width="110" height="5" rx="2.5"/><rect x="64" y="52" width="90" height="5" rx="2.5"/>
-            <rect x="64" y="88" width="110" height="5" rx="2.5"/><rect x="64" y="124" width="100" height="5" rx="2.5"/>
-            <rect x="64" y="160" width="110" height="5" rx="2.5"/><rect x="64" y="178" width="70" height="5" rx="2.5"/>
-          </g>
-          <rect x="64" y="70" width="104" height="5" rx="2.5" fill="${C.cyan}" filter="url(#p1-glowf)"/>
-          <rect x="64" y="142" width="78" height="5" rx="2.5" fill="${C.violet}" filter="url(#p1-glowf)"/>
-          <rect class="p1-motion" x="46" y="10" width="146" height="40" fill="${C.cyan}" fill-opacity=".09">
-            <animate attributeName="y" values="10;166;10" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1; .45 0 .55 1"/>
-          </rect>
-        </g>
-        <g transform="translate(108 170)">
-          <rect width="206" height="54" rx="10" fill="${C.bg0}" fill-opacity=".94" stroke="${C.cyan}" stroke-opacity=".4"/>
-          <text class="p1-mono" x="14" y="22" font-size="11" fill="${C.ivory}">Q · BNS bail eligibility?</text>
-          <text class="p1-mono" x="14" y="40" font-size="11" fill="${C.cyanSoft}">A · cited from statute</text>
-        </g>
-      </g>
-    </g>`,
-  },
-  {
-    file: "project-portfolio.svg",
-    id: "p2",
-    kicker: "02 · FRONTEND · PORTFOLIO · 2026",
-    title: "Ravnoor Portfolio",
-    tagline: "Responsive developer portfolio showcasing work, credentials, and live activity.",
-    built: "editorial dark UI, interactive heatmap, printable resume & SEO metadata",
-    metrics: [
-      ["0 deps", "pure HTML5, CSS3 & Vanilla JS"],
-      ["Fast", "deployed globally on Vercel"],
-      ["100%", "responsive & accessible"],
-    ],
-    chips: ["HTML5", "CSS3", "Vanilla JS", "Vercel"],
-    rightVisual: `<g transform="translate(808 68)">
-      <rect width="332" height="232" rx="14" fill="${C.bg0}" stroke="${C.cyan}" stroke-opacity=".38"/>
-      <path d="M0 14 a14 14 0 0 1 14 -14 H318 a14 14 0 0 1 14 14 V34 H0 Z" fill="${C.panelSoft}"/>
-      <circle cx="20" cy="17" r="4" fill="${C.hard}" fill-opacity=".8"/>
-      <circle cx="36" cy="17" r="4" fill="${C.med}" fill-opacity=".8"/>
-      <circle cx="52" cy="17" r="4" fill="${C.easy}" fill-opacity=".8"/>
-      <rect x="78" y="9" width="186" height="16" rx="8" fill="${C.bg1}"/>
-      <text class="p2-mono" x="171" y="20.5" text-anchor="middle" font-size="9.5" fill="${C.muted}">ravnoor-portfolio.vercel.app</text>
-      <!-- Mini hero preview -->
-      <rect x="22" y="54" width="144" height="12" rx="4" fill="${C.ivory}" fill-opacity=".85"/>
-      <rect x="22" y="74" width="108" height="12" rx="4" fill="${C.cyan}" fill-opacity=".85"/>
-      <rect x="22" y="98" width="166" height="6" rx="3" fill="${C.muted}" fill-opacity=".4"/>
-      <rect x="22" y="112" width="136" height="6" rx="3" fill="${C.muted}" fill-opacity=".3"/>
-      <rect x="22" y="132" width="76" height="22" rx="11" fill="${C.violet}" fill-opacity=".85"/>
-      <rect x="216" y="54" width="94" height="104" rx="12" fill="${C.bgDeep}" stroke="${C.cyan}" stroke-opacity=".35"/>
-      <circle cx="263" cy="92" r="18" fill="${C.cyan}" fill-opacity=".22"/>
-      <rect x="22" y="176" width="90" height="36" rx="8" fill="${C.bgDeep}" stroke="${C.violet}" stroke-opacity=".3"/>
-      <rect x="121" y="176" width="90" height="36" rx="8" fill="${C.bgDeep}" stroke="${C.cyan}" stroke-opacity=".3"/>
-      <rect x="220" y="176" width="90" height="36" rx="8" fill="${C.bgDeep}" stroke="${C.violet}" stroke-opacity=".3"/>
-      <rect class="p2-motion" x="22" y="132" width="76" height="22" rx="11" fill="${C.ivory}" fill-opacity="0">
-        <animate attributeName="fill-opacity" values="0;.22;0" dur="3s" repeatCount="indefinite"/>
-      </rect>
-    </g>`,
-  },
-  {
-    file: "project-webdev-progress.svg",
-    id: "p3",
-    kicker: "03 · FULL-STACK · ARCHIVE · 2026",
-    title: "WebDev Progress Log",
-    tagline: "Chronological 18-module workspace tracking full-stack engineering fundamentals.",
-    built: "Spotify Clone, Simon Says, REST APIs, EJS templating & SQL databases",
-    metrics: [
-      ["18", "structured hands-on modules"],
-      ["MVC", "Node.js, Express & EJS"],
-      ["SQL", "relational queries & schemas"],
-    ],
-    chips: ["HTML/CSS", "JavaScript", "Node.js", "Express", "EJS", "SQL"],
-    rightVisual: `<g transform="translate(812 72)">
-      <rect width="328" height="226" rx="14" fill="${C.bg0}" stroke="${C.violet}" stroke-opacity=".4"/>
-      <line x1="28" y1="36" x2="28" y2="196" stroke="${C.cyan}" stroke-opacity=".3" stroke-width="1.5"/>
-      <g transform="translate(28 48)">
-        <circle r="6" fill="${C.cyan}"/><text class="p3-mono" x="20" y="4" font-size="11.5" fill="${C.ivory}">01–06 · HTML, CSS &amp; UI Clones</text>
-        <rect x="20" y="14" width="230" height="4" rx="2" fill="${C.cyan}" fill-opacity=".35"/>
-      </g>
-      <g transform="translate(28 102)">
-        <circle r="6" fill="${C.violet}"/><text class="p3-mono" x="20" y="4" font-size="11.5" fill="${C.ivory}">07–12 · JS, DOM &amp; Simon Says</text>
-        <rect x="20" y="14" width="196" height="4" rx="2" fill="${C.violet}" fill-opacity=".45"/>
-      </g>
-      <g transform="translate(28 156)">
-        <circle r="6" fill="${C.cyanSoft}"/><text class="p3-mono" x="20" y="4" font-size="11.5" fill="${C.ivory}">13–18 · Node, Express, EJS &amp; SQL</text>
-        <rect x="20" y="14" width="248" height="4" rx="2" fill="${C.cyanSoft}" fill-opacity=".4"/>
-      </g>
-      <circle class="p3-motion" cx="28" cy="48" r="9" fill="none" stroke="${C.cyan}" stroke-opacity=".7">
-        <animate attributeName="cy" values="48;102;156;48" dur="6s" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values=".9;.4;.9" dur="2s" repeatCount="indefinite"/>
-      </circle>
-    </g>`,
-  },
-  {
-    file: "project-leetcode-dsa.svg",
-    id: "p4",
-    kicker: "04 · C++ · ALGORITHMS · AUTO-SYNCED",
-    title: "LeetCode DSA Solutions",
-    tagline: "Curated C++ solutions auto-synced via LeetHub with clean problem breakdowns.",
-    built: "arrays, linked lists, trees, binary search, stacks & histograms",
-    metrics: [
-      [`${lcTotal}`, "total problems solved"],
-      [`${PROFILE.leetcode.easy}`, "Easy problems"],
-      [`${PROFILE.leetcode.medium + PROFILE.leetcode.hard}`, "Medium & Hard"],
-    ],
-    bar: [
-      { count: PROFILE.leetcode.easy, short: "E", color: C.easy },
-      { count: PROFILE.leetcode.medium, short: "M", color: C.med },
-      { count: PROFILE.leetcode.hard, short: "H", color: C.hard },
-    ],
-    chips: ["C++", "Data Structures", "Algorithms", "LeetHub"],
-    rightVisual: `<g transform="translate(828 74)">
-      <rect width="308" height="222" rx="14" fill="${C.bg0}" stroke="${C.cyan}" stroke-opacity=".35"/>
-      <!-- Stylized binary tree / histogram motif -->
-      <g stroke="${C.violet}" stroke-opacity=".48" stroke-width="1.5">
-        <line x1="154" y1="54" x2="96" y2="108"/>
-        <line x1="154" y1="54" x2="212" y2="108"/>
-        <line x1="96" y1="108" x2="62" y2="162"/>
-        <line x1="96" y1="108" x2="130" y2="162"/>
-        <line x1="212" y1="108" x2="178" y2="162"/>
-        <line x1="212" y1="108" x2="246" y2="162"/>
-      </g>
-      <circle cx="154" cy="54" r="14" fill="${C.bgDeep}" stroke="${C.cyan}" stroke-width="1.8"/>
-      <text class="p4-mono" x="154" y="58" text-anchor="middle" font-size="11" fill="${C.ivory}">O</text>
-      <circle cx="96" cy="108" r="12" fill="${C.bgDeep}" stroke="${C.easy}" stroke-width="1.6"/>
-      <circle cx="212" cy="108" r="12" fill="${C.bgDeep}" stroke="${C.med}" stroke-width="1.6"/>
-      <circle cx="62" cy="162" r="10" fill="${C.bgDeep}" stroke="${C.easy}" stroke-width="1.4"/>
-      <circle cx="130" cy="162" r="10" fill="${C.bgDeep}" stroke="${C.easy}" stroke-width="1.4"/>
-      <circle cx="178" cy="162" r="10" fill="${C.bgDeep}" stroke="${C.med}" stroke-width="1.4"/>
-      <circle cx="246" cy="162" r="10" fill="${C.bgDeep}" stroke="${C.hard}" stroke-width="1.6" filter="url(#p4-glowf)"/>
-      <text class="p4-mono" x="154" y="198" text-anchor="middle" font-size="11" letter-spacing="1.4" fill="${C.muted}">AUTO-SYNCED · LEETHUB · C++</text>
-    </g>`,
-  },
-];
-
 /* ---------------------------------------------------------- CONSTELLATION */
-function buildTechConstellation() {
+function buildTechConstellation(tName) {
+  const C = THEMES[tName];
+  const uid = `tc-${tName}`;
   const panels = [
     { x: 32, y: 32, num: "01  LANGUAGES", l1: "Python", l1tag: "AI & ML", l2: "C++", l3: "C  ·  JavaScript", delay: "0.05s", td: "0.00s" },
     { x: 420, y: 32, num: "02  AI · ML · RAG", l1: "ChromaDB · RAG", l2: "Gemini  ·  Groq", l3: "NumPy · Pandas · Scikit-learn", delay: "0.2s", td: "-1.15s" },
     { x: 808, y: 32, num: "03  FRONTEND", l1: "React  ·  Next.js", l2: "Tailwind CSS", l3: "HTML5  ·  CSS3", delay: "0.35s", td: "-2.30s" },
-    { x: 32, y: 268, num: "04  BACKEND & APIS", l1: "FastAPI  ·  Node.js", l2: "Express  ·  REST APIs", l3: "EJS Templating", delay: "0.5s", td: "-3.45s" },
-    { x: 420, y: 268, num: "05  DATABASES & CLOUD", l1: "PostgreSQL · MongoDB", l2: "MySQL  ·  Docker", l3: "Vercel  ·  Netlify", delay: "0.65s", td: "-4.60s" },
-    { x: 808, y: 268, num: "06  TOOLS & FUNDAMENTALS", l1: "Git  ·  GitHub  ·  LeetHub", l2: "DSA  ·  OOP  ·  DBMS", l3: "VS Code  ·  Terminal", delay: "0.8s", td: "-5.75s" },
+    { x: 32, y: 288, num: "04  BACKEND & APIS", l1: "FastAPI  ·  Node.js", l2: "Express  ·  REST APIs", l3: "EJS Templating", delay: "0.5s", td: "-3.45s" },
+    { x: 420, y: 288, num: "05  DATABASES & CLOUD", l1: "PostgreSQL · MongoDB", l2: "MySQL  ·  Docker", l3: "Vercel  ·  Netlify", delay: "0.65s", td: "-4.60s" },
+    { x: 808, y: 288, num: "06  TOOLS & CS CORE", l1: "Git · GitHub · LeetHub", l2: "DSA  ·  OOP  ·  DBMS", l3: "VS Code  ·  Terminal", delay: "0.8s", td: "-5.75s" },
   ];
 
   const panelsSvg = panels
     .map(
       (p) => `
   <g class="tc-panel" style="animation-delay:${p.delay}"><g transform="translate(${p.x} ${p.y})">
-    <rect width="360" height="200" rx="14" fill="${C.bg0}" fill-opacity=".88" stroke="${C.cyan}" stroke-opacity=".22"/>
-    <rect class="tc-trace" style="animation-delay:${p.td}" width="360" height="200" rx="14" fill="none" stroke="url(#tc-trace)" stroke-width="1.4" stroke-linecap="round"/>
-    <text class="tc-mono" x="24" y="38" font-size="11.5" letter-spacing="2.2" fill="${C.cyan}">${esc(p.num)}</text>
-    <text class="tc-serif" x="24" y="96" font-size="${p.l1.length > 18 ? 27 : 32}" font-weight="300" fill="${C.ivory}">${esc(p.l1)}${p.l1tag ? ` <tspan font-size="11" class="tc-mono" fill="${C.violet}" dy="-14">${esc(p.l1tag)}</tspan>` : ""}</text>
-    <text class="tc-serif" x="24" y="138" font-size="25" font-weight="300" fill="${C.ivory}">${esc(p.l2)}</text>
-    <text class="tc-serif" x="24" y="174" font-size="20" font-weight="300" fill="${C.muted}">${esc(p.l3)}</text>
+    <rect width="360" height="220" rx="16" fill="${C.panel}" fill-opacity="${C.panelFillOp}" stroke="${C.cyan}" stroke-opacity=".26"/>
+    <rect class="tc-trace" style="animation-delay:${p.td}" width="360" height="220" rx="16" fill="none" stroke="url(#${uid}-trace)" stroke-width="1.5" stroke-linecap="round"/>
+    <text class="tc-mono" x="26" y="42" font-size="14" font-weight="600" letter-spacing="2" fill="${C.cyan}">${esc(p.num)}</text>
+    <text class="tc-disp" x="26" y="102" font-size="${p.l1.length > 18 ? 28 : 34}" font-weight="600" fill="${C.ivory}">${esc(p.l1)}${p.l1tag ? ` <tspan font-size="12.5" class="tc-mono" fill="${C.violet}" dy="-14">${esc(p.l1tag)}</tspan>` : ""}</text>
+    <text class="tc-disp" x="26" y="148" font-size="27" font-weight="500" fill="${C.ivory}">${esc(p.l2)}</text>
+    <text class="tc-sans" x="26" y="188" font-size="18" fill="${C.muted}">${esc(p.l3)}</text>
   </g></g>`
     )
     .join("");
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500" role="img" aria-labelledby="tc-title tc-desc">
-  <title id="tc-title">Tech stack</title>
-  <desc id="tc-desc">Languages: Python, C++, C, JavaScript. AI/ML/RAG: ChromaDB, RAG, Gemini, Groq, NumPy, Pandas, Scikit-learn. Frontend: React, Next.js, Tailwind CSS, HTML5, CSS3. Backend: FastAPI, Node.js, Express, REST APIs, EJS. Databases &amp; Cloud: PostgreSQL, MongoDB, MySQL, Docker, Vercel, Netlify. Tools: Git, GitHub, LeetHub, VS Code, Terminal, DSA, OOP, DBMS.</desc>
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="1200" height="540" role="img" aria-labelledby="${uid}-title ${uid}-desc">
+  <title id="${uid}-title">Tech stack</title>
+  <desc id="${uid}-desc">Languages, AI/ML/RAG, Frontend, Backend, Databases &amp; Cloud, and CS Fundamentals.</desc>
   <defs>
-    <linearGradient id="tc-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.bg0}"/><stop offset="1" stop-color="${C.bg1}"/></linearGradient>
-    <radialGradient id="tc-glow" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="${C.violetDeep}" stop-opacity=".75"/><stop offset="1" stop-color="${C.violetDeep}" stop-opacity="0"/></radialGradient>
-    <radialGradient id="tc-pulse"><stop offset="0" stop-color="${C.ivory}"/><stop offset=".5" stop-color="${C.cyan}" stop-opacity=".6"/><stop offset="1" stop-color="${C.violet}" stop-opacity="0"/></radialGradient>
-    <linearGradient id="tc-trace" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${C.ivory}"/><stop offset=".45" stop-color="${C.cyan}"/><stop offset="1" stop-color="${C.violet}" stop-opacity="0"/></linearGradient>
+    <linearGradient id="${uid}-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.bg0}"/><stop offset="1" stop-color="${C.bg1}"/></linearGradient>
+    <radialGradient id="${uid}-glow" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="${C.violetDeep}" stop-opacity="${C.glowOp}"/><stop offset="1" stop-color="${C.violetDeep}" stop-opacity="0"/></radialGradient>
+    <radialGradient id="${uid}-pulse"><stop offset="0" stop-color="${C.ivory}"/><stop offset=".5" stop-color="${C.cyan}" stop-opacity=".6"/><stop offset="1" stop-color="${C.violet}" stop-opacity="0"/></radialGradient>
+    <linearGradient id="${uid}-trace" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${C.ivory}"/><stop offset=".45" stop-color="${C.cyan}"/><stop offset="1" stop-color="${C.violet}" stop-opacity="0"/></linearGradient>
   </defs>
   <style>
-    .tc-serif { font-family: ${SERIF}; }
+    .tc-disp { font-family: ${DISPLAY}; }
     .tc-mono { font-family: ${MONO}; }
+    .tc-sans { font-family: ${SANS}; }
     .tc-panel { animation: tc-in 1s cubic-bezier(.16,1,.3,1) both; }
     .tc-web { stroke-dasharray: 1800; stroke-dashoffset: 1800; animation: tc-draw 2.6s cubic-bezier(.65,0,.35,1) .8s forwards; }
-    .tc-trace { stroke-dasharray: 201 1120; stroke-dashoffset: 1321; animation: tc-trace 7s linear infinite; }
+    .tc-trace { stroke-dasharray: 210 1180; stroke-dashoffset: 1390; animation: tc-trace 7s linear infinite; }
     @keyframes tc-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
     @keyframes tc-draw { to { stroke-dashoffset: 0; } }
     @keyframes tc-trace { to { stroke-dashoffset: 0; } }
     @media (prefers-reduced-motion: reduce) { .tc-panel { animation: none; } .tc-web { animation: none; stroke-dashoffset: 0; } .tc-trace, .tc-m { display: none; } }
   </style>
-
-  <rect width="1200" height="500" rx="20" fill="url(#tc-bg)"/>
-  <rect width="1200" height="500" rx="20" fill="url(#tc-glow)"/>
-  <rect x=".5" y=".5" width="1199" height="499" rx="19.5" fill="none" stroke="${C.cyan}" stroke-opacity=".18"/>
-
-  <path class="tc-web" d="M24 250 H1176 M406 24 V476 M794 24 V476" fill="none" stroke="${C.cyan}" stroke-opacity=".22"/>
-  <circle class="tc-m" cx="0" cy="250" r="8" fill="url(#tc-pulse)" opacity="0">
+  <rect width="1200" height="540" rx="22" fill="url(#${uid}-bg)"/>
+  <rect width="1200" height="540" rx="22" fill="url(#${uid}-glow)"/>
+  <rect x=".5" y=".5" width="1199" height="539" rx="21.5" fill="none" stroke="${C.cyan}" stroke-opacity="${C.borderOp}"/>
+  <path class="tc-web" d="M24 270 H1176 M406 24 V516 M794 24 V516" fill="none" stroke="${C.cyan}" stroke-opacity=".22"/>
+  <circle class="tc-m" cx="0" cy="270" r="8" fill="url(#${uid}-pulse)" opacity="0">
     <animate attributeName="cx" values="24;1176" dur="9s" begin="2.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .55 1"/>
     <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.9;1" dur="9s" begin="2.8s" repeatCount="indefinite"/>
   </circle>
   <g fill="${C.bg1}" stroke="${C.cyan}">
-    <rect x="400" y="244" width="12" height="12" transform="rotate(45 406 250)"/>
-    <rect x="788" y="244" width="12" height="12" transform="rotate(45 794 250)"/>
+    <rect x="400" y="264" width="12" height="12" transform="rotate(45 406 270)"/>
+    <rect x="788" y="264" width="12" height="12" transform="rotate(45 794 270)"/>
   </g>
   ${panelsSvg}
 </svg>
 `;
 }
 
+/* ---------------------------------------------------------- GITHUB GLANCE */
+function buildGithubGlance(tName) {
+  const C = THEMES[tName];
+  const uid = `gg-${tName}`;
+  const gh = stats?.github || {
+    publicRepos: profile.projects.length,
+    followers: 0,
+    totalStars: 0,
+    topLanguages: [],
+    latestRepo: null,
+  };
+  const langs = (gh.topLanguages || []).slice(0, 5);
+  const langTotal = Math.max(1, langs.reduce((s, l) => s + l.repos, 0));
+  const barW = 360;
+  const gap = 4;
+  const usable = barW - gap * Math.max(0, langs.length - 1);
+  let lx = 0;
+  const langRects = langs
+    .map((l, i) => {
+      const isLast = i === langs.length - 1;
+      const w = isLast ? barW - lx : Math.max(14, Math.round((l.repos / langTotal) * usable));
+      const r = `<rect x="${lx}" y="0" width="${w}" height="12" rx="6" fill="${LANG_COLORS[l.name] || C.green}"/>`;
+      lx += w + gap;
+      return r;
+    })
+    .join("");
+  const langLegend = langs
+    .map((l, i) => {
+      const col = i % 2;
+      const row = Math.floor(i / 2);
+      const pct = Math.round((l.repos / langTotal) * 100);
+      return `<g transform="translate(${col * 176} ${38 + row * 28})"><circle cx="5" cy="-5" r="4.5" fill="${LANG_COLORS[l.name] || C.green}"/><text class="gg-mono" x="16" y="0" font-size="14" fill="${C.muted}">${esc(l.name)} <tspan fill="${C.ivory}" font-weight="600">${pct}%</tspan></text></g>`;
+    })
+    .join("");
+
+  const latestName = latestShort ? (latestShort.length > 24 ? latestShort.slice(0, 22).replace(/[-_\s]+$/, "") + "…" : latestShort) : "Active on GitHub";
+  const latestMeta = gh.latestRepo?.pushedAt
+    ? `Updated ${fmtDate(gh.latestRepo.pushedAt)}${gh.latestRepo.language ? ` · ${gh.latestRepo.language}` : ""}`
+    : "Live snapshot via GitHub Actions";
+  const starWord = gh.totalStars === 1 ? "star" : "stars";
+
+  const metrics = [
+    ["REPOS", String(gh.publicRepos)],
+    ["STARS", String(gh.totalStars)],
+    ["FOLLOWERS", String(gh.followers)],
+    ["ACTIVE", String(CONTRIB_ACTIVE || 0)],
+  ];
+  const metricsSvg = metrics
+    .map(
+      ([lbl, val], i) => `
+    <g transform="translate(${406 + i * 94} 84)">
+      <text class="gg-mono" font-size="12.5" font-weight="600" letter-spacing="1.2" fill="${C.green}">${lbl}</text>
+      <text class="gg-disp" y="48" font-size="42" font-weight="600" fill="${C.ivory}">${esc(val)}</text>
+      <text class="gg-mono" y="74" font-size="12" fill="${C.muted}">${lbl === "ACTIVE" ? `${CONTRIB_TOTAL} commits` : "public"}</text>
+    </g>`
+    )
+    .join("");
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 250" width="1200" height="250" role="img" aria-labelledby="${uid}-t ${uid}-d">
+  <title id="${uid}-t">GitHub at a glance for @${esc(profile.github)}</title>
+  <desc id="${uid}-d">${gh.publicRepos} public repos, ${gh.totalStars} ${starWord}, ${gh.followers} followers, latest active repo ${esc(latestShort)}.</desc>
+  <defs>
+    <linearGradient id="${uid}-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${tName === "dark" ? "#09110E" : "#F8FAFC"}"/><stop offset="1" stop-color="${tName === "dark" ? "#050908" : "#F0FDF4"}"/></linearGradient>
+    <radialGradient id="${uid}-glow" cx="12%" cy="50%" r="55%"><stop offset="0" stop-color="${C.green}" stop-opacity=".18"/><stop offset="1" stop-color="${C.green}" stop-opacity="0"/></radialGradient>
+  </defs>
+  <style>
+    .gg-disp { font-family: ${DISPLAY}; }
+    .gg-mono { font-family: ${MONO}; }
+    .gg-pulse { animation: ggp 2.4s ease-in-out infinite; }
+    @keyframes ggp { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+    @media (prefers-reduced-motion: reduce) { .gg-pulse { animation: none; } }
+  </style>
+  <rect width="1200" height="250" rx="22" fill="url(#${uid}-bg)"/>
+  <rect width="1200" height="250" rx="22" fill="url(#${uid}-glow)"/>
+  <rect x=".5" y=".5" width="1199" height="249" rx="21.5" fill="none" stroke="${C.green}" stroke-opacity=".28"/>
+
+  <g transform="translate(38 56)">
+    <circle class="gg-pulse" cx="6" cy="4" r="5" fill="${C.green}"/>
+    <text class="gg-mono" x="20" y="9" font-size="14" font-weight="600" letter-spacing="2" fill="${C.green}">CURRENTLY BUILDING</text>
+    <text class="gg-disp" x="0" y="62" font-size="29" font-weight="600" fill="${C.ivory}">${esc(latestName)}</text>
+    <text class="gg-mono" x="0" y="98" font-size="13.5" fill="${C.muted}">${esc(latestMeta)}</text>
+    <text class="gg-mono" x="0" y="130" font-size="13" font-weight="600" fill="${C.green}">native live stats · no 3rd-party API</text>
+  </g>
+
+  <line x1="384" y1="36" x2="384" y2="214" stroke="${C.green}" stroke-opacity=".22"/>
+  ${metricsSvg}
+  <line x1="782" y1="36" x2="782" y2="214" stroke="${C.green}" stroke-opacity=".22"/>
+
+  <g transform="translate(808 54)">
+    <text class="gg-mono" font-size="14" font-weight="600" letter-spacing="1.8" fill="${C.green}">TOP LANGUAGES (BY REPO)</text>
+    <g transform="translate(0 28)">
+      ${langRects}
+      ${langLegend}
+    </g>
+  </g>
+</svg>
+`;
+}
+
 /* ---------------------------------------------------------- CERTIFICATIONS */
-function buildCertifications() {
+function buildCertifications(tName) {
+  const C = THEMES[tName];
+  const uid = `ce-${tName}`;
   const tiles = [
-    { issuer: "IBM", count: 3, lines: ["AI Fundamentals", "Generative AI in Action", "Make Generative AI Work for You"] },
-    { issuer: "CISCO", count: 2, lines: ["C++ Essentials 1", "Python Essentials 1"] },
+    { issuer: "IBM · SEP 2026", count: 3, lines: ["AI Fundamentals", "Generative AI in Action", "Make Generative AI Work"] },
+    { issuer: "CISCO · 2026", count: 2, lines: ["C++ Essentials 1 (Feb)", "Python Essentials 1 (Jan)"] },
     { issuer: "TIMES FOUNDATION", count: 1, lines: ["Community Development", "Project Intern · Jul 2026"] },
     { issuer: "UPLYX SOLUTIONS", count: 1, lines: ["Industrial Program Training", "in Machine Learning · Jun 2026"] },
-    { issuer: "INFOSYS", count: 1, lines: ["Introduction to", "Artificial Intelligence · Mar 2026"] },
-    { issuer: "COURSERA", count: 1, lines: ["Python for Data Science,", "AI & Development · Jan 2026"] },
-    { issuer: "TECH VEDA", count: 1, lines: ["Effective Time", "Management · Oct 2025"] },
-    { issuer: "ACADEMICS", count: 0, lines: [`B.Tech CSE (AI & ML) · ${PROFILE.cgpa}`, `Class XII ${PROFILE.classXII} · Class X ${PROFILE.classX}`] },
+    { issuer: "INFOSYS · MAR 2026", count: 1, lines: ["Introduction to", "Artificial Intelligence"] },
+    { issuer: "COURSERA · JAN 2026", count: 1, lines: ["Python for Data Science,", "AI & Development"] },
+    { issuer: "TECH VEDA · OCT 2025", count: 1, lines: ["Effective Time", "Management"] },
+    { issuer: "ACADEMICS", count: 0, lines: [`B.Tech CSE (AI & ML) · ${profile.academics.cgpa}`, `XII ${profile.academics.classXII} · X ${profile.academics.classX}`] },
   ];
 
   const tilesSvg = tiles
     .map((t, i) => {
-      const col = i % 4;
-      const row = Math.floor(i / 4);
-      const x = 40 + col * 285;
-      const y = 40 + row * 190;
-      const dots = Array.from({ length: t.count }, (_, d) => `<circle cx="${238 - d * 11}" cy="31" r="3.5" fill="${C.cyan}"/>`).join("");
+      const x = 32 + (i % 4) * 288;
+      const y = 34 + Math.floor(i / 4) * 212;
+      const dots = Array.from({ length: t.count }, (_, d) => `<circle cx="${246 - d * 12}" cy="34" r="4" fill="${C.cyan}"/>`).join("");
       const textLines = t.lines
-        .map((ln, li) => `<text class="ce-sans" x="22" y="${88 + li * 23}" font-size="13.5" fill="${li === t.lines.length - 1 && t.lines.length > 1 ? C.cyanSoft : C.ivory}">${esc(ln)}</text>`)
+        .map((ln, li) => `<text class="ce-sans" x="22" y="${96 + li * 28}" font-size="${ln.length > 26 ? 14.5 : 16}" font-weight="${li === 0 ? 600 : 400}" fill="${li === t.lines.length - 1 && t.lines.length > 1 ? C.cyanSoft : C.ivory}">${esc(ln)}</text>`)
         .join("");
       return `
-  <g class="ce-tile" style="animation-delay:${(0.18 + i * 0.1).toFixed(2)}s"><g transform="translate(${x} ${y})">
-    <rect width="265" height="170" rx="14" fill="${C.bg0}" stroke="${C.cyan}" stroke-opacity=".24"/>
-    <rect width="265" height="170" rx="14" fill="none" stroke="url(#ce-edge)" stroke-width="1.2" class="ce-edge" style="animation-delay:${(1.8 + i * 0.35).toFixed(2)}s"/>
-    <text class="ce-mono" x="22" y="36" font-size="11.5" letter-spacing="2" fill="${C.violet}">${esc(t.issuer)}</text>
+  <g class="ce-tile" style="animation-delay:${(0.14 + i * 0.08).toFixed(2)}s"><g transform="translate(${x} ${y})">
+    <rect width="272" height="190" rx="16" fill="${C.panel}" stroke="${C.cyan}" stroke-opacity=".28"/>
+    <rect width="272" height="190" rx="16" fill="none" stroke="url(#${uid}-edge)" stroke-width="1.3" class="ce-edge" style="animation-delay:${(1.6 + i * 0.35).toFixed(2)}s"/>
+    <text class="ce-mono" x="22" y="39" font-size="13" font-weight="600" letter-spacing="1.4" fill="${C.violet}">${esc(t.issuer)}</text>
     ${dots}
-    <line x1="22" y1="54" x2="243" y2="54" stroke="${C.cyan}" stroke-opacity=".18"/>
+    <line x1="22" y1="58" x2="250" y2="58" stroke="${C.cyan}" stroke-opacity=".22"/>
     ${textLines}
   </g></g>`;
     })
     .join("");
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-labelledby="ce-t ce-d">
-  <title id="ce-t">Certifications &amp; Academics</title>
-  <desc id="ce-d">10 verified credentials: IBM (Artificial Intelligence Fundamentals, Generative AI in Action, Make Generative AI Work for You), Cisco (C++ Essentials 1, Python Essentials 1), The Times Foundation (Community Development Project Intern), Uplyx Solutions (Industrial Program Training in Machine Learning), Infosys Springboard (Introduction to Artificial Intelligence), Coursera (Python for Data Science, AI &amp; Development), Tech Veda (Effective Time Management).</desc>
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" width="1200" height="470" role="img" aria-labelledby="${uid}-t ${uid}-d">
+  <title id="${uid}-t">Certifications &amp; Academics</title>
+  <desc id="${uid}-d">${profile.certifications.length} verified credentials and academic summary.</desc>
   <defs>
-    <linearGradient id="ce-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.bg0}"/><stop offset="1" stop-color="${C.bg1}"/></linearGradient>
-    <radialGradient id="ce-glow" cx="15%" cy="100%" r="70%"><stop offset="0" stop-color="${C.violetDeep}" stop-opacity=".55"/><stop offset="1" stop-color="${C.violetDeep}" stop-opacity="0"/></radialGradient>
-    <linearGradient id="ce-edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${C.ivory}"/><stop offset=".5" stop-color="${C.cyan}"/><stop offset="1" stop-color="${C.violet}" stop-opacity="0"/></linearGradient>
+    <linearGradient id="${uid}-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.bg0}"/><stop offset="1" stop-color="${C.bg1}"/></linearGradient>
+    <radialGradient id="${uid}-glow" cx="15%" cy="100%" r="70%"><stop offset="0" stop-color="${C.violetDeep}" stop-opacity=".5"/><stop offset="1" stop-color="${C.violetDeep}" stop-opacity="0"/></radialGradient>
+    <linearGradient id="${uid}-edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${C.ivory}"/><stop offset=".5" stop-color="${C.cyan}"/><stop offset="1" stop-color="${C.violet}" stop-opacity="0"/></linearGradient>
   </defs>
   <style>
     .ce-mono { font-family: ${MONO}; }
     .ce-sans { font-family: ${SANS}; }
     .ce-tile { animation: ce-in .95s cubic-bezier(.34,1.3,.64,1) both; }
-    .ce-edge { stroke-dasharray: 870; stroke-dashoffset: 870; animation: ce-edge 6s cubic-bezier(.65,0,.35,1) infinite; }
+    .ce-edge { stroke-dasharray: 920; stroke-dashoffset: 920; animation: ce-edge 6s cubic-bezier(.65,0,.35,1) infinite; }
     @keyframes ce-in { from { opacity: 0; transform: translateY(16px) scale(.97); } to { opacity: 1; transform: none; } }
-    @keyframes ce-edge { 0% { stroke-dashoffset: 870; opacity: 1; } 40% { stroke-dashoffset: 0; opacity: 1; } 60%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+    @keyframes ce-edge { 0% { stroke-dashoffset: 920; opacity: 1; } 40% { stroke-dashoffset: 0; opacity: 1; } 60%, 100% { stroke-dashoffset: 0; opacity: 0; } }
     @media (prefers-reduced-motion: reduce) { .ce-tile { animation: none; } .ce-edge { display: none; } }
   </style>
-  <rect width="1200" height="420" rx="20" fill="url(#ce-bg)"/>
-  <rect width="1200" height="420" rx="20" fill="url(#ce-glow)"/>
-  <rect x=".5" y=".5" width="1199" height="419" rx="19.5" fill="none" stroke="${C.cyan}" stroke-opacity=".18"/>
+  <rect width="1200" height="470" rx="22" fill="url(#${uid}-bg)"/>
+  <rect width="1200" height="470" rx="22" fill="url(#${uid}-glow)"/>
+  <rect x=".5" y=".5" width="1199" height="469" rx="21.5" fill="none" stroke="${C.cyan}" stroke-opacity="${C.borderOp}"/>
   ${tilesSvg}
 </svg>
 `;
 }
 
+/* ----------------------------------------------------------- CONNECT CARD */
+function buildConnectCard(tName) {
+  const C = THEMES[tName];
+  const uid = `cn-${tName}`;
+  const channels = [
+    ["EMAIL", "shineravnoor.2007@gmail.com", C.cyan],
+    ["LINKEDIN", "/in/ravnoor-kaur-rk2007", C.violet],
+    ["GITHUB", "github.com/ravnoor-1407", C.green],
+    ["PORTFOLIO", "ravnoor-portfolio.vercel.app", C.cyanSoft],
+  ];
+  const channelsSvg = channels
+    .map(
+      ([lbl, val, acc], i) => `
+    <g transform="translate(${40 + i * 284} 166)">
+      <rect width="268" height="82" rx="14" fill="${C.panel}" stroke="${acc}" stroke-opacity=".38"/>
+      <rect x="0" y="18" width="3.5" height="46" rx="1.75" fill="${acc}"/>
+      <text class="cn-mono" x="18" y="34" font-size="13" font-weight="600" letter-spacing="1.8" fill="${acc}">${lbl}</text>
+      <text class="cn-sans" x="18" y="62" font-size="${val.length > 25 ? 14 : 15.5}" font-weight="600" fill="${C.ivory}">${esc(val)}</text>
+    </g>`
+    )
+    .join("");
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 284" width="1200" height="284" role="img" aria-labelledby="${uid}-t ${uid}-d">
+  <title id="${uid}-t">Connect with ${esc(profile.name)}</title>
+  <desc id="${uid}-d">Open to software engineering and AI/ML internships. Reach out via Email, LinkedIn, GitHub, or Portfolio.</desc>
+  <defs>
+    <linearGradient id="${uid}-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${C.bg0}"/><stop offset="1" stop-color="${C.bg1}"/></linearGradient>
+    <radialGradient id="${uid}-glow" cx="50%" cy="0%" r="70%"><stop offset="0" stop-color="${C.violetDeep}" stop-opacity="${C.glowOp}"/><stop offset="1" stop-color="${C.violetDeep}" stop-opacity="0"/></radialGradient>
+  </defs>
+  <style>
+    .cn-disp { font-family: ${DISPLAY}; }
+    .cn-mono { font-family: ${MONO}; }
+    .cn-sans { font-family: ${SANS}; }
+    .cn-pulse { animation: cnp 2.2s ease-in-out infinite; }
+    @keyframes cnp { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+    @media (prefers-reduced-motion: reduce) { .cn-pulse { animation: none; } }
+  </style>
+  <rect width="1200" height="284" rx="22" fill="url(#${uid}-bg)"/>
+  <rect width="1200" height="284" rx="22" fill="url(#${uid}-glow)"/>
+  <rect x=".5" y=".5" width="1199" height="283" rx="21.5" fill="none" stroke="${C.cyan}" stroke-opacity="${C.borderOp}"/>
+
+  <g transform="translate(40 34)">
+    <rect width="260" height="34" rx="17" fill="${C.panel}" stroke="${C.green}" stroke-opacity=".5"/>
+    <circle class="cn-pulse" cx="18" cy="17" r="4.5" fill="${C.green}"/>
+    <text class="cn-mono" x="32" y="22" font-size="13.5" font-weight="600" letter-spacing="1.4" fill="${C.green}">OPEN TO INTERNSHIPS</text>
+  </g>
+  <text class="cn-disp" x="40" y="128" font-size="44" font-weight="600" letter-spacing="-1" fill="${C.ivory}">Always happy to talk <tspan font-style="italic" font-weight="500" fill="${C.cyanSoft}">AI, code &amp; internships.</tspan></text>
+  <text class="cn-mono" x="1160" y="56" text-anchor="end" font-size="14" font-weight="600" letter-spacing="1.8" fill="${C.muted}">${esc(profile.location.toUpperCase())}</text>
+  ${channelsSvg}
+</svg>
+`;
+}
+
 /* ------------------------------------------------------------------ FOOTER */
-function buildFooter() {
+function buildFooter(tName) {
+  const C = THEMES[tName];
+  const uid = `sig-${tName}`;
   const sparks = [
-    [167, 109, 1.4, 5.9, 0.8],
-    [216, 44, 1.5, 5.3, 0.3],
-    [240, 53, 1.7, 6.0, 3.4],
-    [374, 113, 1.2, 6.8, 4.2],
-    [451, 108, 1.0, 7.3, 2.4],
-    [697, 94, 1.7, 4.2, 1.2],
-    [743, 83, 1.4, 7.4, 0.7],
-    [915, 78, 1.5, 5.1, 3.5],
-    [1012, 60, 1.3, 6.2, 1.6],
+    [167, 109, 1.5, 5.9, 0.8],
+    [216, 44, 1.6, 5.3, 0.3],
+    [240, 53, 1.8, 6.0, 3.4],
+    [374, 113, 1.3, 6.8, 4.2],
+    [451, 108, 1.2, 7.3, 2.4],
+    [697, 94, 1.8, 4.2, 1.2],
+    [743, 83, 1.5, 7.4, 0.7],
+    [915, 78, 1.6, 5.1, 3.5],
+    [1012, 60, 1.4, 6.2, 1.6],
   ]
     .map(
       ([x, endY, r, dur, begin]) =>
-        `<circle cx="${x}" cy="230" r="${r}"><animate attributeName="cy" values="232;${endY}" dur="${dur}s" begin="${begin}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.85;0" dur="${dur}s" begin="${begin}s" repeatCount="indefinite"/></circle>`
+        `<circle cx="${x}" cy="240" r="${r}"><animate attributeName="cy" values="242;${endY}" dur="${dur}s" begin="${begin}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.85;0" dur="${dur}s" begin="${begin}s" repeatCount="indefinite"/></circle>`
     )
     .join("\n    ");
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 230" width="1200" height="230" role="img" aria-labelledby="sig-title">
-  <title id="sig-title">Ravnoor Kaur — Building technology through continuous learning and practical problem-solving.</title>
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 244" width="1200" height="244" role="img" aria-labelledby="${uid}-title">
+  <title id="${uid}-title">${esc(profile.name)} — Building practical systems through continuous learning.</title>
   <defs>
-    <linearGradient id="sig-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.bg1}"/><stop offset="1" stop-color="${C.bg0}"/></linearGradient>
-    <radialGradient id="sig-glow" cx="50%" cy="100%" r="70%"><stop offset="0" stop-color="${C.violetDeep}" stop-opacity=".75"/><stop offset="1" stop-color="${C.violetDeep}" stop-opacity="0"/></radialGradient>
-    <linearGradient id="sig-line" gradientUnits="userSpaceOnUse" x1="100" y1="0" x2="1100" y2="0">
-      <stop offset="0" stop-color="${C.violetDeep}" stop-opacity="0"/><stop offset=".5" stop-color="${C.cyan}"/><stop offset="1" stop-color="${C.violetDeep}" stop-opacity="0"/>
-    </linearGradient>
+    <linearGradient id="${uid}-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.bg1}"/><stop offset="1" stop-color="${C.bg0}"/></linearGradient>
+    <radialGradient id="${uid}-glow" cx="50%" cy="100%" r="70%"><stop offset="0" stop-color="${C.violetDeep}" stop-opacity="${C.glowOp}"/><stop offset="1" stop-color="${C.violetDeep}" stop-opacity="0"/></radialGradient>
+    <linearGradient id="${uid}-line" gradientUnits="userSpaceOnUse" x1="100" y1="0" x2="1100" y2="0"><stop offset="0" stop-color="${C.violetDeep}" stop-opacity="0"/><stop offset=".5" stop-color="${C.cyan}"/><stop offset="1" stop-color="${C.violetDeep}" stop-opacity="0"/></linearGradient>
   </defs>
   <style>
-    .sig-serif { font-family: ${SERIF}; }
-    .sig-mono { font-family: ${MONO}; }
-    .sig-name {
-      stroke: ${C.cyanSoft}; stroke-width: 1; fill: ${C.cyanSoft}; fill-opacity: 0;
-      stroke-dasharray: 900; stroke-dashoffset: 900;
-      animation: sig-write 3.4s cubic-bezier(.65,0,.35,1) .3s forwards;
-    }
-    .sig-rule { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: sig-draw 2.2s cubic-bezier(.65,0,.35,1) 1.5s forwards; }
-    .sig-in { animation: sig-in 1.3s ease 2.4s both; }
-    @keyframes sig-write { 70% { stroke-dashoffset: 0; fill-opacity: 0; } 100% { stroke-dashoffset: 0; fill-opacity: 1; } }
-    @keyframes sig-draw { to { stroke-dashoffset: 0; } }
-    @keyframes sig-in { from { opacity: 0; } to { opacity: 1; } }
-    @media (prefers-reduced-motion: reduce) {
-      .sig-name { animation: none; stroke-dashoffset: 0; fill-opacity: 1; }
-      .sig-rule { animation: none; stroke-dashoffset: 0; }
-      .sig-in { animation: none; }
-      .sig-sparks { display: none; }
-    }
+    .sg-disp { font-family: ${DISPLAY}; }
+    .sg-mono { font-family: ${MONO}; }
+    .sg-name { stroke: ${C.cyanSoft}; stroke-width: 1.2; fill: ${C.cyanSoft}; fill-opacity: 0; stroke-dasharray: 950; stroke-dashoffset: 950; animation: sg-write 3.4s cubic-bezier(.65,0,.35,1) .3s forwards; }
+    .sg-rule { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: sg-draw 2.2s cubic-bezier(.65,0,.35,1) 1.5s forwards; }
+    .sg-in { animation: sg-in 1.3s ease 2.4s both; }
+    @keyframes sg-write { 70% { stroke-dashoffset: 0; fill-opacity: 0; } 100% { stroke-dashoffset: 0; fill-opacity: 1; } }
+    @keyframes sg-draw { to { stroke-dashoffset: 0; } }
+    @keyframes sg-in { from { opacity: 0; } to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .sg-name { animation: none; stroke-dashoffset: 0; fill-opacity: 1; } .sg-rule { animation: none; stroke-dashoffset: 0; } .sg-in { animation: none; } .sg-sparks { display: none; } }
   </style>
-
-  <rect width="1200" height="230" rx="20" fill="url(#sig-bg)"/>
-  <rect width="1200" height="230" rx="20" fill="url(#sig-glow)"/>
-  <rect x=".5" y=".5" width="1199" height="229" rx="19.5" fill="none" stroke="${C.cyan}" stroke-opacity=".16"/>
-
-  <g class="sig-sparks" fill="${C.cyanSoft}" opacity=".9">
-    ${sparks}
-  </g>
-
-  <text class="sig-serif sig-name" x="600" y="104" text-anchor="middle" font-size="76" font-style="italic" font-weight="300" letter-spacing="-1">Ravnoor</text>
-  <path class="sig-rule" d="M100 134 H1100" stroke="url(#sig-line)" stroke-width="1"/>
-  <circle cx="600" cy="134" r="3" fill="${C.ivory}" class="sig-in">
-    <animate attributeName="r" values="3;5;3" dur="3.2s" repeatCount="indefinite"/>
-  </circle>
-  <g class="sig-in">
-    <text class="sig-serif" x="600" y="176" text-anchor="middle" font-size="20" font-style="italic" fill="${C.ivory}">Building practical systems through continuous learning.</text>
-    <text class="sig-mono" x="600" y="206" text-anchor="middle" font-size="11.5" letter-spacing="3" fill="${C.muted}">GROUNDED AI · FULL-STACK ENGINEERING · PUNJAB, INDIA</text>
+  <rect width="1200" height="244" rx="22" fill="url(#${uid}-bg)"/>
+  <rect width="1200" height="244" rx="22" fill="url(#${uid}-glow)"/>
+  <rect x=".5" y=".5" width="1199" height="243" rx="21.5" fill="none" stroke="${C.cyan}" stroke-opacity="${C.borderOp}"/>
+  <g class="sg-sparks" fill="${C.cyanSoft}" opacity=".9">${sparks}</g>
+  <text class="sg-disp sg-name" x="600" y="108" text-anchor="middle" font-size="84" font-style="italic" font-weight="500" letter-spacing="-1">${esc(profile.firstName)}</text>
+  <path class="sg-rule" d="M100 138 H1100" stroke="url(#${uid}-line)" stroke-width="1.3"/>
+  <circle cx="600" cy="138" r="3.5" fill="${C.ivory}" class="sg-in"><animate attributeName="r" values="3.5;5.5;3.5" dur="3.2s" repeatCount="indefinite"/></circle>
+  <g class="sg-in">
+    <text class="sg-disp" x="600" y="182" text-anchor="middle" font-size="25" font-style="italic" font-weight="500" fill="${C.ivory}">Building practical systems through continuous learning.</text>
+    <text class="sg-mono" x="600" y="216" text-anchor="middle" font-size="14" font-weight="600" letter-spacing="2.8" fill="${C.muted}">GROUNDED AI · FULL-STACK ENGINEERING · ${esc(profile.location.toUpperCase())}</text>
   </g>
 </svg>
 `;
 }
 
 /* ------------------------------------------------------------------- RUN */
-write("ravnoor-hero-portrait.svg", buildHero());
-write("title-about.svg", buildTitle("ta", "01", "ABOUT", "WHO I AM", "Hello, I'm", "Ravnoor."));
-write("title-recognition.svg", buildTitle("tr", "02", "RECOGNITION", "EXPERIENCE & METRICS", "Proof, on the", "record."));
-write("title-work.svg", buildTitle("tw", "03", "SELECTED WORK", "SHIPPED PROJECTS", "Products, not", "assignments."));
-write("title-toolkit.svg", buildTitle("tt", "04", "TOOLKIT", "LANGUAGES & STACK", "The tools I", "reach for."));
-write("title-commits.svg", buildTitle("tc", "05", "COMMIT LOG", "PUBLIC ACTIVITY", "A year of", "building."));
-write("title-certifications.svg", buildTitle("tce", "06", "CERTIFICATIONS", "10 VERIFIED", "Credentials,", "earned."));
-write("title-connect.svg", buildTitle("tco", "07", "CONNECT", "OPEN TO INTERNSHIPS", "Let's build something", "impactful."));
-
-write("about-intro.svg", buildAbout());
-write("achievement-motif-v2.svg", buildAchievements());
-for (const p of PROJECTS) {
-  write(p.file, buildProjectCard(p));
+let count = 0;
+for (const theme of ["dark", "light"]) {
+  write("ravnoor-hero-portrait", theme, buildHero(theme)); count++;
+  write("title-about", theme, buildTitle(theme, "ta", "01", "ABOUT", "WHO I AM", "Hello, I'm", "Ravnoor.")); count++;
+  write("title-recognition", theme, buildTitle(theme, "tr", "02", "RECOGNITION", "EXPERIENCE & HACKATHONS", "Proof, on the", "record.")); count++;
+  write("title-work", theme, buildTitle(theme, "tw", "03", "SELECTED WORK", "SHIPPED PROJECTS", "Products, not", "assignments.")); count++;
+  write("title-toolkit", theme, buildTitle(theme, "tt", "04", "TOOLKIT", "LANGUAGES & STACK", "The tools I", "reach for.")); count++;
+  write("title-commits", theme, buildTitle(theme, "tc", "05", "COMMIT LOG", "LIVE ACTIVITY & STATS", "A year of", "building.")); count++;
+  write("title-certifications", theme, buildTitle(theme, "tce", "06", "CERTIFICATIONS", `${profile.certifications.length} VERIFIED`, "Credentials,", "earned.")); count++;
+  write("title-connect", theme, buildTitle(theme, "tco", "07", "CONNECT", "OPEN TO INTERNSHIPS", "Let's build something", "impactful.")); count++;
+  write("about-intro", theme, buildAbout(theme)); count++;
+  write("achievement-motif-v2", theme, buildAchievements(theme)); count++;
+  for (const p of profile.projects) {
+    write(`project-${p.slug}`, theme, buildProjectCard(p, theme)); count++;
+  }
+  write("tech-constellation-v2", theme, buildTechConstellation(theme)); count++;
+  write("github-glance", theme, buildGithubGlance(theme)); count++;
+  write("certifications", theme, buildCertifications(theme)); count++;
+  write("connect-card", theme, buildConnectCard(theme)); count++;
+  write("footer-signature-v2", theme, buildFooter(theme)); count++;
 }
-write("tech-constellation-v2.svg", buildTechConstellation());
-write("certifications.svg", buildCertifications());
-write("footer-signature-v2.svg", buildFooter());
 
-console.log(`Generated ${1 + 7 + 1 + 1 + PROJECTS.length + 1 + 1 + 1} editorial SVG assets in assets/.`);
+console.log(`Generated ${count} dual-theme editorial SVG assets in assets/ from site/data/profile.json.`);

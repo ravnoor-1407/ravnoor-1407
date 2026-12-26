@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440" role="img" aria-labelledby="p1-light-t">
+  <title id="p1-light-t">Nyaya Sahayak: Multilingual AI legal assistant grounded in India's statutory framework.</title>
+  <defs>
+    <linearGradient id="p1-light-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8FAFC"/><stop offset="1" stop-color="#EEF2FF"/></linearGradient>
+    <radialGradient id="p1-light-glow" cx="82%" cy="30%" r="55%"><stop offset="0" stop-color="#DDD6FE" stop-opacity=".40"/><stop offset="1" stop-color="#DDD6FE" stop-opacity="0"/></radialGradient>
+    <pattern id="p1-light-grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#0891B2" stroke-opacity=".08"/></pattern>
+    <filter id="p1-light-glowf" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <clipPath id="p1-light-clip"><rect width="1200" height="440" rx="22"/></clipPath>
+    <linearGradient id="p1-light-trace" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F172A"/><stop offset=".45" stop-color="#0891B2"/><stop offset="1" stop-color="#6D28D9" stop-opacity="0"/></linearGradient>
+  </defs>
+  <style>
+    .pr-disp { font-family: "Playfair Display", Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif; }
+    .pr-mono { font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .pr-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .pr-in { animation: pr-in 1s cubic-bezier(.16,1,.3,1) both; }
+    .pr-d1 { animation-delay: .1s; } .pr-d2 { animation-delay: .32s; }
+    .pr-chip { animation: pr-chip .6s cubic-bezier(.34,1.56,.64,1) both; }
+    .pr-draw { stroke-dasharray: 720; stroke-dashoffset: 720; animation: pr-draw 1.8s cubic-bezier(.65,0,.35,1) .42s forwards; }
+    .pr-trace { stroke-dasharray: 600 3280; stroke-dashoffset: 3880; animation: pr-trace 7s linear infinite; }
+    @keyframes pr-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    @keyframes pr-chip { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @keyframes pr-draw { to { stroke-dashoffset: 0; } }
+    @keyframes pr-trace { to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) { .pr-in, .pr-chip { animation: none; } .pr-draw { animation: none; stroke-dashoffset: 0; } .pr-trace, .pr-motion { display: none; } }
+  </style>
+  <g clip-path="url(#p1-light-clip)">
+    <rect width="1200" height="440" fill="url(#p1-light-bg)"/>
+    <rect x="740" width="460" height="440" fill="url(#p1-light-grid)"/>
+    <rect width="1200" height="440" fill="url(#p1-light-glow)"/>
+    <g class="pr-in pr-d1">
+      <text class="pr-mono" x="52" y="54" font-size="15" font-weight="600" letter-spacing="2.4" fill="#0891B2">01 · AI / ML · LEGALTECH · FLAGSHIP</text>
+      <text class="pr-disp" x="50" y="122" font-size="58" font-weight="600" letter-spacing="-1.4" fill="#0F172A">Nyaya Sahayak</text>
+      <text class="pr-sans" x="52" y="160" font-size="20" font-weight="500" fill="#0F172A">Multilingual AI legal assistant grounded in India's statutory framework.</text>
+      <text class="pr-sans" x="52" y="192" font-size="16" fill="#334155">Retrieves statute-backed answers via ChromaDB RAG with inline citations, bail</text>
+      <text class="pr-sans" x="52" y="216" font-size="16" fill="#334155">eligibility calculator, and risk scanner across 13 Indian languages (incl. RTL Urdu).</text>
+      <text class="pr-mono" x="52" y="246" font-size="13.5" font-weight="600" fill="#0E7490"><tspan fill="#6D28D9">STACK ›</tspan> RAG pipeline · FastAPI backend · Gemini &amp; Groq inference · Dockerized deploy</text>
+      <line class="pr-draw" x1="52" y1="266" x2="736" y2="266" stroke="#0891B2" stroke-opacity=".32" stroke-width="1.2"/>
+    <g transform="translate(52 316)"><text class="pr-disp" font-size="42" font-weight="600" fill="#0F172A">13</text><text class="pr-sans" y="26" font-size="14.5" fill="#334155">Indian languages</text></g>
+    <g transform="translate(290 316)"><text class="pr-disp" font-size="42" font-weight="600" fill="#0F172A">RAG</text><text class="pr-sans" y="26" font-size="14.5" fill="#334155">cited statutes</text></g>
+    <g transform="translate(528 316)"><text class="pr-disp" font-size="42" font-weight="600" fill="#0F172A">Live</text><text class="pr-sans" y="26" font-size="14.5" fill="#334155">Vercel &amp; Docker</text></g>
+      
+      <g class="pr-chip" style="animation-delay:0.90s"><rect x="52" y="376" width="76" height="32" rx="16" fill="#FFFFFF" stroke="#0891B2" stroke-opacity=".4"/><text class="pr-mono" x="90" y="397" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0E7490">React</text></g><g class="pr-chip" style="animation-delay:0.98s"><rect x="138" y="376" width="94" height="32" rx="16" fill="#FFFFFF" stroke="#0891B2" stroke-opacity=".4"/><text class="pr-mono" x="185" y="397" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0E7490">FastAPI</text></g><g class="pr-chip" style="animation-delay:1.06s"><rect x="242" y="376" width="103" height="32" rx="16" fill="#FFFFFF" stroke="#0891B2" stroke-opacity=".4"/><text class="pr-mono" x="293.5" y="397" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0E7490">ChromaDB</text></g><g class="pr-chip" style="animation-delay:1.14s"><rect x="355" y="376" width="85" height="32" rx="16" fill="#FFFFFF" stroke="#0891B2" stroke-opacity=".4"/><text class="pr-mono" x="397.5" y="397" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0E7490">Gemini</text></g><g class="pr-chip" style="animation-delay:1.22s"><rect x="450" y="376" width="68" height="32" rx="16" fill="#FFFFFF" stroke="#0891B2" stroke-opacity=".4"/><text class="pr-mono" x="484" y="397" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0E7490">Groq</text></g><g class="pr-chip" style="animation-delay:1.30s"><rect x="528" y="376" width="85" height="32" rx="16" fill="#FFFFFF" stroke="#0891B2" stroke-opacity=".4"/><text class="pr-mono" x="570.5" y="397" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0E7490">Docker</text></g>
+    </g>
+    <g class="pr-in pr-d2"><g transform="translate(838 92)">
+      <rect x="-26" y="22" width="174" height="222" rx="12" fill="#FFFFFF" stroke="#6D28D9" stroke-opacity=".32" transform="rotate(-8 60 130)"/>
+      <rect x="6" y="14" width="174" height="222" rx="12" fill="#E2E8F0" stroke="#0891B2" stroke-opacity=".35" transform="rotate(-2 92 124)"/>
+      <g transform="rotate(4 146 124)">
+        <rect x="52" y="8" width="174" height="224" rx="12" fill="#FFFFFF" stroke="#0891B2" stroke-opacity=".58" stroke-width="1.4"/>
+        <g fill="#0F172A" fill-opacity=".18">
+          <rect x="74" y="38" width="130" height="6" rx="3"/><rect x="74" y="58" width="106" height="6" rx="3"/>
+          <rect x="74" y="98" width="130" height="6" rx="3"/><rect x="74" y="138" width="116" height="6" rx="3"/>
+          <rect x="74" y="178" width="128" height="6" rx="3"/><rect x="74" y="198" width="84" height="6" rx="3"/>
+        </g>
+        <rect x="74" y="78" width="120" height="6" rx="3" fill="#0891B2" filter="url(#p1-light-glowf)"/>
+        <rect x="74" y="158" width="92" height="6" rx="3" fill="#6D28D9" filter="url(#p1-light-glowf)"/>
+        <rect class="pr-motion" x="54" y="10" width="170" height="44" fill="#0891B2" fill-opacity=".11">
+          <animate attributeName="y" values="10;186;10" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1; .45 0 .55 1"/>
+        </rect>
+      </g>
+      <g transform="translate(88 202)">
+        <rect width="236" height="64" rx="12" fill="#FFFFFF" fill-opacity=".96" stroke="#0891B2" stroke-opacity=".5"/>
+        <text class="pr-mono" x="16" y="26" font-size="13" font-weight="600" fill="#0F172A">Q · BNS bail eligibility?</text>
+        <text class="pr-mono" x="16" y="48" font-size="13" fill="#0E7490">A · cited from statute</text>
+      </g>
+    </g></g>
+    <rect x=".5" y=".5" width="1199" height="439" rx="21.5" fill="none" stroke="#0891B2" stroke-opacity=".30"/>
+    <rect class="pr-trace" x=".5" y=".5" width="1199" height="439" rx="21.5" fill="none" stroke="url(#p1-light-trace)" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+</svg>

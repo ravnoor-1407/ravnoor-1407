@@ -1,83 +1,69 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 370" width="1200" height="370" role="img" aria-labelledby="p1-t">
-  <title id="p1-t">Nyaya Sahayak: Grounded multilingual AI legal assistant for India's statutory framework.</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440" role="img" aria-labelledby="p1-dark-t">
+  <title id="p1-dark-t">Nyaya Sahayak: Multilingual AI legal assistant grounded in India's statutory framework.</title>
   <defs>
-    <linearGradient id="p1-bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0B1020"/><stop offset="1" stop-color="#050814"/>
-    </linearGradient>
-    <radialGradient id="p1-glow" cx="82%" cy="30%" r="55%">
-      <stop offset="0" stop-color="#4C1D95" stop-opacity=".72"/><stop offset="1" stop-color="#4C1D95" stop-opacity="0"/>
-    </radialGradient>
-    <pattern id="p1-grid" width="28" height="28" patternUnits="userSpaceOnUse">
-      <path d="M28 0H0V28" fill="none" stroke="#22D3EE" stroke-opacity=".07"/>
-    </pattern>
-    <filter id="p1-glowf" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <clipPath id="p1-clip"><rect width="1200" height="370" rx="18"/></clipPath>
-    <linearGradient id="p1-trace" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#F8FAFC"/><stop offset=".45" stop-color="#22D3EE"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/>
-    </linearGradient>
+    <linearGradient id="p1-dark-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B1020"/><stop offset="1" stop-color="#050814"/></linearGradient>
+    <radialGradient id="p1-dark-glow" cx="82%" cy="30%" r="55%"><stop offset="0" stop-color="#4C1D95" stop-opacity=".68"/><stop offset="1" stop-color="#4C1D95" stop-opacity="0"/></radialGradient>
+    <pattern id="p1-dark-grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#22D3EE" stroke-opacity=".08"/></pattern>
+    <filter id="p1-dark-glowf" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <clipPath id="p1-dark-clip"><rect width="1200" height="440" rx="22"/></clipPath>
+    <linearGradient id="p1-dark-trace" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8FAFC"/><stop offset=".45" stop-color="#22D3EE"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></linearGradient>
   </defs>
   <style>
-    .p1-serif { font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif; }
-    .p1-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
-    .p1-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
-    .p1-in { animation: p1-in 1.1s cubic-bezier(.16,1,.3,1) both; }
-    .p1-d1 { animation-delay: .12s; } .p1-d2 { animation-delay: .36s; }
-    .p1-chip { animation: p1-chip .65s cubic-bezier(.34,1.56,.64,1) both; }
-    .p1-draw { stroke-dasharray: 640; stroke-dashoffset: 640; animation: p1-draw 1.8s cubic-bezier(.65,0,.35,1) .45s forwards; }
-    .p1-trace { stroke-dasharray: 564 3136; stroke-dashoffset: 3700; animation: p1-trace 7s linear infinite; }
-    @keyframes p1-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-    @keyframes p1-chip { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-    @keyframes p1-draw { to { stroke-dashoffset: 0; } }
-    @keyframes p1-trace { to { stroke-dashoffset: 0; } }
-    @media (prefers-reduced-motion: reduce) {
-      .p1-in, .p1-chip { animation: none; }
-      .p1-draw { animation: none; stroke-dashoffset: 0; }
-      .p1-trace, .p1-motion { display: none; }
-    }
+    .pr-disp { font-family: "Playfair Display", Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif; }
+    .pr-mono { font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .pr-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .pr-in { animation: pr-in 1s cubic-bezier(.16,1,.3,1) both; }
+    .pr-d1 { animation-delay: .1s; } .pr-d2 { animation-delay: .32s; }
+    .pr-chip { animation: pr-chip .6s cubic-bezier(.34,1.56,.64,1) both; }
+    .pr-draw { stroke-dasharray: 720; stroke-dashoffset: 720; animation: pr-draw 1.8s cubic-bezier(.65,0,.35,1) .42s forwards; }
+    .pr-trace { stroke-dasharray: 600 3280; stroke-dashoffset: 3880; animation: pr-trace 7s linear infinite; }
+    @keyframes pr-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    @keyframes pr-chip { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @keyframes pr-draw { to { stroke-dashoffset: 0; } }
+    @keyframes pr-trace { to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) { .pr-in, .pr-chip { animation: none; } .pr-draw { animation: none; stroke-dashoffset: 0; } .pr-trace, .pr-motion { display: none; } }
   </style>
-  <g clip-path="url(#p1-clip)">
-    <rect width="1200" height="370" fill="url(#p1-bg)"/>
-    <rect x="720" width="480" height="370" fill="url(#p1-grid)"/>
-    <rect width="1200" height="370" fill="url(#p1-glow)"/>
-    <g class="p1-in p1-d1">
-      <text class="p1-mono" x="56" y="60" font-size="12" letter-spacing="2.6" fill="#22D3EE">01 · AI / ML · LEGALTECH · FLAGSHIP</text>
-      <text class="p1-serif" x="54" y="122" font-size="50" font-weight="300" letter-spacing="-1.4" fill="#F8FAFC">Nyaya Sahayak</text>
-      <text class="p1-sans" x="56" y="162" font-size="16.5" fill="#94A3B8">Grounded multilingual AI legal assistant for India's statutory framework.</text>
-      <text class="p1-mono" x="56" y="196" font-size="12" fill="#67E8F9"><tspan fill="#8B5CF6">BUILT ›</tspan> RAG citations, bail calculator &amp; risk scanner across 13 Indian languages</text>
-      <line class="p1-draw" x1="56" y1="222" x2="680" y2="222" stroke="#22D3EE" stroke-opacity=".28"/>
-    <g transform="translate(56 266)"><text class="p1-serif" font-size="34" font-weight="300" fill="#F8FAFC">13</text><text class="p1-sans" y="24" font-size="12.5" fill="#94A3B8">Indian languages (incl. RTL)</text></g>
-    <g transform="translate(261 266)"><text class="p1-serif" font-size="34" font-weight="300" fill="#F8FAFC">RAG</text><text class="p1-sans" y="24" font-size="12.5" fill="#94A3B8">grounded statutory citations</text></g>
-    <g transform="translate(466 266)"><text class="p1-serif" font-size="34" font-weight="300" fill="#F8FAFC">Live</text><text class="p1-sans" y="24" font-size="12.5" fill="#94A3B8">deployed on Vercel &amp; Docker</text></g>
+  <g clip-path="url(#p1-dark-clip)">
+    <rect width="1200" height="440" fill="url(#p1-dark-bg)"/>
+    <rect x="740" width="460" height="440" fill="url(#p1-dark-grid)"/>
+    <rect width="1200" height="440" fill="url(#p1-dark-glow)"/>
+    <g class="pr-in pr-d1">
+      <text class="pr-mono" x="52" y="54" font-size="15" font-weight="600" letter-spacing="2.4" fill="#22D3EE">01 · AI / ML · LEGALTECH · FLAGSHIP</text>
+      <text class="pr-disp" x="50" y="122" font-size="58" font-weight="600" letter-spacing="-1.4" fill="#F8FAFC">Nyaya Sahayak</text>
+      <text class="pr-sans" x="52" y="160" font-size="20" font-weight="500" fill="#F8FAFC">Multilingual AI legal assistant grounded in India's statutory framework.</text>
+      <text class="pr-sans" x="52" y="192" font-size="16" fill="#A8B6C8">Retrieves statute-backed answers via ChromaDB RAG with inline citations, bail</text>
+      <text class="pr-sans" x="52" y="216" font-size="16" fill="#A8B6C8">eligibility calculator, and risk scanner across 13 Indian languages (incl. RTL Urdu).</text>
+      <text class="pr-mono" x="52" y="246" font-size="13.5" font-weight="600" fill="#67E8F9"><tspan fill="#8B5CF6">STACK ›</tspan> RAG pipeline · FastAPI backend · Gemini &amp; Groq inference · Dockerized deploy</text>
+      <line class="pr-draw" x1="52" y1="266" x2="736" y2="266" stroke="#22D3EE" stroke-opacity=".32" stroke-width="1.2"/>
+    <g transform="translate(52 316)"><text class="pr-disp" font-size="42" font-weight="600" fill="#F8FAFC">13</text><text class="pr-sans" y="26" font-size="14.5" fill="#A8B6C8">Indian languages</text></g>
+    <g transform="translate(290 316)"><text class="pr-disp" font-size="42" font-weight="600" fill="#F8FAFC">RAG</text><text class="pr-sans" y="26" font-size="14.5" fill="#A8B6C8">cited statutes</text></g>
+    <g transform="translate(528 316)"><text class="pr-disp" font-size="42" font-weight="600" fill="#F8FAFC">Live</text><text class="pr-sans" y="26" font-size="14.5" fill="#A8B6C8">Vercel &amp; Docker</text></g>
       
-      <g class="p1-chip" style="animation-delay:0.95s"><rect x="56" y="314" width="65" height="26" rx="13" fill="#10162F" stroke="#22D3EE" stroke-opacity=".36"/><text class="p1-mono" x="88.5" y="331" text-anchor="middle" font-size="11.5" fill="#67E8F9">React</text></g><g class="p1-chip" style="animation-delay:1.05s"><rect x="129" y="314" width="80" height="26" rx="13" fill="#10162F" stroke="#22D3EE" stroke-opacity=".36"/><text class="p1-mono" x="169" y="331" text-anchor="middle" font-size="11.5" fill="#67E8F9">FastAPI</text></g><g class="p1-chip" style="animation-delay:1.15s"><rect x="217" y="314" width="87" height="26" rx="13" fill="#10162F" stroke="#22D3EE" stroke-opacity=".36"/><text class="p1-mono" x="260.5" y="331" text-anchor="middle" font-size="11.5" fill="#67E8F9">ChromaDB</text></g><g class="p1-chip" style="animation-delay:1.25s"><rect x="312" y="314" width="73" height="26" rx="13" fill="#10162F" stroke="#22D3EE" stroke-opacity=".36"/><text class="p1-mono" x="348.5" y="331" text-anchor="middle" font-size="11.5" fill="#67E8F9">Gemini</text></g><g class="p1-chip" style="animation-delay:1.35s"><rect x="393" y="314" width="58" height="26" rx="13" fill="#10162F" stroke="#22D3EE" stroke-opacity=".36"/><text class="p1-mono" x="422" y="331" text-anchor="middle" font-size="11.5" fill="#67E8F9">Groq</text></g><g class="p1-chip" style="animation-delay:1.45s"><rect x="459" y="314" width="73" height="26" rx="13" fill="#10162F" stroke="#22D3EE" stroke-opacity=".36"/><text class="p1-mono" x="495.5" y="331" text-anchor="middle" font-size="11.5" fill="#67E8F9">Docker</text></g>
+      <g class="pr-chip" style="animation-delay:0.90s"><rect x="52" y="376" width="76" height="32" rx="16" fill="#10162F" stroke="#22D3EE" stroke-opacity=".4"/><text class="pr-mono" x="90" y="397" text-anchor="middle" font-size="13.5" font-weight="600" fill="#67E8F9">React</text></g><g class="pr-chip" style="animation-delay:0.98s"><rect x="138" y="376" width="94" height="32" rx="16" fill="#10162F" stroke="#22D3EE" stroke-opacity=".4"/><text class="pr-mono" x="185" y="397" text-anchor="middle" font-size="13.5" font-weight="600" fill="#67E8F9">FastAPI</text></g><g class="pr-chip" style="animation-delay:1.06s"><rect x="242" y="376" width="103" height="32" rx="16" fill="#10162F" stroke="#22D3EE" stroke-opacity=".4"/><text class="pr-mono" x="293.5" y="397" text-anchor="middle" font-size="13.5" font-weight="600" fill="#67E8F9">ChromaDB</text></g><g class="pr-chip" style="animation-delay:1.14s"><rect x="355" y="376" width="85" height="32" rx="16" fill="#10162F" stroke="#22D3EE" stroke-opacity=".4"/><text class="pr-mono" x="397.5" y="397" text-anchor="middle" font-size="13.5" font-weight="600" fill="#67E8F9">Gemini</text></g><g class="pr-chip" style="animation-delay:1.22s"><rect x="450" y="376" width="68" height="32" rx="16" fill="#10162F" stroke="#22D3EE" stroke-opacity=".4"/><text class="pr-mono" x="484" y="397" text-anchor="middle" font-size="13.5" font-weight="600" fill="#67E8F9">Groq</text></g><g class="pr-chip" style="animation-delay:1.30s"><rect x="528" y="376" width="85" height="32" rx="16" fill="#10162F" stroke="#22D3EE" stroke-opacity=".4"/><text class="pr-mono" x="570.5" y="397" text-anchor="middle" font-size="13.5" font-weight="600" fill="#67E8F9">Docker</text></g>
     </g>
-    <g class="p1-in p1-d2"><g transform="translate(0 35)">
-      <g transform="translate(860 46)">
-        <rect x="-40" y="22" width="150" height="196" rx="10" fill="#10162F" stroke="#8B5CF6" stroke-opacity=".28" transform="rotate(-9 35 120)"/>
-        <rect x="-10" y="14" width="150" height="196" rx="10" fill="#161F3F" stroke="#22D3EE" stroke-opacity=".3" transform="rotate(-3 65 112)"/>
-        <g transform="rotate(4 120 110)">
-          <rect x="44" y="8" width="150" height="200" rx="10" fill="#131B36" stroke="#22D3EE" stroke-opacity=".5"/>
-          <g fill="#F8FAFC" fill-opacity=".16">
-            <rect x="64" y="34" width="110" height="5" rx="2.5"/><rect x="64" y="52" width="90" height="5" rx="2.5"/>
-            <rect x="64" y="88" width="110" height="5" rx="2.5"/><rect x="64" y="124" width="100" height="5" rx="2.5"/>
-            <rect x="64" y="160" width="110" height="5" rx="2.5"/><rect x="64" y="178" width="70" height="5" rx="2.5"/>
-          </g>
-          <rect x="64" y="70" width="104" height="5" rx="2.5" fill="#22D3EE" filter="url(#p1-glowf)"/>
-          <rect x="64" y="142" width="78" height="5" rx="2.5" fill="#8B5CF6" filter="url(#p1-glowf)"/>
-          <rect class="p1-motion" x="46" y="10" width="146" height="40" fill="#22D3EE" fill-opacity=".09">
-            <animate attributeName="y" values="10;166;10" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1; .45 0 .55 1"/>
-          </rect>
+    <g class="pr-in pr-d2"><g transform="translate(838 92)">
+      <rect x="-26" y="22" width="174" height="222" rx="12" fill="#10162F" stroke="#8B5CF6" stroke-opacity=".32" transform="rotate(-8 60 130)"/>
+      <rect x="6" y="14" width="174" height="222" rx="12" fill="#161F3F" stroke="#22D3EE" stroke-opacity=".35" transform="rotate(-2 92 124)"/>
+      <g transform="rotate(4 146 124)">
+        <rect x="52" y="8" width="174" height="224" rx="12" fill="#0E1529" stroke="#22D3EE" stroke-opacity=".58" stroke-width="1.4"/>
+        <g fill="#F8FAFC" fill-opacity=".18">
+          <rect x="74" y="38" width="130" height="6" rx="3"/><rect x="74" y="58" width="106" height="6" rx="3"/>
+          <rect x="74" y="98" width="130" height="6" rx="3"/><rect x="74" y="138" width="116" height="6" rx="3"/>
+          <rect x="74" y="178" width="128" height="6" rx="3"/><rect x="74" y="198" width="84" height="6" rx="3"/>
         </g>
-        <g transform="translate(108 170)">
-          <rect width="206" height="54" rx="10" fill="#0B1020" fill-opacity=".94" stroke="#22D3EE" stroke-opacity=".4"/>
-          <text class="p1-mono" x="14" y="22" font-size="11" fill="#F8FAFC">Q · BNS bail eligibility?</text>
-          <text class="p1-mono" x="14" y="40" font-size="11" fill="#67E8F9">A · cited from statute</text>
-        </g>
+        <rect x="74" y="78" width="120" height="6" rx="3" fill="#22D3EE" filter="url(#p1-dark-glowf)"/>
+        <rect x="74" y="158" width="92" height="6" rx="3" fill="#8B5CF6" filter="url(#p1-dark-glowf)"/>
+        <rect class="pr-motion" x="54" y="10" width="170" height="44" fill="#22D3EE" fill-opacity=".11">
+          <animate attributeName="y" values="10;186;10" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1; .45 0 .55 1"/>
+        </rect>
+      </g>
+      <g transform="translate(88 202)">
+        <rect width="236" height="64" rx="12" fill="#0E1529" fill-opacity=".96" stroke="#22D3EE" stroke-opacity=".5"/>
+        <text class="pr-mono" x="16" y="26" font-size="13" font-weight="600" fill="#F8FAFC">Q · BNS bail eligibility?</text>
+        <text class="pr-mono" x="16" y="48" font-size="13" fill="#67E8F9">A · cited from statute</text>
       </g>
     </g></g>
-    <rect x=".5" y=".5" width="1199" height="369" rx="17.5" fill="none" stroke="#22D3EE" stroke-opacity=".22"/>
-    <rect class="p1-trace" x=".5" y=".5" width="1199" height="369" rx="17.5" fill="none" stroke="url(#p1-trace)" stroke-width="1.6" stroke-linecap="round"/>
+    <rect x=".5" y=".5" width="1199" height="439" rx="21.5" fill="none" stroke="#22D3EE" stroke-opacity=".24"/>
+    <rect class="pr-trace" x=".5" y=".5" width="1199" height="439" rx="21.5" fill="none" stroke="url(#p1-dark-trace)" stroke-width="1.6" stroke-linecap="round"/>
   </g>
 </svg>

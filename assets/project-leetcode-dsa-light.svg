@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440" role="img" aria-labelledby="p4-light-t">
+  <title id="p4-light-t">LeetCode DSA Solutions: Curated C++ solutions auto-synced via LeetHub with difficulty breakdown.</title>
+  <defs>
+    <linearGradient id="p4-light-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8FAFC"/><stop offset="1" stop-color="#EEF2FF"/></linearGradient>
+    <radialGradient id="p4-light-glow" cx="82%" cy="30%" r="55%"><stop offset="0" stop-color="#DDD6FE" stop-opacity=".40"/><stop offset="1" stop-color="#DDD6FE" stop-opacity="0"/></radialGradient>
+    <pattern id="p4-light-grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#0891B2" stroke-opacity=".08"/></pattern>
+    <filter id="p4-light-glowf" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <clipPath id="p4-light-clip"><rect width="1200" height="440" rx="22"/></clipPath>
+    <linearGradient id="p4-light-trace" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F172A"/><stop offset=".45" stop-color="#0891B2"/><stop offset="1" stop-color="#6D28D9" stop-opacity="0"/></linearGradient>
+  </defs>
+  <style>
+    .pr-disp { font-family: "Playfair Display", Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif; }
+    .pr-mono { font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .pr-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .pr-in { animation: pr-in 1s cubic-bezier(.16,1,.3,1) both; }
+    .pr-d1 { animation-delay: .1s; } .pr-d2 { animation-delay: .32s; }
+    .pr-chip { animation: pr-chip .6s cubic-bezier(.34,1.56,.64,1) both; }
+    .pr-draw { stroke-dasharray: 720; stroke-dashoffset: 720; animation: pr-draw 1.8s cubic-bezier(.65,0,.35,1) .42s forwards; }
+    .pr-trace { stroke-dasharray: 600 3280; stroke-dashoffset: 3880; animation: pr-trace 7s linear infinite; }
+    @keyframes pr-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    @keyframes pr-chip { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @keyframes pr-draw { to { stroke-dashoffset: 0; } }
+    @keyframes pr-trace { to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) { .pr-in, .pr-chip { animation: none; } .pr-draw { animation: none; stroke-dashoffset: 0; } .pr-trace, .pr-motion { display: none; } }
+  </style>
+  <g clip-path="url(#p4-light-clip)">
+    <rect width="1200" height="440" fill="url(#p4-light-bg)"/>
+    <rect x="740" width="460" height="440" fill="url(#p4-light-grid)"/>
+    <rect width="1200" height="440" fill="url(#p4-light-glow)"/>
+    <g class="pr-in pr-d1">
+      <text class="pr-mono" x="52" y="54" font-size="15" font-weight="600" letter-spacing="2.4" fill="#0891B2">04 · C++ · ALGORITHMS · AUTO-SYNCED</text>
+      <text class="pr-disp" x="50" y="122" font-size="58" font-weight="600" letter-spacing="-1.4" fill="#0F172A">LeetCode DSA Solutions</text>
+      <text class="pr-sans" x="52" y="160" font-size="20" font-weight="500" fill="#0F172A">Curated C++ solutions auto-synced via LeetHub with difficulty breakdown.</text>
+      <text class="pr-sans" x="52" y="192" font-size="16" fill="#334155">Focuses on clean, readable implementations covering arrays, binary search,</text>
+      <text class="pr-sans" x="52" y="216" font-size="16" fill="#334155">linked lists, stacks, monotonic histograms, and binary tree traversals.</text>
+      <text class="pr-mono" x="52" y="246" font-size="13.5" font-weight="600" fill="#0E7490"><tspan fill="#6D28D9">STACK ›</tspan> C++ STL patterns · Time/space awareness · Automated LeetHub git sync</text>
+      <line class="pr-draw" x1="52" y1="266" x2="736" y2="266" stroke="#0891B2" stroke-opacity=".32" stroke-width="1.2"/>
+    <g transform="translate(52 298)"><text class="pr-disp" font-size="42" font-weight="600" fill="#0F172A">19</text><text class="pr-sans" y="26" font-size="14.5" fill="#334155">total solved</text></g>
+    <g transform="translate(290 298)"><text class="pr-disp" font-size="42" font-weight="600" fill="#0F172A">11</text><text class="pr-sans" y="26" font-size="14.5" fill="#334155">Easy problems</text></g>
+    <g transform="translate(528 298)"><text class="pr-disp" font-size="42" font-weight="600" fill="#0F172A">8</text><text class="pr-sans" y="26" font-size="14.5" fill="#334155">Medium &amp; Hard</text></g>
+      <g transform="translate(52 344)"><rect x="0" y="0" width="262" height="11" rx="5.5" fill="#16A34A"/><rect x="266" y="0" width="167" height="11" rx="5.5" fill="#D97706"/><rect x="437" y="0" width="23" height="11" rx="5.5" fill="#E11D48"/><text class="pr-mono" x="478" y="10" font-size="14" font-weight="600" fill="#0F172A">11E · 7M · 1H</text></g>
+      <g class="pr-chip" style="animation-delay:0.90s"><rect x="52" y="376" width="59" height="32" rx="16" fill="#FFFFFF" stroke="#0891B2" stroke-opacity=".4"/><text class="pr-mono" x="81.5" y="397" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0E7490">C++</text></g><g class="pr-chip" style="animation-delay:0.98s"><rect x="121" y="376" width="164" height="32" rx="16" fill="#FFFFFF" stroke="#0891B2" stroke-opacity=".4"/><text class="pr-mono" x="203" y="397" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0E7490">Data Structures</text></g><g class="pr-chip" style="animation-delay:1.06s"><rect x="295" y="376" width="120" height="32" rx="16" fill="#FFFFFF" stroke="#0891B2" stroke-opacity=".4"/><text class="pr-mono" x="355" y="397" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0E7490">Algorithms</text></g><g class="pr-chip" style="animation-delay:1.14s"><rect x="425" y="376" width="94" height="32" rx="16" fill="#FFFFFF" stroke="#0891B2" stroke-opacity=".4"/><text class="pr-mono" x="472" y="397" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0E7490">LeetHub</text></g>
+    </g>
+    <g class="pr-in pr-d2"><g transform="translate(818 96)">
+    <rect width="340" height="252" rx="16" fill="#FFFFFF" stroke="#0891B2" stroke-opacity=".4" stroke-width="1.3"/>
+    <g stroke="#6D28D9" stroke-opacity=".5" stroke-width="1.8">
+      <line x1="170" y1="60" x2="106" y2="122"/><line x1="170" y1="60" x2="234" y2="122"/>
+      <line x1="106" y1="122" x2="66" y2="182"/><line x1="106" y1="122" x2="144" y2="182"/>
+      <line x1="234" y1="122" x2="196" y2="182"/><line x1="234" y1="122" x2="274" y2="182"/>
+    </g>
+    <circle cx="170" cy="60" r="16" fill="#FFFFFF" stroke="#0891B2" stroke-width="2"/>
+    <text class="pr-mono" x="170" y="65" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">O</text>
+    <circle cx="106" cy="122" r="13.5" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.8"/>
+    <circle cx="234" cy="122" r="13.5" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8"/>
+    <circle cx="66" cy="182" r="11.5" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.6"/>
+    <circle cx="144" cy="182" r="11.5" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.6"/>
+    <circle cx="196" cy="182" r="11.5" fill="#FFFFFF" stroke="#D97706" stroke-width="1.6"/>
+    <circle cx="274" cy="182" r="11.5" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.8" filter="url(#p4-light-glowf)"/>
+    <text class="pr-mono" x="170" y="226" text-anchor="middle" font-size="13" font-weight="600" letter-spacing="1.4" fill="#334155">AUTO-SYNCED · LEETHUB</text>
+  </g></g>
+    <rect x=".5" y=".5" width="1199" height="439" rx="21.5" fill="none" stroke="#0891B2" stroke-opacity=".30"/>
+    <rect class="pr-trace" x=".5" y=".5" width="1199" height="439" rx="21.5" fill="none" stroke="url(#p4-light-trace)" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+</svg>

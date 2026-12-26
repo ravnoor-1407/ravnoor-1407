@@ -1,84 +1,83 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500" role="img" aria-labelledby="tc-title tc-desc">
-  <title id="tc-title">Tech stack</title>
-  <desc id="tc-desc">Languages: Python, C++, C, JavaScript. AI/ML/RAG: ChromaDB, RAG, Gemini, Groq, NumPy, Pandas, Scikit-learn. Frontend: React, Next.js, Tailwind CSS, HTML5, CSS3. Backend: FastAPI, Node.js, Express, REST APIs, EJS. Databases &amp; Cloud: PostgreSQL, MongoDB, MySQL, Docker, Vercel, Netlify. Tools: Git, GitHub, LeetHub, VS Code, Terminal, DSA, OOP, DBMS.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="1200" height="540" role="img" aria-labelledby="tc-dark-title tc-dark-desc">
+  <title id="tc-dark-title">Tech stack</title>
+  <desc id="tc-dark-desc">Languages, AI/ML/RAG, Frontend, Backend, Databases &amp; Cloud, and CS Fundamentals.</desc>
   <defs>
-    <linearGradient id="tc-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1020"/><stop offset="1" stop-color="#050814"/></linearGradient>
-    <radialGradient id="tc-glow" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#4C1D95" stop-opacity=".75"/><stop offset="1" stop-color="#4C1D95" stop-opacity="0"/></radialGradient>
-    <radialGradient id="tc-pulse"><stop offset="0" stop-color="#F8FAFC"/><stop offset=".5" stop-color="#22D3EE" stop-opacity=".6"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></radialGradient>
-    <linearGradient id="tc-trace" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8FAFC"/><stop offset=".45" stop-color="#22D3EE"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></linearGradient>
+    <linearGradient id="tc-dark-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1020"/><stop offset="1" stop-color="#050814"/></linearGradient>
+    <radialGradient id="tc-dark-glow" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#4C1D95" stop-opacity=".68"/><stop offset="1" stop-color="#4C1D95" stop-opacity="0"/></radialGradient>
+    <radialGradient id="tc-dark-pulse"><stop offset="0" stop-color="#F8FAFC"/><stop offset=".5" stop-color="#22D3EE" stop-opacity=".6"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></radialGradient>
+    <linearGradient id="tc-dark-trace" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8FAFC"/><stop offset=".45" stop-color="#22D3EE"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></linearGradient>
   </defs>
   <style>
-    .tc-serif { font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif; }
-    .tc-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    .tc-disp { font-family: "Playfair Display", Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif; }
+    .tc-mono { font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .tc-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
     .tc-panel { animation: tc-in 1s cubic-bezier(.16,1,.3,1) both; }
     .tc-web { stroke-dasharray: 1800; stroke-dashoffset: 1800; animation: tc-draw 2.6s cubic-bezier(.65,0,.35,1) .8s forwards; }
-    .tc-trace { stroke-dasharray: 201 1120; stroke-dashoffset: 1321; animation: tc-trace 7s linear infinite; }
+    .tc-trace { stroke-dasharray: 210 1180; stroke-dashoffset: 1390; animation: tc-trace 7s linear infinite; }
     @keyframes tc-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
     @keyframes tc-draw { to { stroke-dashoffset: 0; } }
     @keyframes tc-trace { to { stroke-dashoffset: 0; } }
     @media (prefers-reduced-motion: reduce) { .tc-panel { animation: none; } .tc-web { animation: none; stroke-dashoffset: 0; } .tc-trace, .tc-m { display: none; } }
   </style>
-
-  <rect width="1200" height="500" rx="20" fill="url(#tc-bg)"/>
-  <rect width="1200" height="500" rx="20" fill="url(#tc-glow)"/>
-  <rect x=".5" y=".5" width="1199" height="499" rx="19.5" fill="none" stroke="#22D3EE" stroke-opacity=".18"/>
-
-  <path class="tc-web" d="M24 250 H1176 M406 24 V476 M794 24 V476" fill="none" stroke="#22D3EE" stroke-opacity=".22"/>
-  <circle class="tc-m" cx="0" cy="250" r="8" fill="url(#tc-pulse)" opacity="0">
+  <rect width="1200" height="540" rx="22" fill="url(#tc-dark-bg)"/>
+  <rect width="1200" height="540" rx="22" fill="url(#tc-dark-glow)"/>
+  <rect x=".5" y=".5" width="1199" height="539" rx="21.5" fill="none" stroke="#22D3EE" stroke-opacity=".24"/>
+  <path class="tc-web" d="M24 270 H1176 M406 24 V516 M794 24 V516" fill="none" stroke="#22D3EE" stroke-opacity=".22"/>
+  <circle class="tc-m" cx="0" cy="270" r="8" fill="url(#tc-dark-pulse)" opacity="0">
     <animate attributeName="cx" values="24;1176" dur="9s" begin="2.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .55 1"/>
     <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.9;1" dur="9s" begin="2.8s" repeatCount="indefinite"/>
   </circle>
   <g fill="#050814" stroke="#22D3EE">
-    <rect x="400" y="244" width="12" height="12" transform="rotate(45 406 250)"/>
-    <rect x="788" y="244" width="12" height="12" transform="rotate(45 794 250)"/>
+    <rect x="400" y="264" width="12" height="12" transform="rotate(45 406 270)"/>
+    <rect x="788" y="264" width="12" height="12" transform="rotate(45 794 270)"/>
   </g>
   
   <g class="tc-panel" style="animation-delay:0.05s"><g transform="translate(32 32)">
-    <rect width="360" height="200" rx="14" fill="#0B1020" fill-opacity=".88" stroke="#22D3EE" stroke-opacity=".22"/>
-    <rect class="tc-trace" style="animation-delay:0.00s" width="360" height="200" rx="14" fill="none" stroke="url(#tc-trace)" stroke-width="1.4" stroke-linecap="round"/>
-    <text class="tc-mono" x="24" y="38" font-size="11.5" letter-spacing="2.2" fill="#22D3EE">01  LANGUAGES</text>
-    <text class="tc-serif" x="24" y="96" font-size="32" font-weight="300" fill="#F8FAFC">Python <tspan font-size="11" class="tc-mono" fill="#8B5CF6" dy="-14">AI &amp; ML</tspan></text>
-    <text class="tc-serif" x="24" y="138" font-size="25" font-weight="300" fill="#F8FAFC">C++</text>
-    <text class="tc-serif" x="24" y="174" font-size="20" font-weight="300" fill="#94A3B8">C  ·  JavaScript</text>
+    <rect width="360" height="220" rx="16" fill="#0E1529" fill-opacity=".90" stroke="#22D3EE" stroke-opacity=".26"/>
+    <rect class="tc-trace" style="animation-delay:0.00s" width="360" height="220" rx="16" fill="none" stroke="url(#tc-dark-trace)" stroke-width="1.5" stroke-linecap="round"/>
+    <text class="tc-mono" x="26" y="42" font-size="14" font-weight="600" letter-spacing="2" fill="#22D3EE">01  LANGUAGES</text>
+    <text class="tc-disp" x="26" y="102" font-size="34" font-weight="600" fill="#F8FAFC">Python <tspan font-size="12.5" class="tc-mono" fill="#8B5CF6" dy="-14">AI &amp; ML</tspan></text>
+    <text class="tc-disp" x="26" y="148" font-size="27" font-weight="500" fill="#F8FAFC">C++</text>
+    <text class="tc-sans" x="26" y="188" font-size="18" fill="#A8B6C8">C  ·  JavaScript</text>
   </g></g>
   <g class="tc-panel" style="animation-delay:0.2s"><g transform="translate(420 32)">
-    <rect width="360" height="200" rx="14" fill="#0B1020" fill-opacity=".88" stroke="#22D3EE" stroke-opacity=".22"/>
-    <rect class="tc-trace" style="animation-delay:-1.15s" width="360" height="200" rx="14" fill="none" stroke="url(#tc-trace)" stroke-width="1.4" stroke-linecap="round"/>
-    <text class="tc-mono" x="24" y="38" font-size="11.5" letter-spacing="2.2" fill="#22D3EE">02  AI · ML · RAG</text>
-    <text class="tc-serif" x="24" y="96" font-size="32" font-weight="300" fill="#F8FAFC">ChromaDB · RAG</text>
-    <text class="tc-serif" x="24" y="138" font-size="25" font-weight="300" fill="#F8FAFC">Gemini  ·  Groq</text>
-    <text class="tc-serif" x="24" y="174" font-size="20" font-weight="300" fill="#94A3B8">NumPy · Pandas · Scikit-learn</text>
+    <rect width="360" height="220" rx="16" fill="#0E1529" fill-opacity=".90" stroke="#22D3EE" stroke-opacity=".26"/>
+    <rect class="tc-trace" style="animation-delay:-1.15s" width="360" height="220" rx="16" fill="none" stroke="url(#tc-dark-trace)" stroke-width="1.5" stroke-linecap="round"/>
+    <text class="tc-mono" x="26" y="42" font-size="14" font-weight="600" letter-spacing="2" fill="#22D3EE">02  AI · ML · RAG</text>
+    <text class="tc-disp" x="26" y="102" font-size="34" font-weight="600" fill="#F8FAFC">ChromaDB · RAG</text>
+    <text class="tc-disp" x="26" y="148" font-size="27" font-weight="500" fill="#F8FAFC">Gemini  ·  Groq</text>
+    <text class="tc-sans" x="26" y="188" font-size="18" fill="#A8B6C8">NumPy · Pandas · Scikit-learn</text>
   </g></g>
   <g class="tc-panel" style="animation-delay:0.35s"><g transform="translate(808 32)">
-    <rect width="360" height="200" rx="14" fill="#0B1020" fill-opacity=".88" stroke="#22D3EE" stroke-opacity=".22"/>
-    <rect class="tc-trace" style="animation-delay:-2.30s" width="360" height="200" rx="14" fill="none" stroke="url(#tc-trace)" stroke-width="1.4" stroke-linecap="round"/>
-    <text class="tc-mono" x="24" y="38" font-size="11.5" letter-spacing="2.2" fill="#22D3EE">03  FRONTEND</text>
-    <text class="tc-serif" x="24" y="96" font-size="32" font-weight="300" fill="#F8FAFC">React  ·  Next.js</text>
-    <text class="tc-serif" x="24" y="138" font-size="25" font-weight="300" fill="#F8FAFC">Tailwind CSS</text>
-    <text class="tc-serif" x="24" y="174" font-size="20" font-weight="300" fill="#94A3B8">HTML5  ·  CSS3</text>
+    <rect width="360" height="220" rx="16" fill="#0E1529" fill-opacity=".90" stroke="#22D3EE" stroke-opacity=".26"/>
+    <rect class="tc-trace" style="animation-delay:-2.30s" width="360" height="220" rx="16" fill="none" stroke="url(#tc-dark-trace)" stroke-width="1.5" stroke-linecap="round"/>
+    <text class="tc-mono" x="26" y="42" font-size="14" font-weight="600" letter-spacing="2" fill="#22D3EE">03  FRONTEND</text>
+    <text class="tc-disp" x="26" y="102" font-size="34" font-weight="600" fill="#F8FAFC">React  ·  Next.js</text>
+    <text class="tc-disp" x="26" y="148" font-size="27" font-weight="500" fill="#F8FAFC">Tailwind CSS</text>
+    <text class="tc-sans" x="26" y="188" font-size="18" fill="#A8B6C8">HTML5  ·  CSS3</text>
   </g></g>
-  <g class="tc-panel" style="animation-delay:0.5s"><g transform="translate(32 268)">
-    <rect width="360" height="200" rx="14" fill="#0B1020" fill-opacity=".88" stroke="#22D3EE" stroke-opacity=".22"/>
-    <rect class="tc-trace" style="animation-delay:-3.45s" width="360" height="200" rx="14" fill="none" stroke="url(#tc-trace)" stroke-width="1.4" stroke-linecap="round"/>
-    <text class="tc-mono" x="24" y="38" font-size="11.5" letter-spacing="2.2" fill="#22D3EE">04  BACKEND &amp; APIS</text>
-    <text class="tc-serif" x="24" y="96" font-size="27" font-weight="300" fill="#F8FAFC">FastAPI  ·  Node.js</text>
-    <text class="tc-serif" x="24" y="138" font-size="25" font-weight="300" fill="#F8FAFC">Express  ·  REST APIs</text>
-    <text class="tc-serif" x="24" y="174" font-size="20" font-weight="300" fill="#94A3B8">EJS Templating</text>
+  <g class="tc-panel" style="animation-delay:0.5s"><g transform="translate(32 288)">
+    <rect width="360" height="220" rx="16" fill="#0E1529" fill-opacity=".90" stroke="#22D3EE" stroke-opacity=".26"/>
+    <rect class="tc-trace" style="animation-delay:-3.45s" width="360" height="220" rx="16" fill="none" stroke="url(#tc-dark-trace)" stroke-width="1.5" stroke-linecap="round"/>
+    <text class="tc-mono" x="26" y="42" font-size="14" font-weight="600" letter-spacing="2" fill="#22D3EE">04  BACKEND &amp; APIS</text>
+    <text class="tc-disp" x="26" y="102" font-size="28" font-weight="600" fill="#F8FAFC">FastAPI  ·  Node.js</text>
+    <text class="tc-disp" x="26" y="148" font-size="27" font-weight="500" fill="#F8FAFC">Express  ·  REST APIs</text>
+    <text class="tc-sans" x="26" y="188" font-size="18" fill="#A8B6C8">EJS Templating</text>
   </g></g>
-  <g class="tc-panel" style="animation-delay:0.65s"><g transform="translate(420 268)">
-    <rect width="360" height="200" rx="14" fill="#0B1020" fill-opacity=".88" stroke="#22D3EE" stroke-opacity=".22"/>
-    <rect class="tc-trace" style="animation-delay:-4.60s" width="360" height="200" rx="14" fill="none" stroke="url(#tc-trace)" stroke-width="1.4" stroke-linecap="round"/>
-    <text class="tc-mono" x="24" y="38" font-size="11.5" letter-spacing="2.2" fill="#22D3EE">05  DATABASES &amp; CLOUD</text>
-    <text class="tc-serif" x="24" y="96" font-size="27" font-weight="300" fill="#F8FAFC">PostgreSQL · MongoDB</text>
-    <text class="tc-serif" x="24" y="138" font-size="25" font-weight="300" fill="#F8FAFC">MySQL  ·  Docker</text>
-    <text class="tc-serif" x="24" y="174" font-size="20" font-weight="300" fill="#94A3B8">Vercel  ·  Netlify</text>
+  <g class="tc-panel" style="animation-delay:0.65s"><g transform="translate(420 288)">
+    <rect width="360" height="220" rx="16" fill="#0E1529" fill-opacity=".90" stroke="#22D3EE" stroke-opacity=".26"/>
+    <rect class="tc-trace" style="animation-delay:-4.60s" width="360" height="220" rx="16" fill="none" stroke="url(#tc-dark-trace)" stroke-width="1.5" stroke-linecap="round"/>
+    <text class="tc-mono" x="26" y="42" font-size="14" font-weight="600" letter-spacing="2" fill="#22D3EE">05  DATABASES &amp; CLOUD</text>
+    <text class="tc-disp" x="26" y="102" font-size="28" font-weight="600" fill="#F8FAFC">PostgreSQL · MongoDB</text>
+    <text class="tc-disp" x="26" y="148" font-size="27" font-weight="500" fill="#F8FAFC">MySQL  ·  Docker</text>
+    <text class="tc-sans" x="26" y="188" font-size="18" fill="#A8B6C8">Vercel  ·  Netlify</text>
   </g></g>
-  <g class="tc-panel" style="animation-delay:0.8s"><g transform="translate(808 268)">
-    <rect width="360" height="200" rx="14" fill="#0B1020" fill-opacity=".88" stroke="#22D3EE" stroke-opacity=".22"/>
-    <rect class="tc-trace" style="animation-delay:-5.75s" width="360" height="200" rx="14" fill="none" stroke="url(#tc-trace)" stroke-width="1.4" stroke-linecap="round"/>
-    <text class="tc-mono" x="24" y="38" font-size="11.5" letter-spacing="2.2" fill="#22D3EE">06  TOOLS &amp; FUNDAMENTALS</text>
-    <text class="tc-serif" x="24" y="96" font-size="27" font-weight="300" fill="#F8FAFC">Git  ·  GitHub  ·  LeetHub</text>
-    <text class="tc-serif" x="24" y="138" font-size="25" font-weight="300" fill="#F8FAFC">DSA  ·  OOP  ·  DBMS</text>
-    <text class="tc-serif" x="24" y="174" font-size="20" font-weight="300" fill="#94A3B8">VS Code  ·  Terminal</text>
+  <g class="tc-panel" style="animation-delay:0.8s"><g transform="translate(808 288)">
+    <rect width="360" height="220" rx="16" fill="#0E1529" fill-opacity=".90" stroke="#22D3EE" stroke-opacity=".26"/>
+    <rect class="tc-trace" style="animation-delay:-5.75s" width="360" height="220" rx="16" fill="none" stroke="url(#tc-dark-trace)" stroke-width="1.5" stroke-linecap="round"/>
+    <text class="tc-mono" x="26" y="42" font-size="14" font-weight="600" letter-spacing="2" fill="#22D3EE">06  TOOLS &amp; CS CORE</text>
+    <text class="tc-disp" x="26" y="102" font-size="28" font-weight="600" fill="#F8FAFC">Git · GitHub · LeetHub</text>
+    <text class="tc-disp" x="26" y="148" font-size="27" font-weight="500" fill="#F8FAFC">DSA  ·  OOP  ·  DBMS</text>
+    <text class="tc-sans" x="26" y="188" font-size="18" fill="#A8B6C8">VS Code  ·  Terminal</text>
   </g></g>
 </svg>

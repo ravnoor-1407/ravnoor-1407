@@ -8,9 +8,11 @@
   },
   "scripts": {
     "contributions": "node scripts/fetch-contributions.mjs",
+    "stats": "node scripts/fetch-stats.mjs",
     "assets": "node scripts/generate-assets.mjs",
     "heatmap": "node scripts/build-heatmap-svg.mjs",
     "build": "node scripts/generate-assets.mjs && node scripts/build-heatmap-svg.mjs",
+    "validate": "node scripts/validate-profile.mjs",
     "start": "node scripts/serve.mjs"
   }
 }

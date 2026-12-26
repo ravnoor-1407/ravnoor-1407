@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 244" width="1200" height="244" role="img" aria-labelledby="sig-light-title">
+  <title id="sig-light-title">Ravnoor Kaur — Building practical systems through continuous learning.</title>
+  <defs>
+    <linearGradient id="sig-light-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF2FF"/><stop offset="1" stop-color="#F8FAFC"/></linearGradient>
+    <radialGradient id="sig-light-glow" cx="50%" cy="100%" r="70%"><stop offset="0" stop-color="#DDD6FE" stop-opacity=".40"/><stop offset="1" stop-color="#DDD6FE" stop-opacity="0"/></radialGradient>
+    <linearGradient id="sig-light-line" gradientUnits="userSpaceOnUse" x1="100" y1="0" x2="1100" y2="0"><stop offset="0" stop-color="#DDD6FE" stop-opacity="0"/><stop offset=".5" stop-color="#0891B2"/><stop offset="1" stop-color="#DDD6FE" stop-opacity="0"/></linearGradient>
+  </defs>
+  <style>
+    .sg-disp { font-family: "Playfair Display", Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif; }
+    .sg-mono { font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .sg-name { stroke: #0E7490; stroke-width: 1.2; fill: #0E7490; fill-opacity: 0; stroke-dasharray: 950; stroke-dashoffset: 950; animation: sg-write 3.4s cubic-bezier(.65,0,.35,1) .3s forwards; }
+    .sg-rule { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: sg-draw 2.2s cubic-bezier(.65,0,.35,1) 1.5s forwards; }
+    .sg-in { animation: sg-in 1.3s ease 2.4s both; }
+    @keyframes sg-write { 70% { stroke-dashoffset: 0; fill-opacity: 0; } 100% { stroke-dashoffset: 0; fill-opacity: 1; } }
+    @keyframes sg-draw { to { stroke-dashoffset: 0; } }
+    @keyframes sg-in { from { opacity: 0; } to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .sg-name { animation: none; stroke-dashoffset: 0; fill-opacity: 1; } .sg-rule { animation: none; stroke-dashoffset: 0; } .sg-in { animation: none; } .sg-sparks { display: none; } }
+  </style>
+  <rect width="1200" height="244" rx="22" fill="url(#sig-light-bg)"/>
+  <rect width="1200" height="244" rx="22" fill="url(#sig-light-glow)"/>
+  <rect x=".5" y=".5" width="1199" height="243" rx="21.5" fill="none" stroke="#0891B2" stroke-opacity=".30"/>
+  <g class="sg-sparks" fill="#0E7490" opacity=".9"><circle cx="167" cy="240" r="1.5"><animate attributeName="cy" values="242;109" dur="5.9s" begin="0.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.85;0" dur="5.9s" begin="0.8s" repeatCount="indefinite"/></circle>
+    <circle cx="216" cy="240" r="1.6"><animate attributeName="cy" values="242;44" dur="5.3s" begin="0.3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.85;0" dur="5.3s" begin="0.3s" repeatCount="indefinite"/></circle>
+    <circle cx="240" cy="240" r="1.8"><animate attributeName="cy" values="242;53" dur="6s" begin="3.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.85;0" dur="6s" begin="3.4s" repeatCount="indefinite"/></circle>
+    <circle cx="374" cy="240" r="1.3"><animate attributeName="cy" values="242;113" dur="6.8s" begin="4.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.85;0" dur="6.8s" begin="4.2s" repeatCount="indefinite"/></circle>
+    <circle cx="451" cy="240" r="1.2"><animate attributeName="cy" values="242;108" dur="7.3s" begin="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.85;0" dur="7.3s" begin="2.4s" repeatCount="indefinite"/></circle>
+    <circle cx="697" cy="240" r="1.8"><animate attributeName="cy" values="242;94" dur="4.2s" begin="1.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.85;0" dur="4.2s" begin="1.2s" repeatCount="indefinite"/></circle>
+    <circle cx="743" cy="240" r="1.5"><animate attributeName="cy" values="242;83" dur="7.4s" begin="0.7s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.85;0" dur="7.4s" begin="0.7s" repeatCount="indefinite"/></circle>
+    <circle cx="915" cy="240" r="1.6"><animate attributeName="cy" values="242;78" dur="5.1s" begin="3.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.85;0" dur="5.1s" begin="3.5s" repeatCount="indefinite"/></circle>
+    <circle cx="1012" cy="240" r="1.4"><animate attributeName="cy" values="242;60" dur="6.2s" begin="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.85;0" dur="6.2s" begin="1.6s" repeatCount="indefinite"/></circle></g>
+  <text class="sg-disp sg-name" x="600" y="108" text-anchor="middle" font-size="84" font-style="italic" font-weight="500" letter-spacing="-1">Ravnoor</text>
+  <path class="sg-rule" d="M100 138 H1100" stroke="url(#sig-light-line)" stroke-width="1.3"/>
+  <circle cx="600" cy="138" r="3.5" fill="#0F172A" class="sg-in"><animate attributeName="r" values="3.5;5.5;3.5" dur="3.2s" repeatCount="indefinite"/></circle>
+  <g class="sg-in">
+    <text class="sg-disp" x="600" y="182" text-anchor="middle" font-size="25" font-style="italic" font-weight="500" fill="#0F172A">Building practical systems through continuous learning.</text>
+    <text class="sg-mono" x="600" y="216" text-anchor="middle" font-size="14" font-weight="600" letter-spacing="2.8" fill="#334155">GROUNDED AI · FULL-STACK ENGINEERING · PUNJAB, INDIA</text>
+  </g>
+</svg>

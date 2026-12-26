@@ -1,0 +1,172 @@
+{
+  "name": "Ravnoor Kaur",
+  "firstName": "Ravnoor",
+  "lastName": "Kaur",
+  "github": "ravnoor-1407",
+  "role": "Aspiring Software Developer",
+  "degree": "B.Tech CSE (AI & ML)",
+  "university": "Lovely Professional University",
+  "universityShort": "LPU",
+  "location": "Punjab, India",
+  "email": "shineravnoor.2007@gmail.com",
+  "tagline": "Building grounded AI assistants and clean, fast full-stack web applications.",
+  "principle": "practical problem-solving · grounded AI · clean full-stack UI",
+  "links": {
+    "portfolio": "https://ravnoor-portfolio.vercel.app/",
+    "resume": "https://ravnoor-portfolio.vercel.app/resume.html",
+    "linkedin": "https://www.linkedin.com/in/ravnoor-kaur-rk2007/",
+    "github": "https://github.com/ravnoor-1407"
+  },
+  "education": [
+    {
+      "institution": "Lovely Professional University",
+      "credential": "B.Tech, Computer Science & Engineering (AI & ML)",
+      "period": "2025 – Present",
+      "score": "8.44 CGPA"
+    },
+    {
+      "institution": "Swami Sant Dass Public School",
+      "credential": "Class XII · CBSE",
+      "period": "2024 – 2025",
+      "score": "82%"
+    },
+    {
+      "institution": "Swami Sant Dass Public School",
+      "credential": "Class X · CBSE",
+      "period": "2022 – 2023",
+      "score": "91%"
+    }
+  ],
+  "academics": {
+    "cgpa": "8.44",
+    "classXII": "82%",
+    "classX": "91%"
+  },
+  "experience": [
+    {
+      "role": "Community Dev Intern",
+      "org": "Times of India",
+      "subOrg": "Times Foundation",
+      "period": "Jun 2025 – Jul 2026",
+      "watermark": "250+",
+      "bullets": [
+        "Led eco drives across 2 govt schools",
+        "250+ students in Critical Thinking",
+        "Civic & sustainability workshops"
+      ]
+    },
+    {
+      "role": "AI / ML Intern",
+      "org": "Uplyx Solutions",
+      "subOrg": "Industrial ML Program",
+      "period": "June 2026",
+      "watermark": "ML",
+      "bullets": [
+        "Applied ML & preprocessing pipelines",
+        "Python, NumPy, Pandas, Scikit-learn",
+        "Model evaluation & optimization"
+      ]
+    }
+  ],
+  "hackathons": [
+    {
+      "name": "Code-E-Haunt 3.0",
+      "org": "CodingBlocks LPU",
+      "date": "March 2026",
+      "level": "National-level inter-university hackathon",
+      "watermark": "3.0",
+      "bullets": [
+        "National inter-university event",
+        "Rapid prototyping under deadlines",
+        "Team engineering & pitch delivery"
+      ]
+    }
+  ],
+  "leetcode": {
+    "easy": 11,
+    "medium": 7,
+    "hard": 1
+  },
+  "projects": [
+    {
+      "slug": "nyaya-sahayak",
+      "id": "p1",
+      "kicker": "01 · AI / ML · LEGALTECH · FLAGSHIP",
+      "title": "Nyaya Sahayak",
+      "tagline": "Multilingual AI legal assistant grounded in India's statutory framework.",
+      "detail1": "Retrieves statute-backed answers via ChromaDB RAG with inline citations, bail",
+      "detail2": "eligibility calculator, and risk scanner across 13 Indian languages (incl. RTL Urdu).",
+      "built": "RAG pipeline · FastAPI backend · Gemini & Groq inference · Dockerized deploy",
+      "repoUrl": "https://github.com/ravnoor-1407/Nyaya-Sahayak-Legal-AI-Assistant",
+      "demoUrl": "https://nyaya-sahayak-legal-ai-assistant.vercel.app/",
+      "demoLabel": "nyaya-sahayak.vercel.app",
+      "metrics": [
+        ["13", "Indian languages"],
+        ["RAG", "cited statutes"],
+        ["Live", "Vercel & Docker"]
+      ],
+      "chips": ["React", "FastAPI", "ChromaDB", "Gemini", "Groq", "Docker"]
+    },
+    {
+      "slug": "portfolio",
+      "id": "p2",
+      "kicker": "02 · FRONTEND · PORTFOLIO · 2026",
+      "title": "Ravnoor Portfolio",
+      "tagline": "Responsive personal developer portfolio with editorial dark UI & live data.",
+      "detail1": "Zero-dependency architecture showcasing case studies, skills, printable resume,",
+      "detail2": "SEO/OpenGraph metadata, and an interactive contribution heatmap powered by JSON.",
+      "built": "Semantic HTML5 · Modern CSS3 layers · Vanilla JS · Fast Vercel hosting",
+      "repoUrl": "https://github.com/ravnoor-1407/Ravnoor-Portfolio",
+      "demoUrl": "https://ravnoor-portfolio.vercel.app/",
+      "demoLabel": "ravnoor-portfolio.vercel.app",
+      "metrics": [
+        ["0 deps", "pure web stack"],
+        ["SEO", "OG & JSON-LD"],
+        ["100%", "responsive UI"]
+      ],
+      "chips": ["HTML5", "CSS3", "Vanilla JS", "Vercel"]
+    },
+    {
+      "slug": "webdev-progress",
+      "id": "p3",
+      "kicker": "03 · FULL-STACK · ARCHIVE · 2026",
+      "title": "WebDev Progress Log",
+      "tagline": "Structured 18-module workspace documenting full-stack engineering growth.",
+      "detail1": "Covers responsive layouts (Spotify Clone), interactive DOM games (Simon Says),",
+      "detail2": "Express REST APIs, server-rendered EJS templates, and relational SQL schemas.",
+      "built": "Frontend clones · Node.js & Express servers · EJS views · SQL practice",
+      "repoUrl": "https://github.com/ravnoor-1407/WebDev-Progress-Log",
+      "metrics": [
+        ["18", "learning modules"],
+        ["MVC", "Express & EJS"],
+        ["SQL", "queries & schemas"]
+      ],
+      "chips": ["HTML/CSS", "JavaScript", "Node.js", "Express", "EJS", "SQL"]
+    },
+    {
+      "slug": "leetcode-dsa",
+      "id": "p4",
+      "kicker": "04 · C++ · ALGORITHMS · AUTO-SYNCED",
+      "title": "LeetCode DSA Solutions",
+      "tagline": "Curated C++ solutions auto-synced via LeetHub with difficulty breakdown.",
+      "detail1": "Focuses on clean, readable implementations covering arrays, binary search,",
+      "detail2": "linked lists, stacks, monotonic histograms, and binary tree traversals.",
+      "built": "C++ STL patterns · Time/space awareness · Automated LeetHub git sync",
+      "repoUrl": "https://github.com/ravnoor-1407/LeetCode-DSA-Solutions",
+      "useLeetCodeBar": true,
+      "chips": ["C++", "Data Structures", "Algorithms", "LeetHub"]
+    }
+  ],
+  "certifications": [
+    { "name": "Artificial Intelligence Fundamentals", "issuer": "IBM", "date": "Sep 2026" },
+    { "name": "Generative AI in Action", "issuer": "IBM", "date": "Sep 2026" },
+    { "name": "Make Generative AI Work for You", "issuer": "IBM", "date": "Sep 2026" },
+    { "name": "Community Development Project Intern", "issuer": "The Times Foundation", "date": "Jul 2026" },
+    { "name": "Industrial Program Training in Machine Learning", "issuer": "Uplyx Solutions", "date": "Jun 2026" },
+    { "name": "Introduction to Artificial Intelligence", "issuer": "Infosys Springboard", "date": "Mar 2026" },
+    { "name": "C++ Essentials 1", "issuer": "Cisco Networking Academy", "date": "Feb 2026" },
+    { "name": "Python Essentials 1", "issuer": "Cisco Networking Academy", "date": "Jan 2026" },
+    { "name": "Python for Data Science, AI & Development", "issuer": "Coursera", "date": "Jan 2026" },
+    { "name": "Effective Time Management", "issuer": "Tech Veda", "date": "Oct 2025" }
+  ]
+}

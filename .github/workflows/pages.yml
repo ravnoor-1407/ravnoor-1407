@@ -7,7 +7,7 @@ on:
       - "site/**"
       - ".github/workflows/pages.yml"
   workflow_run:
-    workflows: ["Refresh profile heatmap"]
+    workflows: ["Refresh profile heatmap & stats"]
     types: [completed]
     branches: [main]
   workflow_dispatch: {}

@@ -1,0 +1,39 @@
+{
+  "source": "api.github.com/users/ravnoor-1407",
+  "fetchedAt": "2026-12-26T12:38:52.722Z",
+  "github": {
+    "login": "ravnoor-1407",
+    "publicRepos": 6,
+    "followers": 6,
+    "totalStars": 1,
+    "topLanguages": [
+      {
+        "name": "CSS",
+        "repos": 2
+      },
+      {
+        "name": "JavaScript",
+        "repos": 1
+      },
+      {
+        "name": "HTML",
+        "repos": 1
+      },
+      {
+        "name": "C++",
+        "repos": 1
+      },
+      {
+        "name": "Python",
+        "repos": 1
+      }
+    ],
+    "latestRepo": {
+      "name": "Nyaya-Sahayak-Legal-AI-Assistant",
+      "description": "An AI-powered intelligent legal assistance platform providing accessible legal insights and curated automated assistance in legal advices",
+      "language": "JavaScript",
+      "pushedAt": "2026-12-25T05:36:38Z",
+      "url": "https://github.com/ravnoor-1407/Nyaya-Sahayak-Legal-AI-Assistant"
+    }
+  }
+}

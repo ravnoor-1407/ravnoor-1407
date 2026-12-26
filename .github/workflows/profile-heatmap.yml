@@ -1,4 +1,4 @@
-name: Refresh profile heatmap
+name: Refresh profile heatmap & stats
 
 on:
   schedule:
@@ -29,17 +29,27 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/fetch-contributions.mjs
 
-      - name: Render contribution snake SVG
-        run: node scripts/build-heatmap-svg.mjs
+      - name: Fetch live GitHub stats (and optional LeetCode)
+        env:
+          GH_USERNAME: ${{ github.repository_owner }}
+          GH_TOKEN: ${{ github.token }}
+          LC_USERNAME: ${{ vars.LC_USERNAME }}
+        run: node scripts/fetch-stats.mjs
+
+      - name: Rebuild dual-theme SVGs & heatmap
+        run: npm run build
+
+      - name: Validate profile & SVGs
+        run: npm run validate
 
       - name: Commit if changed
         run: |
-          git add site/data/contributions.json assets/contribution-snake.svg
+          git add site/data/contributions.json site/data/stats.json assets/
           if git diff --cached --quiet; then
             echo "No changes."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore: refresh contribution heatmap"
+          git commit -m "chore: refresh live stats, heatmap, and profile SVGs"
           git push

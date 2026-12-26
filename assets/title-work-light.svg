@@ -11,7 +11,7 @@
   </defs>
   <style>
     .tt-disp { font-family: "Playfair Display", Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif; }
-    .tt-mono { font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .tt-mono { font-family: "Space Mono", "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
     .tt-in { animation: tt-in 1s cubic-bezier(.16,1,.3,1) both; }
     .tt-d2 { animation-delay: .16s; } .tt-d3 { animation-delay: .34s; }
     .tt-draw { stroke-dasharray: 1200; stroke-dashoffset: 1200; animation: tt-draw 1.8s cubic-bezier(.65,0,.35,1) .4s forwards; }

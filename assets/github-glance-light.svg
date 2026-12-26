@@ -2,54 +2,54 @@
   <title id="gg-light-t">GitHub at a glance for @ravnoor-1407</title>
   <desc id="gg-light-d">6 public repos, 1 star, 6 followers, latest active repo Nyaya-Sahayak-Legal-AI-Assistant.</desc>
   <defs>
-    <linearGradient id="gg-light-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8FAFC"/><stop offset="1" stop-color="#F0FDF4"/></linearGradient>
-    <radialGradient id="gg-light-glow" cx="12%" cy="50%" r="55%"><stop offset="0" stop-color="#15803D" stop-opacity=".18"/><stop offset="1" stop-color="#15803D" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gg-light-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8FAFC"/><stop offset="1" stop-color="#EEF2FF"/></linearGradient>
+    <radialGradient id="gg-light-glow" cx="12%" cy="50%" r="55%"><stop offset="0" stop-color="#DDD6FE" stop-opacity=".40"/><stop offset="1" stop-color="#DDD6FE" stop-opacity="0"/></radialGradient>
   </defs>
   <style>
     .gg-disp { font-family: "Playfair Display", Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif; }
-    .gg-mono { font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .gg-mono { font-family: "Space Mono", "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
     .gg-pulse { animation: ggp 2.4s ease-in-out infinite; }
     @keyframes ggp { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
     @media (prefers-reduced-motion: reduce) { .gg-pulse { animation: none; } }
   </style>
   <rect width="1200" height="250" rx="22" fill="url(#gg-light-bg)"/>
   <rect width="1200" height="250" rx="22" fill="url(#gg-light-glow)"/>
-  <rect x=".5" y=".5" width="1199" height="249" rx="21.5" fill="none" stroke="#15803D" stroke-opacity=".28"/>
+  <rect x=".5" y=".5" width="1199" height="249" rx="21.5" fill="none" stroke="#0891B2" stroke-opacity=".30"/>
 
   <g transform="translate(38 56)">
     <circle class="gg-pulse" cx="6" cy="4" r="5" fill="#15803D"/>
-    <text class="gg-mono" x="20" y="9" font-size="14" font-weight="600" letter-spacing="2" fill="#15803D">CURRENTLY BUILDING</text>
-    <text class="gg-disp" x="0" y="62" font-size="29" font-weight="600" fill="#0F172A">Nyaya-Sahayak-Legal-AI…</text>
+    <text class="gg-mono" x="20" y="9" font-size="14" font-weight="600" letter-spacing="2" fill="#6D28D9">CURRENTLY BUILDING</text>
+    <text class="gg-disp" x="0" y="62" font-size="27" font-weight="600" fill="#0F172A">Nyaya-Sahayak-Legal…</text>
     <text class="gg-mono" x="0" y="98" font-size="13.5" fill="#334155">Updated 25 Dec 2026 · JavaScript</text>
-    <text class="gg-mono" x="0" y="130" font-size="13" font-weight="600" fill="#15803D">native live stats · no 3rd-party API</text>
+    <text class="gg-mono" x="0" y="130" font-size="13" font-weight="600" fill="#0E7490">native live stats · no 3rd-party API</text>
   </g>
 
-  <line x1="384" y1="36" x2="384" y2="214" stroke="#15803D" stroke-opacity=".22"/>
+  <line x1="398" y1="36" x2="398" y2="214" stroke="#0891B2" stroke-opacity=".22"/>
   
-    <g transform="translate(406 84)">
-      <text class="gg-mono" font-size="12.5" font-weight="600" letter-spacing="1.2" fill="#15803D">REPOS</text>
+    <g transform="translate(420 84)">
+      <text class="gg-mono" font-size="12.5" font-weight="600" letter-spacing="1.2" fill="#0891B2">REPOS</text>
       <text class="gg-disp" y="48" font-size="42" font-weight="600" fill="#0F172A">6</text>
       <text class="gg-mono" y="74" font-size="12" fill="#334155">public</text>
     </g>
-    <g transform="translate(500 84)">
-      <text class="gg-mono" font-size="12.5" font-weight="600" letter-spacing="1.2" fill="#15803D">STARS</text>
+    <g transform="translate(512 84)">
+      <text class="gg-mono" font-size="12.5" font-weight="600" letter-spacing="1.2" fill="#0891B2">STARS</text>
       <text class="gg-disp" y="48" font-size="42" font-weight="600" fill="#0F172A">1</text>
       <text class="gg-mono" y="74" font-size="12" fill="#334155">public</text>
     </g>
-    <g transform="translate(594 84)">
-      <text class="gg-mono" font-size="12.5" font-weight="600" letter-spacing="1.2" fill="#15803D">FOLLOWERS</text>
+    <g transform="translate(604 84)">
+      <text class="gg-mono" font-size="12.5" font-weight="600" letter-spacing="1.2" fill="#0891B2">FOLLOWERS</text>
       <text class="gg-disp" y="48" font-size="42" font-weight="600" fill="#0F172A">6</text>
       <text class="gg-mono" y="74" font-size="12" fill="#334155">public</text>
     </g>
-    <g transform="translate(688 84)">
-      <text class="gg-mono" font-size="12.5" font-weight="600" letter-spacing="1.2" fill="#15803D">ACTIVE</text>
+    <g transform="translate(696 84)">
+      <text class="gg-mono" font-size="12.5" font-weight="600" letter-spacing="1.2" fill="#0891B2">ACTIVE</text>
       <text class="gg-disp" y="48" font-size="42" font-weight="600" fill="#0F172A">33</text>
       <text class="gg-mono" y="74" font-size="12" fill="#334155">306 commits</text>
     </g>
-  <line x1="782" y1="36" x2="782" y2="214" stroke="#15803D" stroke-opacity=".22"/>
+  <line x1="792" y1="36" x2="792" y2="214" stroke="#0891B2" stroke-opacity=".22"/>
 
-  <g transform="translate(808 54)">
-    <text class="gg-mono" font-size="14" font-weight="600" letter-spacing="1.8" fill="#15803D">TOP LANGUAGES (BY REPO)</text>
+  <g transform="translate(814 54)">
+    <text class="gg-mono" font-size="14" font-weight="600" letter-spacing="1.8" fill="#0891B2">TOP LANGUAGES (BY REPO)</text>
     <g transform="translate(0 28)">
       <rect x="0" y="0" width="115" height="12" rx="6" fill="#22D3EE"/><rect x="119" y="0" width="57" height="12" rx="6" fill="#F59E0B"/><rect x="180" y="0" width="57" height="12" rx="6" fill="#F43F5E"/><rect x="241" y="0" width="57" height="12" rx="6" fill="#8B5CF6"/><rect x="302" y="0" width="58" height="12" rx="6" fill="#3776AB"/>
       <g transform="translate(0 38)"><circle cx="5" cy="-5" r="4.5" fill="#22D3EE"/><text class="gg-mono" x="16" y="0" font-size="14" fill="#334155">CSS <tspan fill="#0F172A" font-weight="600">33%</tspan></text></g><g transform="translate(176 38)"><circle cx="5" cy="-5" r="4.5" fill="#F59E0B"/><text class="gg-mono" x="16" y="0" font-size="14" fill="#334155">JavaScript <tspan fill="#0F172A" font-weight="600">17%</tspan></text></g><g transform="translate(0 66)"><circle cx="5" cy="-5" r="4.5" fill="#F43F5E"/><text class="gg-mono" x="16" y="0" font-size="14" fill="#334155">HTML <tspan fill="#0F172A" font-weight="600">17%</tspan></text></g><g transform="translate(176 66)"><circle cx="5" cy="-5" r="4.5" fill="#8B5CF6"/><text class="gg-mono" x="16" y="0" font-size="14" fill="#334155">C++ <tspan fill="#0F172A" font-weight="600">17%</tspan></text></g><g transform="translate(0 94)"><circle cx="5" cy="-5" r="4.5" fill="#3776AB"/><text class="gg-mono" x="16" y="0" font-size="14" fill="#334155">Python <tspan fill="#0F172A" font-weight="600">17%</tspan></text></g>

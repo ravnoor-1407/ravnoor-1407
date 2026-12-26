@@ -101,7 +101,7 @@ const LANG_COLORS = {
 };
 
 const DISPLAY = `"Playfair Display", Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif`;
-const MONO = `"JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
+const MONO = `"Space Mono", "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
 const SANS = `-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif`;
 
 const esc = (s) =>
@@ -840,7 +840,7 @@ function buildGithubGlance(tName) {
     })
     .join("");
 
-  const latestName = latestShort ? (latestShort.length > 24 ? latestShort.slice(0, 22).replace(/[-_\s]+$/, "") + "…" : latestShort) : "Active on GitHub";
+  const latestName = latestShort ? (latestShort.length > 21 ? latestShort.slice(0, 19).replace(/[-_\s]+$/, "") + "…" : latestShort) : "Active on GitHub";
   const latestMeta = gh.latestRepo?.pushedAt
     ? `Updated ${fmtDate(gh.latestRepo.pushedAt)}${gh.latestRepo.language ? ` · ${gh.latestRepo.language}` : ""}`
     : "Live snapshot via GitHub Actions";
@@ -855,8 +855,8 @@ function buildGithubGlance(tName) {
   const metricsSvg = metrics
     .map(
       ([lbl, val], i) => `
-    <g transform="translate(${406 + i * 94} 84)">
-      <text class="gg-mono" font-size="12.5" font-weight="600" letter-spacing="1.2" fill="${C.green}">${lbl}</text>
+    <g transform="translate(${420 + i * 92} 84)">
+      <text class="gg-mono" font-size="12.5" font-weight="600" letter-spacing="1.2" fill="${C.cyan}">${lbl}</text>
       <text class="gg-disp" y="48" font-size="42" font-weight="600" fill="${C.ivory}">${esc(val)}</text>
       <text class="gg-mono" y="74" font-size="12" fill="${C.muted}">${lbl === "ACTIVE" ? `${CONTRIB_TOTAL} commits` : "public"}</text>
     </g>`
@@ -867,8 +867,8 @@ function buildGithubGlance(tName) {
   <title id="${uid}-t">GitHub at a glance for @${esc(profile.github)}</title>
   <desc id="${uid}-d">${gh.publicRepos} public repos, ${gh.totalStars} ${starWord}, ${gh.followers} followers, latest active repo ${esc(latestShort)}.</desc>
   <defs>
-    <linearGradient id="${uid}-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${tName === "dark" ? "#09110E" : "#F8FAFC"}"/><stop offset="1" stop-color="${tName === "dark" ? "#050908" : "#F0FDF4"}"/></linearGradient>
-    <radialGradient id="${uid}-glow" cx="12%" cy="50%" r="55%"><stop offset="0" stop-color="${C.green}" stop-opacity=".18"/><stop offset="1" stop-color="${C.green}" stop-opacity="0"/></radialGradient>
+    <linearGradient id="${uid}-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${C.bg0}"/><stop offset="1" stop-color="${C.bg1}"/></linearGradient>
+    <radialGradient id="${uid}-glow" cx="12%" cy="50%" r="55%"><stop offset="0" stop-color="${C.violetDeep}" stop-opacity="${C.glowOp}"/><stop offset="1" stop-color="${C.violetDeep}" stop-opacity="0"/></radialGradient>
   </defs>
   <style>
     .gg-disp { font-family: ${DISPLAY}; }
@@ -879,22 +879,22 @@ function buildGithubGlance(tName) {
   </style>
   <rect width="1200" height="250" rx="22" fill="url(#${uid}-bg)"/>
   <rect width="1200" height="250" rx="22" fill="url(#${uid}-glow)"/>
-  <rect x=".5" y=".5" width="1199" height="249" rx="21.5" fill="none" stroke="${C.green}" stroke-opacity=".28"/>
+  <rect x=".5" y=".5" width="1199" height="249" rx="21.5" fill="none" stroke="${C.cyan}" stroke-opacity="${C.borderOp}"/>
 
   <g transform="translate(38 56)">
     <circle class="gg-pulse" cx="6" cy="4" r="5" fill="${C.green}"/>
-    <text class="gg-mono" x="20" y="9" font-size="14" font-weight="600" letter-spacing="2" fill="${C.green}">CURRENTLY BUILDING</text>
-    <text class="gg-disp" x="0" y="62" font-size="29" font-weight="600" fill="${C.ivory}">${esc(latestName)}</text>
+    <text class="gg-mono" x="20" y="9" font-size="14" font-weight="600" letter-spacing="2" fill="${C.violet}">CURRENTLY BUILDING</text>
+    <text class="gg-disp" x="0" y="62" font-size="27" font-weight="600" fill="${C.ivory}">${esc(latestName)}</text>
     <text class="gg-mono" x="0" y="98" font-size="13.5" fill="${C.muted}">${esc(latestMeta)}</text>
-    <text class="gg-mono" x="0" y="130" font-size="13" font-weight="600" fill="${C.green}">native live stats · no 3rd-party API</text>
+    <text class="gg-mono" x="0" y="130" font-size="13" font-weight="600" fill="${C.cyanSoft}">native live stats · no 3rd-party API</text>
   </g>
 
-  <line x1="384" y1="36" x2="384" y2="214" stroke="${C.green}" stroke-opacity=".22"/>
+  <line x1="398" y1="36" x2="398" y2="214" stroke="${C.cyan}" stroke-opacity=".22"/>
   ${metricsSvg}
-  <line x1="782" y1="36" x2="782" y2="214" stroke="${C.green}" stroke-opacity=".22"/>
+  <line x1="792" y1="36" x2="792" y2="214" stroke="${C.cyan}" stroke-opacity=".22"/>
 
-  <g transform="translate(808 54)">
-    <text class="gg-mono" font-size="14" font-weight="600" letter-spacing="1.8" fill="${C.green}">TOP LANGUAGES (BY REPO)</text>
+  <g transform="translate(814 54)">
+    <text class="gg-mono" font-size="14" font-weight="600" letter-spacing="1.8" fill="${C.cyan}">TOP LANGUAGES (BY REPO)</text>
     <g transform="translate(0 28)">
       ${langRects}
       ${langLegend}

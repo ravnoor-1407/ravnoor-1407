@@ -7,7 +7,7 @@
   </defs>
   <style>
     .cn-disp { font-family: "Playfair Display", Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif; }
-    .cn-mono { font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .cn-mono { font-family: "Space Mono", "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
     .cn-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
     .cn-pulse { animation: cnp 2.2s ease-in-out infinite; }
     @keyframes cnp { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }

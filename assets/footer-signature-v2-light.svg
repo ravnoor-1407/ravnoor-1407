@@ -7,7 +7,7 @@
   </defs>
   <style>
     .sg-disp { font-family: "Playfair Display", Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif; }
-    .sg-mono { font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .sg-mono { font-family: "Space Mono", "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
     .sg-name { stroke: #0E7490; stroke-width: 1.2; fill: #0E7490; fill-opacity: 0; stroke-dasharray: 950; stroke-dashoffset: 950; animation: sg-write 3.4s cubic-bezier(.65,0,.35,1) .3s forwards; }
     .sg-rule { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: sg-draw 2.2s cubic-bezier(.65,0,.35,1) 1.5s forwards; }
     .sg-in { animation: sg-in 1.3s ease 2.4s both; }

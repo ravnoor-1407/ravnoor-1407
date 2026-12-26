@@ -26,42 +26,42 @@ const GRID_Y = 192;
 
 const PALETTES = {
   dark: {
-    bg0: "#09130E",
-    bg1: "#040806",
-    glow: "#0E4429",
-    glowOp: ".72",
-    border: "#2EA043",
-    borderOp: ".26",
-    ink: "#F0FDF4",
-    muted: "#9FB8A8",
-    accent: "#3FB950",
-    accentSoft: "#4ADE80",
-    subAccent: "#22C55E",
+    bg0: "#0B1020",
+    bg1: "#050814",
+    glow: "#4C1D95",
+    glowOp: ".68",
+    border: "#22D3EE",
+    borderOp: ".24",
+    ink: "#F8FAFC",
+    muted: "#A8B6C8",
+    accent: "#22D3EE",
+    accentSoft: "#67E8F9",
+    subAccent: "#8B5CF6",
     eye: "#052E16",
-    levels: ["#122119", "#0E4429", "#006D32", "#26A641", "#39D353"],
+    levels: ["#151C36", "#0E4429", "#006D32", "#26A641", "#39D353"],
     snake: ["#F0FDF4", "#86EFAC", "#3FB950", "#15803D"],
   },
   light: {
-    bg0: "#F7FCF8",
-    bg1: "#ECFDF3",
-    glow: "#BBF7D0",
-    glowOp: ".55",
-    border: "#15803D",
-    borderOp: ".26",
-    ink: "#052E16",
-    muted: "#3F624D",
-    accent: "#15803D",
-    accentSoft: "#166534",
-    subAccent: "#16A34A",
+    bg0: "#F8FAFC",
+    bg1: "#EEF2FF",
+    glow: "#DDD6FE",
+    glowOp: ".52",
+    border: "#0891B2",
+    borderOp: ".28",
+    ink: "#0F172A",
+    muted: "#334155",
+    accent: "#0891B2",
+    accentSoft: "#6D28D9",
+    subAccent: "#6D28D9",
     eye: "#FFFFFF",
-    levels: ["#E6F0E9", "#9BE9A8", "#40C463", "#30A14E", "#216E39"],
+    levels: ["#E2E8F0", "#9BE9A8", "#40C463", "#30A14E", "#216E39"],
     snake: ["#052E16", "#16A34A", "#15803D", "#14532D"],
   },
 };
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const DISPLAY = `"Playfair Display", Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif`;
-const MONO = `"JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
+const MONO = `"Space Mono", "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
 const toDate = (iso) => new Date(`${iso}T00:00:00Z`);
 const fmt = (d) => `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -227,15 +227,15 @@ function renderTheme(mode) {
   }
 
   const stats = [
-    ["CONTRIBUTIONS", total.toLocaleString("en-US"), `${MONTHS[first.getUTCMonth()]} ${first.getUTCFullYear()} – ${MONTHS[last.getUTCMonth()]} ${last.getUTCFullYear()}`],
+    ["CONTRIBUTIONS", total.toLocaleString("en-US"), `${MONTHS[first.getUTCMonth()]} '${String(first.getUTCFullYear()).slice(2)} – ${MONTHS[last.getUTCMonth()]} '${String(last.getUTCFullYear()).slice(2)}`],
     ["ACTIVE DAYS", String(active), `of ${days.length} days`],
     ["LONGEST STREAK", `${best}d`, "consecutive days"],
     ["BUSIEST DAY", String(peak.count || 0), fmt(toDate(peak.date))],
   ];
+  const statXs = [560, 720, 868, 1020];
   const statsSvg = stats
     .map(([label, value, sub], i) => {
-      const x = 588 + i * 148;
-      return `<g transform="translate(${x} 54)">
+      return `<g transform="translate(${statXs[i]} 54)">
       <text class="hm-mono" font-size="12.5" font-weight="600" letter-spacing="1.2" fill="${P.accent}">${label}</text>
       <text class="hm-disp" y="48" font-size="42" font-weight="600" fill="${P.ink}">${esc(value)}</text>
       <text class="hm-mono" y="72" font-size="12" fill="${P.muted}">${esc(sub)}</text>
@@ -270,8 +270,8 @@ function renderTheme(mode) {
   <rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="21.5" fill="none" stroke="${P.border}" stroke-opacity="${P.borderOp}"/>
 
   <g class="hm-fade">
-    <text class="hm-mono" x="${GRID_X}" y="60" font-size="14" font-weight="600" letter-spacing="2.2" fill="${P.accent}">GITHUB ACTIVITY · GREEN HEATMAP</text>
-    <text class="hm-disp" x="${GRID_X - 2}" y="108" font-size="31" font-weight="600" fill="${P.ink}">A year of building, <tspan font-style="italic" font-weight="500" fill="${P.accentSoft}">one square</tspan> at a time.</text>
+    <text class="hm-mono" x="${GRID_X}" y="60" font-size="14" font-weight="600" letter-spacing="2.2" fill="${P.subAccent}">GITHUB ACTIVITY · LIVE CALENDAR</text>
+    <text class="hm-disp" x="${GRID_X - 2}" y="108" font-size="34" font-weight="600" fill="${P.ink}">One square <tspan font-style="italic" font-weight="500" fill="${P.accentSoft}">at a time.</tspan></text>
     ${statsSvg}
   </g>
 

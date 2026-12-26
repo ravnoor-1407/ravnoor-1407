@@ -12,7 +12,7 @@
   "tagline": "Building grounded AI assistants and clean, fast full-stack web applications.",
   "principle": "practical problem-solving · grounded AI · clean full-stack UI",
   "repoDisplayNames": {
-    "Nyaya-Sahayak-Legal-AI-Assistant": ["Nyra:", "A legal AI assistant"]
+    "Nyaya-Sahayak-Legal-AI-Assistant": ["Nyaya Sahayak:", "RAG based Legal AI Assistant"]
   },
   "links": {
     "portfolio": "https://ravnoor-portfolio.vercel.app/",

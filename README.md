@@ -112,9 +112,9 @@
 </picture>
 <a href="https://github.com/ravnoor-1407?tab=repositories">
   <picture>
-    <source media="(prefers-color-scheme: light)" srcset="assets/github-glance-v2-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/github-glance-v2.svg">
-    <img src="assets/github-glance-v2.svg" width="100%" alt="GitHub at a glance: Currently building Nyra: A legal AI assistant, public repos, stars, followers, active days, and top languages.">
+    <source media="(prefers-color-scheme: light)" srcset="assets/github-glance-v3-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/github-glance-v3.svg">
+    <img src="assets/github-glance-v3.svg" width="100%" alt="GitHub at a glance: Currently building Nyaya Sahayak: RAG based Legal AI Assistant, public repos, stars, followers, active days, and top languages.">
   </picture>
 </a>
 

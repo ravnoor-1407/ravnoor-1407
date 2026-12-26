@@ -843,8 +843,8 @@ function buildGithubGlance(tName) {
   const displayPair = (latestShort && profile.repoDisplayNames?.[latestShort]) || null;
   const fallbackName = latestShort ? (latestShort.length > 22 ? latestShort.slice(0, 20).replace(/[-_\s]+$/, "") + "…" : latestShort) : "Active on GitHub";
   const titleLinesSvg = displayPair
-    ? `<text class="gg-disp" x="0" y="56" font-size="34" font-weight="600" fill="${C.ivory}">${esc(displayPair[0])}</text>
-    <text class="gg-disp" x="0" y="92" font-size="27" font-style="italic" font-weight="500" fill="${C.cyanSoft}">${esc(displayPair[1])}</text>`
+    ? `<text class="gg-disp" x="0" y="56" font-size="31" font-weight="600" fill="${C.ivory}">${esc(displayPair[0])}</text>
+    <text class="gg-disp" x="0" y="90" font-size="${displayPair[1].length > 22 ? 22 : 27}" font-style="italic" font-weight="500" fill="${C.cyanSoft}">${esc(displayPair[1])}</text>`
     : `<text class="gg-disp" x="0" y="64" font-size="27" font-weight="600" fill="${C.ivory}">${esc(fallbackName)}</text>`;
   const metaY = displayPair ? 128 : 104;
   const subY = displayPair ? 156 : 134;
@@ -1095,7 +1095,7 @@ for (const theme of ["dark", "light"]) {
     write(`project-${p.slug}`, theme, buildProjectCard(p, theme)); count++;
   }
   write("tech-constellation-v2", theme, buildTechConstellation(theme)); count++;
-  write("github-glance-v2", theme, buildGithubGlance(theme)); count++;
+  write("github-glance-v3", theme, buildGithubGlance(theme)); count++;
   write("certifications", theme, buildCertifications(theme)); count++;
   write("connect-card", theme, buildConnectCard(theme)); count++;
   write("footer-signature-v2", theme, buildFooter(theme)); count++;

@@ -28,7 +28,7 @@
     <rect x="740" width="460" height="440" fill="url(#p3-dark-grid)"/>
     <rect width="1200" height="440" fill="url(#p3-dark-glow)"/>
     <g class="pr-in pr-d1">
-      <text class="pr-mono" x="52" y="54" font-size="15" font-weight="600" letter-spacing="2.4" fill="#22D3EE">03 · FULL-STACK · ARCHIVE · 2026</text>
+      <text class="pr-mono" x="52" y="54" font-size="15" font-weight="600" letter-spacing="2.4" fill="#22D3EE">04 · FULL-STACK · ARCHIVE · 2026</text>
       <text class="pr-disp" x="50" y="122" font-size="58" font-weight="600" letter-spacing="-1.4" fill="#F8FAFC">WebDev Progress Log</text>
       <text class="pr-sans" x="52" y="160" font-size="20" font-weight="500" fill="#F8FAFC">Structured 18-module workspace documenting full-stack engineering growth.</text>
       <text class="pr-sans" x="52" y="192" font-size="16" fill="#A8B6C8">Covers responsive layouts (Spotify Clone), interactive DOM games (Simon Says),</text>

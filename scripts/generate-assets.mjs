@@ -1009,27 +1009,42 @@ function buildCertifications(tName) {
 function buildConnectCard(tName) {
   const C = THEMES[tName];
   const uid = `cn-${tName}`;
-  const channels = [
+  const row1 = [
     ["EMAIL", "shineravnoor.2007@gmail.com", C.cyan],
     ["LINKEDIN", "/in/ravnoor-kaur-rk2007", C.violet],
     ["GITHUB", "github.com/ravnoor-1407", C.green],
-    ["PORTFOLIO", "ravnoor-1407.github.io", C.cyanSoft],
   ];
-  const channelsSvg = channels
+  const row2 = [
+    ["EDITORIAL PORTFOLIO", "ravnoor-1407.github.io/ravnoor-1407", C.cyanSoft],
+    ["VIDEO PORTFOLIO", "student-video-portfolio.vercel.app", C.violet],
+  ];
+  const row1Svg = row1
     .map(
       ([lbl, val, acc], i) => `
-    <g transform="translate(${40 + i * 284} 166)">
-      <rect width="268" height="82" rx="14" fill="${C.panel}" stroke="${acc}" stroke-opacity=".38"/>
-      <rect x="0" y="18" width="3.5" height="46" rx="1.75" fill="${acc}"/>
-      <text class="cn-mono" x="18" y="34" font-size="13" font-weight="600" letter-spacing="1.8" fill="${acc}">${lbl}</text>
-      <text class="cn-sans" x="18" y="62" font-size="${val.length > 25 ? 14 : 15.5}" font-weight="600" fill="${C.ivory}">${esc(val)}</text>
+    <g transform="translate(${40 + i * 380} 162)">
+      <rect width="360" height="78" rx="14" fill="${C.panel}" stroke="${acc}" stroke-opacity=".38"/>
+      <rect x="0" y="16" width="3.5" height="46" rx="1.75" fill="${acc}"/>
+      <text class="cn-mono" x="20" y="33" font-size="13" font-weight="600" letter-spacing="1.8" fill="${acc}">${lbl}</text>
+      <text class="cn-sans" x="20" y="60" font-size="16" font-weight="600" fill="${C.ivory}">${esc(val)}</text>
     </g>`
     )
     .join("");
+  const row2Svg = row2
+    .map(
+      ([lbl, val, acc], i) => `
+    <g transform="translate(${40 + i * 570} 256)">
+      <rect width="550" height="78" rx="14" fill="${C.panel}" stroke="${acc}" stroke-opacity=".46"/>
+      <rect x="0" y="16" width="3.5" height="46" rx="1.75" fill="${acc}"/>
+      <text class="cn-mono" x="20" y="33" font-size="13" font-weight="600" letter-spacing="1.8" fill="${acc}">${lbl}</text>
+      <text class="cn-sans" x="20" y="60" font-size="16.5" font-weight="600" fill="${C.ivory}">${esc(val)}</text>
+    </g>`
+    )
+    .join("");
+  const channelsSvg = row1Svg + row2Svg;
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 284" width="1200" height="284" role="img" aria-labelledby="${uid}-t ${uid}-d">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 368" width="1200" height="368" role="img" aria-labelledby="${uid}-t ${uid}-d">
   <title id="${uid}-t">Connect with ${esc(profile.name)}</title>
-  <desc id="${uid}-d">Open to software engineering and AI/ML internships. Reach out via Email, LinkedIn, GitHub, or Portfolio.</desc>
+  <desc id="${uid}-d">Open to software engineering and AI/ML internships. Reach out via Email, LinkedIn, GitHub, Editorial Portfolio, or Video Portfolio.</desc>
   <defs>
     <linearGradient id="${uid}-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${C.bg0}"/><stop offset="1" stop-color="${C.bg1}"/></linearGradient>
     <radialGradient id="${uid}-glow" cx="50%" cy="0%" r="70%"><stop offset="0" stop-color="${C.violetDeep}" stop-opacity="${C.glowOp}"/><stop offset="1" stop-color="${C.violetDeep}" stop-opacity="0"/></radialGradient>
@@ -1042,9 +1057,9 @@ function buildConnectCard(tName) {
     @keyframes cnp { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
     @media (prefers-reduced-motion: reduce) { .cn-pulse { animation: none; } }
   </style>
-  <rect width="1200" height="284" rx="22" fill="url(#${uid}-bg)"/>
-  <rect width="1200" height="284" rx="22" fill="url(#${uid}-glow)"/>
-  <rect x=".5" y=".5" width="1199" height="283" rx="21.5" fill="none" stroke="${C.cyan}" stroke-opacity="${C.borderOp}"/>
+  <rect width="1200" height="368" rx="22" fill="url(#${uid}-bg)"/>
+  <rect width="1200" height="368" rx="22" fill="url(#${uid}-glow)"/>
+  <rect x=".5" y=".5" width="1199" height="367" rx="21.5" fill="none" stroke="${C.cyan}" stroke-opacity="${C.borderOp}"/>
 
   <g transform="translate(40 34)">
     <rect width="260" height="34" rx="17" fill="${C.panel}" stroke="${C.green}" stroke-opacity=".5"/>
@@ -1118,7 +1133,7 @@ for (const theme of ["dark"]) {
   write("ravnoor-hero-portrait", theme, buildHero(theme)); count++;
   write("title-about", theme, buildTitle(theme, "ta", "01", "ABOUT", "WHO I AM", "Hello, I'm", "Ravnoor.")); count++;
   write("title-recognition", theme, buildTitle(theme, "tr", "02", "RECOGNITION", "EXPERIENCE & HACKATHONS", "Proof, on the", "record.")); count++;
-  write("title-work", theme, buildTitle(theme, "tw", "03", "SELECTED WORK", "ALL 4 PUBLIC REPOS", "Products, not", "assignments.")); count++;
+  write("title-work-v2", theme, buildTitle(theme, "tw", "03", "SELECTED WORK", "ALL 5 PUBLIC REPOS", "Products, not", "assignments.")); count++;
   write("title-toolkit", theme, buildTitle(theme, "tt", "04", "TOOLKIT", "LANGUAGES & STACK", "The tools I", "reach for.")); count++;
   write("title-commits", theme, buildTitle(theme, "tc", "05", "COMMIT LOG", "LIVE ACTIVITY & STATS", "A year of", "building.")); count++;
   write("title-certifications", theme, buildTitle(theme, "tce", "06", "CERTIFICATIONS", `${profile.certifications.length} VERIFIED`, "Credentials,", "earned.")); count++;
@@ -1131,7 +1146,7 @@ for (const theme of ["dark"]) {
   write("tech-constellation-v2", theme, buildTechConstellation(theme)); count++;
   write("github-glance-v4", theme, buildGithubGlance(theme)); count++;
   write("certifications", theme, buildCertifications(theme)); count++;
-  write("connect-card", theme, buildConnectCard(theme)); count++;
+  write("connect-card-v2", theme, buildConnectCard(theme)); count++;
   write("footer-signature-v2", theme, buildFooter(theme)); count++;
 }
 

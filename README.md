@@ -25,7 +25,7 @@
 </a>
 
 <a href="https://ravnoor-1407.github.io/ravnoor-1407/#projects">
-  <img src="assets/title-work.svg" width="100%" alt="03 Selected work — Products, not assignments.">
+  <img src="assets/title-work-v2.svg" width="100%" alt="03 Selected work — Products, not assignments.">
 </a>
 
 <!-- 01: Nyaya Sahayak -->
@@ -36,7 +36,15 @@
   <sub><a href="https://nyaya-sahayak-legal-ai-assistant.vercel.app/"><img src="https://img.shields.io/badge/Live_Demo-nyaya--sahayak.vercel.app-0891B2?style=flat-square&labelColor=0B1020&logoColor=22D3EE&logo=vercel" alt="Nyaya Sahayak live demo"></a> &nbsp; <a href="https://github.com/ravnoor-1407/Nyaya-Sahayak-Legal-AI-Assistant"><img src="https://img.shields.io/badge/Source-Nyaya_Sahayak-4C1D95?style=flat-square&labelColor=0B1020&logoColor=22D3EE&logo=github" alt="Nyaya Sahayak repository"></a></sub>
 </p>
 
-<!-- 02: LeetCode DSA Solutions -->
+<!-- 02: Student Video Portfolio -->
+<a href="https://ravnoor-1407.github.io/ravnoor-1407/#p5-title">
+  <img src="assets/project-video-portfolio.svg" width="100%" alt="Student Video Portfolio: Interactive React + Vite + Tailwind CSS v4 portfolio featuring a looping hero video reel, pastel lavender/indigo theme, Playfair Display headings, scroll-driven expertise curve, 17-PDF 3D flip marquee, and Web3Forms direct-to-Gmail contact.">
+</a>
+<p align="center">
+  <sub><a href="https://student-video-portfolio.vercel.app/"><img src="https://img.shields.io/badge/Live_Demo-student--video--portfolio.vercel.app-0891B2?style=flat-square&labelColor=0B1020&logoColor=22D3EE&logo=vercel" alt="Student Video Portfolio live demo"></a> &nbsp; <a href="https://github.com/ravnoor-1407/Student-Video-Portfolio"><img src="https://img.shields.io/badge/Source-Student_Video_Portfolio-4C1D95?style=flat-square&labelColor=0B1020&logoColor=22D3EE&logo=github" alt="Student Video Portfolio repository"></a></sub>
+</p>
+
+<!-- 03: LeetCode DSA Solutions -->
 <a href="https://ravnoor-1407.github.io/ravnoor-1407/#p2-title">
   <img src="assets/project-leetcode-dsa.svg" width="100%" alt="LeetCode DSA Solutions: 19 curated C++ Data Structures &amp; Algorithms solutions (11 Easy, 7 Medium, 1 Hard) auto-synced via LeetHub.">
 </a>
@@ -44,7 +52,7 @@
   <sub><a href="https://github.com/ravnoor-1407/LeetCode-DSA-Solutions"><img src="https://img.shields.io/badge/Source-LeetCode_DSA_Solutions-4C1D95?style=flat-square&labelColor=0B1020&logoColor=22D3EE&logo=github" alt="LeetCode DSA Solutions repository"></a></sub>
 </p>
 
-<!-- 03: WebDev Progress Log -->
+<!-- 04: WebDev Progress Log -->
 <a href="https://ravnoor-1407.github.io/ravnoor-1407/#p3-title">
   <img src="assets/project-webdev-progress.svg" width="100%" alt="WebDev Progress Log: Chronological 18-module full-stack workspace covering HTML, CSS, Spotify Clone, Simon Says, Node.js, Express, EJS, REST APIs, and SQL.">
 </a>
@@ -52,7 +60,7 @@
   <sub><a href="https://github.com/ravnoor-1407/WebDev-Progress-Log"><img src="https://img.shields.io/badge/Source-WebDev_Progress_Log-4C1D95?style=flat-square&labelColor=0B1020&logoColor=22D3EE&logo=github" alt="WebDev Progress Log repository"></a></sub>
 </p>
 
-<!-- 04: CodeCaffeine -->
+<!-- 05: CodeCaffeine -->
 <a href="https://ravnoor-1407.github.io/ravnoor-1407/#p4-title">
   <img src="assets/project-codecaffeine.svg" width="100%" alt="CodeCaffeine: Terminal-based cafe management system built with Python featuring nested dictionaries, menu search, validation, and automated billing.">
 </a>
@@ -91,14 +99,14 @@
   <img src="assets/title-connect.svg" width="100%" alt="07 Connect — Let's build something impactful.">
 </a>
 <a href="https://ravnoor-1407.github.io/ravnoor-1407/#contact">
-  <img src="assets/connect-card.svg" width="100%" alt="Connect with Ravnoor Kaur: Open to software engineering and AI/ML internships via Email, LinkedIn, GitHub, and Portfolio.">
+  <img src="assets/connect-card-v2.svg" width="100%" alt="Connect with Ravnoor Kaur: Open to software engineering and AI/ML internships via Email, LinkedIn, GitHub, Editorial Portfolio, and Video Portfolio (student-video-portfolio.vercel.app).">
 </a>
 <p align="center">
   <a href="mailto:shineravnoor.2007@gmail.com"><img src="https://img.shields.io/badge/Email-Contact_Me-8B5CF6?style=flat-square&labelColor=0B1020&logoColor=22D3EE&logo=gmail" alt="Send an email to Ravnoor Kaur"></a>
   <a href="https://www.linkedin.com/in/ravnoor-kaur-rk2007/"><img src="https://img.shields.io/badge/LinkedIn-Connect-8B5CF6?style=flat-square&labelColor=0B1020&logoColor=22D3EE&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iIzIyRDNFRSIgZD0iTTIwLjQ1IDIwLjQ1aC0zLjU2di01LjU3YzAtMS4zMy0uMDItMy4wNC0xLjg1LTMuMDQtMS44NiAwLTIuMTQgMS40NS0yLjE0IDIuOTR2NS42N0g5LjM1VjloMy40MXYxLjU2aC4wNWMuNDgtLjkgMS42NC0xLjg1IDMuMzctMS44NSAzLjYgMCA0LjI3IDIuMzcgNC4yNyA1LjQ2djYuMjhaTTUuMzQgNy40M2EyLjA2IDIuMDYgMCAxIDEgMC00LjEzIDIuMDYgMi4wNiAwIDAgMSAwIDQuMTNaTTcuMTIgMjAuNDVIMy41NlY5aDMuNTZ2MTEuNDVaTTIyLjIyIDBIMS43N0MuNzkgMCAwIC43NyAwIDEuNzN2MjAuNTRDMCAyMy4yMy43OSAyNCAxLjc3IDI0aDIwLjQ1Yy45OCAwIDEuNzgtLjc3IDEuNzgtMS43M1YxLjczQzI0IC43NyAyMy4yIDAgMjIuMjIgMFoiLz48L3N2Zz4=" alt="LinkedIn profile"></a>
   <a href="https://github.com/ravnoor-1407"><img src="https://img.shields.io/badge/GitHub-ravnoor--1407-8B5CF6?style=flat-square&labelColor=0B1020&logoColor=22D3EE&logo=github" alt="GitHub profile"></a>
   <a href="https://ravnoor-1407.github.io/ravnoor-1407/"><img src="https://img.shields.io/badge/Portfolio-Visit_Site-8B5CF6?style=flat-square&labelColor=0B1020&logoColor=22D3EE&logo=githubpages" alt="Portfolio website"></a>
-  <a href="https://student-video-portfolio.vercel.app/"><img src="https://img.shields.io/badge/Video_Portfolio-Vercel-0891B2?style=flat-square&labelColor=0B1020&logoColor=22D3EE&logo=vercel" alt="Video portfolio website"></a>
+  <a href="https://student-video-portfolio.vercel.app/"><img src="https://img.shields.io/badge/Video_Portfolio-student--video--portfolio.vercel.app-0891B2?style=flat-square&labelColor=0B1020&logoColor=22D3EE&logo=vercel" alt="Video portfolio website"></a>
   <a href="https://ravnoor-1407.github.io/ravnoor-1407/resume.html"><img src="https://img.shields.io/badge/Resume-View_PDF-8B5CF6?style=flat-square&labelColor=0B1020&logoColor=22D3EE&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjJEM0VFIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTE0IDJINmEyIDIgMCAwIDAtMiAydjE2YTIgMiAwIDAgMCAyIDJoMTJhMiAyIDAgMCAwIDItMlY4eiIvPjxwb2x5bGluZSBwb2ludHM9IjE0IDIgMTQgOCAyMCA4Ii8+PGxpbmUgeDE9IjE2IiB5MT0iMTMiIHgyPSI4IiB5Mj0iMTMiLz48bGluZSB4MT0iMTYiIHkxPSIxNyIgeDI9IjgiIHkyPSIxNyIvPjxwb2x5bGluZSBwb2ludHM9IjEwIDkgOSA5IDggOSIvPjwvc3ZnPg==" alt="Online resume"></a>
 </p>
 

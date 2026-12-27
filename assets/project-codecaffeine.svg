@@ -28,7 +28,7 @@
     <rect x="740" width="460" height="440" fill="url(#p4-dark-grid)"/>
     <rect width="1200" height="440" fill="url(#p4-dark-glow)"/>
     <g class="pr-in pr-d1">
-      <text class="pr-mono" x="52" y="54" font-size="15" font-weight="600" letter-spacing="2.4" fill="#22D3EE">04 · PYTHON · CLI APPLICATION · 2026</text>
+      <text class="pr-mono" x="52" y="54" font-size="15" font-weight="600" letter-spacing="2.4" fill="#22D3EE">05 · PYTHON · CLI APPLICATION · 2026</text>
       <text class="pr-disp" x="50" y="122" font-size="58" font-weight="600" letter-spacing="-1.4" fill="#F8FAFC">CodeCaffeine</text>
       <text class="pr-sans" x="52" y="160" font-size="20" font-weight="500" fill="#F8FAFC">Terminal-based cafe management system with automated order &amp; billing flow.</text>
       <text class="pr-sans" x="52" y="192" font-size="16" fill="#A8B6C8">Uses nested dictionaries for hierarchical menus, loops for quick item lookup,</text>

@@ -14,8 +14,8 @@ import fs from "node:fs";
 import path from "node:path";
 
 const INPUT = process.env.INPUT_PATH || "site/data/contributions.json";
-const OUT_DARK = process.env.OUTPUT_PATH || "assets/contribution-snake-purple.svg";
-const OUT_LIGHT = process.env.OUTPUT_LIGHT_PATH || "assets/contribution-snake-purple-light.svg";
+const OUT_DARK = process.env.OUTPUT_PATH || "assets/contribution-snake-purple-v2.svg";
+const OUT_LIGHT = process.env.OUTPUT_LIGHT_PATH || "assets/contribution-snake-purple-v2-light.svg";
 
 const W = 1200;
 const H = 446;
@@ -186,8 +186,10 @@ function renderTheme(mode) {
       const lvl = Math.min(4, Math.max(0, d.level || 0));
       const glow = lvl === 4 ? ` filter="url(#${uid}-glow)"` : "";
       const color = P.levels[lvl];
+      const tEat = routeTimes[routeIndex(i)] / loop;
+      const tRegrow = Math.min(0.999, tEat + 0.08);
       const eat = (d.count || 0) > 0
-        ? `<animate attributeName="fill" values="${color};${P.levels[0]}" keyTimes="0;${(routeTimes[routeIndex(i)] / loop).toFixed(4)}" calcMode="discrete" dur="${loop.toFixed(2)}s" begin="${SNAKE_BEGIN}s" repeatCount="indefinite"/>`
+        ? `<animate attributeName="fill" values="${color};${P.levels[0]};${color}" keyTimes="0;${tEat.toFixed(4)};${tRegrow.toFixed(4)}" calcMode="discrete" dur="${loop.toFixed(2)}s" begin="${SNAKE_BEGIN}s" repeatCount="indefinite"/>`
         : "";
       return `<rect class="hm-c" style="animation-delay:${delay}s" x="${x}" y="${y}" width="${CELL}" height="${CELL}" rx="3.5" fill="${color}"${glow}><title>${dayLabel(d)}</title>${eat}</rect>`;
     })

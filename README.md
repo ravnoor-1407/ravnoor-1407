@@ -53,7 +53,12 @@
 <img src="assets/tech-constellation-v2.svg" width="100%" alt="Tech stack across languages, AI/ML/RAG, frontend, backend, databases &amp; cloud, and CS fundamentals.">
 
 <img src="assets/title-commits.svg" width="100%" alt="05 Commit log — A year of building.">
-<img src="assets/contribution-snake-purple.svg" width="100%" alt="Purple contribution heatmap with dark green dots and animated green snake for @ravnoor-1407.">
+<a href="https://ravnoor-1407.github.io/ravnoor-1407/#activity">
+  <img src="assets/contribution-snake-purple-v2.svg" width="100%" alt="Purple contribution heatmap with dark green dots and animated green snake for @ravnoor-1407. Click for interactive per-day hover tooltips.">
+</a>
+<p align="center">
+  <sub>Want per-day hover tooltips &amp; range toggles? <a href="https://ravnoor-1407.github.io/ravnoor-1407/#activity">Open the interactive heatmap ↗</a></sub>
+</p>
 <a href="https://github.com/ravnoor-1407/Nyaya-Sahayak-Legal-AI-Assistant">
   <img src="assets/github-glance-v4.svg" width="100%" alt="Currently building Nyaya Sahayak: RAG based Legal AI Assistant — 139 commits, recent live commits, and exact codebase language breakdown.">
 </a>

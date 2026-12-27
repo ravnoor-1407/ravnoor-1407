@@ -585,6 +585,43 @@ function projectRightVisual(slug, C, uid) {
       </g>
     </g>`;
   }
+  if (slug === "video-portfolio") {
+    return `<g transform="translate(812 96)">
+      <defs>
+        <linearGradient id="${uid}-vpbg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#1e1b4b"/>
+          <stop offset="0.55" stop-color="#4c1d95"/>
+          <stop offset="1" stop-color="#0e7490"/>
+        </linearGradient>
+      </defs>
+      <rect width="346" height="252" rx="16" fill="${C.panel}" stroke="${C.violet}" stroke-opacity=".5" stroke-width="1.3"/>
+      <path d="M0 16 a16 16 0 0 1 16 -16 H330 a16 16 0 0 1 16 16 V36 H0 Z" fill="${C.panelSoft}"/>
+      <circle cx="20" cy="18" r="4.5" fill="${C.hard}" fill-opacity=".85"/>
+      <circle cx="36" cy="18" r="4.5" fill="${C.med}" fill-opacity=".85"/>
+      <circle cx="52" cy="18" r="4.5" fill="${C.easy}" fill-opacity=".85"/>
+      <text class="pr-mono" x="182" y="22" text-anchor="middle" font-size="11.5" font-weight="600" fill="${C.muted}">student-video-portfolio.vercel.app</text>
+      <rect x="18" y="48" width="310" height="128" rx="10" fill="url(#${uid}-vpbg)" stroke="${C.cyan}" stroke-opacity=".3"/>
+      <text class="pr-disp" x="34" y="88" font-size="19" font-weight="600" fill="${C.ivory}">Ravnoor<tspan fill="${C.cyan}">.</tspan></text>
+      <rect x="34" y="102" width="110" height="6" rx="3" fill="${C.ivory}" fill-opacity=".6"/>
+      <rect x="34" y="116" width="84" height="5" rx="2.5" fill="${C.cyanSoft}" fill-opacity=".55"/>
+      <rect x="34" y="136" width="58" height="18" rx="9" fill="${C.ivory}"/>
+      <circle cx="248" cy="112" r="28" fill="#09061a" fill-opacity=".65" stroke="${C.cyan}" stroke-width="1.8" filter="url(#${uid}-glowf)"/>
+      <polygon points="241,99 241,125 264,112" fill="${C.cyan}"/>
+      <circle class="pr-motion" cx="248" cy="112" r="32" fill="none" stroke="${C.cyan}" stroke-opacity=".5" stroke-width="1.2">
+        <animate attributeName="r" values="28;38;28" dur="3.2s" repeatCount="indefinite"/>
+        <animate attributeName="stroke-opacity" values=".65;0;.65" dur="3.2s" repeatCount="indefinite"/>
+      </circle>
+      <g transform="translate(18 188)">
+        <rect x="0" y="0" width="96" height="30" rx="7" fill="${C.panelSoft}" stroke="${C.violet}" stroke-opacity=".4"/>
+        <rect x="107" y="0" width="96" height="30" rx="7" fill="${C.panelSoft}" stroke="${C.cyan}" stroke-opacity=".4"/>
+        <rect x="214" y="0" width="96" height="30" rx="7" fill="${C.panelSoft}" stroke="${C.violet}" stroke-opacity=".4"/>
+        <text class="pr-mono" x="48" y="19" text-anchor="middle" font-size="9.5" fill="${C.ivory}">HERO REEL</text>
+        <text class="pr-mono" x="155" y="19" text-anchor="middle" font-size="9.5" fill="${C.cyanSoft}">17 PDF FLIP</text>
+        <text class="pr-mono" x="262" y="19" text-anchor="middle" font-size="9.5" fill="${C.ivory}">WEB3FORMS</text>
+      </g>
+      <text class="pr-mono" x="173" y="238" text-anchor="middle" font-size="11.5" font-weight="600" letter-spacing="1.4" fill="${C.muted}">LIVE · VERCEL REEL</text>
+    </g>`;
+  }
   if (slug === "webdev-progress") {
     return `<g transform="translate(812 96)">
       <rect width="346" height="252" rx="16" fill="${C.panel}" stroke="${C.violet}" stroke-opacity=".45" stroke-width="1.3"/>
@@ -1141,7 +1178,8 @@ for (const theme of ["dark"]) {
   write("about-intro", theme, buildAbout(theme)); count++;
   write("achievement-motif-v2", theme, buildAchievements(theme)); count++;
   for (const p of profile.projects) {
-    write(`project-${p.slug}`, theme, buildProjectCard(p, theme)); count++;
+    const outName = p.slug === "video-portfolio" ? "project-video-portfolio-v2" : `project-${p.slug}`;
+    write(outName, theme, buildProjectCard(p, theme)); count++;
   }
   write("tech-constellation-v2", theme, buildTechConstellation(theme)); count++;
   write("github-glance-v4", theme, buildGithubGlance(theme)); count++;

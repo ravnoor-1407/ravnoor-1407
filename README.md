@@ -38,7 +38,7 @@
 
 <!-- 02: Student Video Portfolio -->
 <a href="https://ravnoor-1407.github.io/ravnoor-1407/#p5-title">
-  <img src="assets/project-video-portfolio.svg" width="100%" alt="Student Video Portfolio: Interactive React + Vite + Tailwind CSS v4 portfolio featuring a looping hero video reel, pastel lavender/indigo theme, Playfair Display headings, scroll-driven expertise curve, 17-PDF 3D flip marquee, and Web3Forms direct-to-Gmail contact.">
+  <img src="assets/project-video-portfolio-v2.svg" width="100%" alt="Student Video Portfolio: Interactive React + Vite + Tailwind CSS v4 portfolio featuring a looping hero video reel, pastel lavender/indigo theme, Playfair Display headings, scroll-driven expertise curve, 17-PDF 3D flip marquee, and Web3Forms direct-to-Gmail contact.">
 </a>
 <p align="center">
   <sub><a href="https://student-video-portfolio.vercel.app/"><img src="https://img.shields.io/badge/Live_Demo-student--video--portfolio.vercel.app-0891B2?style=flat-square&labelColor=0B1020&logoColor=22D3EE&logo=vercel" alt="Student Video Portfolio live demo"></a> &nbsp; <a href="https://github.com/ravnoor-1407/Student-Video-Portfolio"><img src="https://img.shields.io/badge/Source-Student_Video_Portfolio-4C1D95?style=flat-square&labelColor=0B1020&logoColor=22D3EE&logo=github" alt="Student Video Portfolio repository"></a></sub>

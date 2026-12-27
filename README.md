@@ -94,9 +94,12 @@
 <a href="https://ravnoor-1407.github.io/ravnoor-1407/#experience">
   <img src="assets/title-certifications.svg" width="100%" alt="06 Certifications — Credentials, earned.">
 </a>
-<a href="https://ravnoor-1407.github.io/ravnoor-1407/#experience">
-  <img src="assets/certifications-v2.svg" width="100%" alt="15 verified credentials (17 PDF proofs) across IBM, Cisco, The Times Foundation, Government Senior Secondary School Jagatpur Jattan, Uplyx Solutions, Infosys Springboard, Coursera, Code-A-Haunt 3.0, NeoColab, and Tech Veda.">
+<a href="https://drive.google.com/drive/folders/1qG2SCD3AvDuX7XmUgUDwslBRvFc4QdJK?usp=sharing">
+  <img src="assets/certifications-v3.svg" width="100%" alt="All 17 verified PDF certificates across IBM, Uplyx Solutions, The Times Foundation, Government Senior Secondary School Jagatpur Jattan, CodingBlocks LPU, Infosys Springboard, Cisco Networking Academy, Coursera, NeoColab, and Tech Veda.">
 </a>
+<p align="center">
+  <a href="https://drive.google.com/drive/folders/1qG2SCD3AvDuX7XmUgUDwslBRvFc4QdJK?usp=sharing"><img src="https://img.shields.io/badge/Verified_Proofs-Open_All_17_PDFs_on_Google_Drive-8B5CF6?style=flat-square&labelColor=0B1020&logoColor=22D3EE&logo=googledrive" alt="Open all 17 verified PDF certificates on Google Drive"></a>
+</p>
 
 <a href="https://ravnoor-1407.github.io/ravnoor-1407/#contact">
   <img src="assets/title-connect.svg" width="100%" alt="07 Connect — Let's build something impactful.">

@@ -180,20 +180,22 @@
     }
   ],
   "certifications": [
-    { "name": "Artificial Intelligence Fundamentals", "issuer": "IBM", "date": "Sep 2026" },
-    { "name": "Generative AI in Action", "issuer": "IBM", "date": "Sep 2026" },
-    { "name": "Make Agentic AI Work for You", "issuer": "IBM", "date": "Sep 2026" },
-    { "name": "Python for Data Science", "issuer": "IBM", "date": "2026" },
-    { "name": "C++ Essentials 1", "issuer": "Cisco Networking Academy", "date": "Feb 2026" },
-    { "name": "Python Essentials 1", "issuer": "Cisco Networking Academy", "date": "Jan 2026" },
-    { "name": "Community Development Project Intern", "issuer": "The Times Foundation", "date": "Jul 2026" },
-    { "name": "CDP Appreciation Certificate", "issuer": "Government Senior Secondary School, Jagatpur Jattan", "date": "2026" },
-    { "name": "AI / ML Internship Certificate", "issuer": "Uplyx Solutions", "date": "Jun 2026" },
-    { "name": "Industrial Program Training in Machine Learning", "issuer": "Uplyx Solutions", "date": "Jun 2026" },
-    { "name": "Introduction to Artificial Intelligence", "issuer": "Infosys Springboard", "date": "Mar 2026" },
-    { "name": "Python for Data Science, AI & Development", "issuer": "Coursera", "date": "Jan 2026" },
-    { "name": "Code-A-Haunt 3.0 — Participation", "issuer": "CodingBlocks LPU", "date": "Mar 2026" },
-    { "name": "NeoColab Certificate", "issuer": "NeoColab", "date": "2026" },
-    { "name": "Effective Time Management", "issuer": "Tech Veda", "date": "Oct 2025" }
+    { "id": "01", "category": "AI · IBM", "name": "Artificial Intelligence Fundamentals", "issuer": "IBM", "date": "Sep 2026", "pdfUrl": "https://drive.google.com/file/d/1VrORM-iCwhU4ZWaEbF6aESBQ-8B8Y7bV/view" },
+    { "id": "02", "category": "GEN AI · IBM", "name": "Generative AI in Action", "issuer": "IBM", "date": "Sep 2026", "pdfUrl": "https://drive.google.com/file/d/1iBJtC7mqYmIU1tKQlfIw6esfLK8dOe85/view" },
+    { "id": "03", "category": "AGENTIC AI · IBM", "name": "Make Agentic AI Work for You", "issuer": "IBM", "date": "Sep 2026", "pdfUrl": "https://drive.google.com/file/d/1J8X789SWl6ZVO_GLbzsh5rGzA0JsoeqM/view" },
+    { "id": "04", "category": "DATA SCIENCE · IBM", "name": "Python for Data Science", "issuer": "IBM", "date": "2026", "pdfUrl": "https://drive.google.com/file/d/1ogsdFsf-q6BjJ_kO68K3lDZVJxTiXz-2/view" },
+    { "id": "05", "category": "INTERNSHIP · ML", "name": "AI / ML Internship Certificate", "issuer": "Uplyx Solutions", "date": "Jun 2026", "pdfUrl": "https://drive.google.com/file/d/1U12Pl5kJQiRmeKFYcP81cocZljwUxCKO/view" },
+    { "id": "06", "category": "TRAINING · ML", "name": "Industrial Training in Machine Learning", "issuer": "Uplyx Solutions", "date": "Jun 2026", "pdfUrl": "https://drive.google.com/file/d/1MlGnvtrnAwToLh8NeCAzFoakgiu7Hj1d/view" },
+    { "id": "07", "category": "INTERNSHIP · CDP", "name": "Community Development Project Intern", "issuer": "The Times Foundation", "date": "Jul 2026", "pdfUrl": "https://drive.google.com/file/d/1EMe9KdYVG20m3_5G-McAuxgYWGOjdnYX/view" },
+    { "id": "08", "category": "CDP · SCHOOL", "name": "CDP Appreciation Certificate", "issuer": "Government Senior Secondary School, Jagatpur Jattan", "date": "2026", "pdfUrl": "https://drive.google.com/file/d/10WbNrTOZK25Kqf1jMRLJCZmap3WTrNIq/view" },
+    { "id": "09", "category": "HACKATHON · NATIONAL", "name": "Code-A-Haunt 3.0 Participation", "issuer": "CodingBlocks LPU", "date": "Mar 2026", "pdfUrl": "https://drive.google.com/file/d/1TM2eYui0qwjSXseAdKbX_wtyQsGm0Ina/view" },
+    { "id": "10", "category": "AI · SPRINGBOARD", "name": "Introduction to Artificial Intelligence", "issuer": "Infosys Springboard", "date": "Mar 2026", "pdfUrl": "https://drive.google.com/file/d/19_7DCqZXV620N_Y8yszH1MltwGRTmFJU/view" },
+    { "id": "11", "category": "C++ · CISCO", "name": "C++ Essentials 1", "issuer": "Cisco Networking Academy", "date": "Feb 2026", "pdfUrl": "https://drive.google.com/file/d/10Ox9QFQYZZ1KoLH7g6eKQvLMxOUD9GxN/view" },
+    { "id": "12", "category": "C++ · ACHIEVEMENT", "name": "Statement of Achievement — C++ Essentials", "issuer": "Cisco Networking Academy", "date": "Feb 2026", "pdfUrl": "https://drive.google.com/file/d/1pjygDyf4S-N_V1u-r6hevggQoT9QLKCy/view" },
+    { "id": "13", "category": "PYTHON · CISCO", "name": "Python Essentials 1", "issuer": "Cisco Networking Academy", "date": "Jan 2026", "pdfUrl": "https://drive.google.com/file/d/1LMMV50M58z7t4hjwATX2ty1m_5DB6E5y/view" },
+    { "id": "14", "category": "PYTHON · ACHIEVEMENT", "name": "Statement of Achievement — Python Essentials", "issuer": "Cisco Networking Academy", "date": "Jan 2026", "pdfUrl": "https://drive.google.com/file/d/1mQGk9AWHFmVrzsOAIM61LdZga9a9b5ic/view" },
+    { "id": "15", "category": "PYTHON · COURSERA", "name": "Python for Data Science, AI & Development", "issuer": "Coursera", "date": "Jan 2026", "pdfUrl": "https://drive.google.com/file/d/1BCbZba4ILDjn4PJwOUy44PTZOT3zELbi/view" },
+    { "id": "16", "category": "CODING · LAB", "name": "NeoColab Certificate", "issuer": "NeoColab", "date": "2026", "pdfUrl": "https://drive.google.com/file/d/1l_GVzdXlVGqVg4FzD50AcZJd9dG2RF9K/view" },
+    { "id": "17", "category": "PRODUCTIVITY", "name": "Effective Time Management", "issuer": "Tech Veda", "date": "Oct 2025", "pdfUrl": "https://drive.google.com/file/d/15ldRdIxZIqL9HXDe-YIzk1U2RTkSAE64/view" }
   ]
 }

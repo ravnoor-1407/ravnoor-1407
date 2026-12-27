@@ -150,7 +150,7 @@
     <!-- Bold readable subtitle and metadata -->
     <text class="hr-sans hr-rise d5" x="64" y="394" font-size="22" font-weight="600" fill="#F8FAFC">Aspiring Software Developer <tspan fill="#64748B">·</tspan> B.Tech CSE (AI &amp; ML), LPU</text>
     <text class="hr-sans hr-rise d6" x="64" y="428" font-size="17.5" fill="#A8B6C8">Building grounded AI assistants and clean, fast full-stack web applications.</text>
-    <text class="hr-mono hr-rise d6" x="64" y="464" font-size="14.5" font-weight="600" letter-spacing="1.2" fill="#67E8F9">8.44 CGPA <tspan fill="#64748B">·</tspan> 2 INTERNSHIPS <tspan fill="#64748B">·</tspan> 15 CERTS <tspan fill="#64748B">·</tspan> PUNJAB, INDIA</text>
+    <text class="hr-mono hr-rise d6" x="64" y="464" font-size="14.5" font-weight="600" letter-spacing="1.2" fill="#67E8F9">8.44 CGPA <tspan fill="#64748B">·</tspan> 2 INTERNSHIPS <tspan fill="#64748B">·</tspan> 17 CERTS <tspan fill="#64748B">·</tspan> PUNJAB, INDIA</text>
   </g>
 
   <rect x=".5" y=".5" width="1199" height="499" rx="21.5" fill="none" stroke="#22D3EE" stroke-opacity=".24"/>

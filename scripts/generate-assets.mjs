@@ -983,61 +983,112 @@ function buildGithubGlance(tName) {
 }
 
 /* ---------------------------------------------------------- CERTIFICATIONS */
+function wrapTextLines(str, maxChars = 30, maxLines = 2) {
+  const words = String(str || "").split(/\s+/).filter(Boolean);
+  const lines = [];
+  let cur = "";
+  for (const w of words) {
+    if (!cur) {
+      cur = w;
+    } else if ((cur + " " + w).length <= maxChars) {
+      cur += " " + w;
+    } else {
+      lines.push(cur);
+      cur = w;
+      if (lines.length === maxLines - 1) break;
+    }
+  }
+  const usedWords = lines.join(" ").split(/\s+/).filter(Boolean).length;
+  const remaining = words.slice(usedWords).join(" ");
+  if (remaining) {
+    lines.push(remaining.length > maxChars ? remaining.slice(0, maxChars - 1).trimEnd() + "…" : remaining);
+  } else if (cur && lines.length < maxLines) {
+    lines.push(cur);
+  }
+  return lines.slice(0, maxLines);
+}
+
 function buildCertifications(tName) {
   const C = THEMES[tName];
   const uid = `ce-${tName}`;
-  const tiles = [
-    { issuer: "IBM · 4 CERTS", count: 4, lines: ["AI Fundamentals · Gen AI", "Make Agentic AI Work", "Python for Data Science"] },
-    { issuer: "CISCO · 2026", count: 2, lines: ["C++ Essentials 1 (+ SoA)", "Python Essentials 1 (+ SoA)"] },
-    { issuer: "TIMES & CDP · 2026", count: 2, lines: ["Times Foundation CDP", "GSSS Jagatpur Jattan"] },
-    { issuer: "UPLYX · JUN 2026", count: 2, lines: ["AI / ML Internship", "Industrial ML Training"] },
-    { issuer: "INFOSYS · MAR 2026", count: 1, lines: ["Introduction to", "Artificial Intelligence"] },
-    { issuer: "COURSERA · JAN 2026", count: 1, lines: ["Python for Data Science,", "AI & Development"] },
-    { issuer: "HACKATHON · MAR 2026", count: 1, lines: ["Code-A-Haunt 3.0", "CodingBlocks LPU"] },
-    { issuer: "OTHER · 2 CERTS", count: 2, lines: ["NeoColab Certificate", "Effective Time Mgmt"] },
-  ];
+  const certs = profile.certifications || [];
+  const cols = 3;
+  const cardW = 366;
+  const cardH = 122;
+  const gapX = 20;
+  const gapY = 18;
+  const padX = 31;
+  const padY = 30;
+  const totalSlots = certs.length + 1; // +1 summary card for Google Drive proofs
+  const rows = Math.ceil(totalSlots / cols);
+  const svgH = padY * 2 + rows * cardH + (rows - 1) * gapY;
 
-  const tilesSvg = tiles
-    .map((t, i) => {
-      const x = 32 + (i % 4) * 288;
-      const y = 34 + Math.floor(i / 4) * 212;
-      const dots = Array.from({ length: t.count }, (_, d) => `<circle cx="${246 - d * 12}" cy="34" r="4" fill="${C.cyan}"/>`).join("");
-      const textLines = t.lines
-        .map((ln, li) => `<text class="ce-sans" x="22" y="${96 + li * 28}" font-size="${ln.length > 26 ? 14.5 : 16}" font-weight="${li === 0 ? 600 : 400}" fill="${li === t.lines.length - 1 && t.lines.length > 1 ? C.cyanSoft : C.ivory}">${esc(ln)}</text>`)
+  const tilesSvg = certs
+    .map((cert, i) => {
+      const col = i % cols;
+      const row = Math.floor(i / cols);
+      const x = padX + col * (cardW + gapX);
+      const y = padY + row * (cardH + gapY);
+      const num = cert.id || String(i + 1).padStart(2, "0");
+      const cat = cert.category || cert.issuer.toUpperCase();
+      const titleLines = wrapTextLines(cert.name, 33, 2);
+      const issuerShort =
+        cert.issuer.length > 34
+          ? cert.issuer
+              .replace("Government Senior Secondary School, ", "GSSS ")
+          : cert.issuer;
+      const titleSvg = titleLines
+        .map(
+          (ln, li) =>
+            `<text class="ce-sans" x="20" y="${56 + li * 21}" font-size="15" font-weight="600" fill="${C.ivory}">${esc(ln)}</text>`
+        )
         .join("");
+
       return `
-  <g class="ce-tile" style="animation-delay:${(0.14 + i * 0.08).toFixed(2)}s"><g transform="translate(${x} ${y})">
-    <rect width="272" height="190" rx="16" fill="${C.panel}" stroke="${C.cyan}" stroke-opacity=".28"/>
-    <rect width="272" height="190" rx="16" fill="none" stroke="url(#${uid}-edge)" stroke-width="1.3" class="ce-edge" style="animation-delay:${(1.6 + i * 0.35).toFixed(2)}s"/>
-    <text class="ce-mono" x="22" y="39" font-size="13" font-weight="600" letter-spacing="1.4" fill="${C.violet}">${esc(t.issuer)}</text>
-    ${dots}
-    <line x1="22" y1="58" x2="250" y2="58" stroke="${C.cyan}" stroke-opacity=".22"/>
-    ${textLines}
+  <g class="ce-tile" style="animation-delay:${(0.06 + i * 0.035).toFixed(2)}s"><g transform="translate(${x} ${y})">
+    <rect width="${cardW}" height="${cardH}" rx="14" fill="${C.panel}" stroke="${C.cyan}" stroke-opacity=".26"/>
+    <rect x="0" y="0" width="3.5" height="${cardH}" rx="2" fill="${i % 2 === 0 ? C.violet : C.cyan}"/>
+    <text class="ce-mono" x="20" y="28" font-size="11.5" font-weight="700" letter-spacing="1.2" fill="${C.cyan}">${esc(num)} · ${esc(cat)}</text>
+    <text class="ce-mono" x="${cardW - 16}" y="28" text-anchor="end" font-size="11" fill="${C.muted}">${esc(cert.date)}</text>
+    <line x1="20" y1="36" x2="${cardW - 16}" y2="36" stroke="${C.cyan}" stroke-opacity=".16"/>
+    ${titleSvg}
+    <text class="ce-mono" x="20" y="${cardH - 16}" font-size="11.5" fill="${C.cyanSoft}">${esc(issuerShort)}</text>
   </g></g>`;
     })
     .join("");
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" width="1200" height="470" role="img" aria-labelledby="${uid}-t ${uid}-d">
-  <title id="${uid}-t">Certifications &amp; Academics</title>
-  <desc id="${uid}-d">${profile.certifications.length} verified credentials and academic summary.</desc>
+  // Final slot: verified proofs summary tile
+  const sumCol = certs.length % cols;
+  const sumRow = Math.floor(certs.length / cols);
+  const sumX = padX + sumCol * (cardW + gapX);
+  const sumY = padY + sumRow * (cardH + gapY);
+  const summaryTile = `
+  <g class="ce-tile" style="animation-delay:${(0.06 + certs.length * 0.035).toFixed(2)}s"><g transform="translate(${sumX} ${sumY})">
+    <rect width="${cardW}" height="${cardH}" rx="14" fill="${C.violetDeep}" fill-opacity=".38" stroke="${C.cyan}" stroke-opacity=".55" stroke-dasharray="6 4"/>
+    <text class="ce-mono" x="22" y="34" font-size="12" font-weight="700" letter-spacing="1.4" fill="${C.cyan}">ALL VERIFIED PROOFS</text>
+    <text class="ce-sans" x="22" y="68" font-size="22" font-weight="700" fill="${C.ivory}">${certs.length} PDF Certificates ↗</text>
+    <text class="ce-mono" x="22" y="98" font-size="11.5" fill="${C.cyanSoft}">Click below to open Google Drive</text>
+  </g></g>`;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 ${svgH}" width="1200" height="${svgH}" role="img" aria-labelledby="${uid}-t ${uid}-d">
+  <title id="${uid}-t">All ${certs.length} Verified Certifications</title>
+  <desc id="${uid}-d">${certs.length} verified PDF credentials across IBM, Uplyx Solutions, The Times Foundation, Government Senior Secondary School Jagatpur Jattan, CodingBlocks LPU, Infosys Springboard, Cisco Networking Academy, Coursera, NeoColab, and Tech Veda.</desc>
   <defs>
     <linearGradient id="${uid}-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.bg0}"/><stop offset="1" stop-color="${C.bg1}"/></linearGradient>
     <radialGradient id="${uid}-glow" cx="15%" cy="100%" r="70%"><stop offset="0" stop-color="${C.violetDeep}" stop-opacity=".5"/><stop offset="1" stop-color="${C.violetDeep}" stop-opacity="0"/></radialGradient>
-    <linearGradient id="${uid}-edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${C.ivory}"/><stop offset=".5" stop-color="${C.cyan}"/><stop offset="1" stop-color="${C.violet}" stop-opacity="0"/></linearGradient>
   </defs>
   <style>
     .ce-mono { font-family: ${MONO}; }
     .ce-sans { font-family: ${SANS}; }
-    .ce-tile { animation: ce-in .95s cubic-bezier(.34,1.3,.64,1) both; }
-    .ce-edge { stroke-dasharray: 920; stroke-dashoffset: 920; animation: ce-edge 6s cubic-bezier(.65,0,.35,1) infinite; }
-    @keyframes ce-in { from { opacity: 0; transform: translateY(16px) scale(.97); } to { opacity: 1; transform: none; } }
-    @keyframes ce-edge { 0% { stroke-dashoffset: 920; opacity: 1; } 40% { stroke-dashoffset: 0; opacity: 1; } 60%, 100% { stroke-dashoffset: 0; opacity: 0; } }
-    @media (prefers-reduced-motion: reduce) { .ce-tile { animation: none; } .ce-edge { display: none; } }
+    .ce-tile { animation: ce-in .75s cubic-bezier(.34,1.3,.64,1) both; }
+    @keyframes ce-in { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .ce-tile { animation: none; } }
   </style>
-  <rect width="1200" height="470" rx="22" fill="url(#${uid}-bg)"/>
-  <rect width="1200" height="470" rx="22" fill="url(#${uid}-glow)"/>
-  <rect x=".5" y=".5" width="1199" height="469" rx="21.5" fill="none" stroke="${C.cyan}" stroke-opacity="${C.borderOp}"/>
+  <rect width="1200" height="${svgH}" rx="22" fill="url(#${uid}-bg)"/>
+  <rect width="1200" height="${svgH}" rx="22" fill="url(#${uid}-glow)"/>
+  <rect x=".5" y=".5" width="1199" height="${svgH - 1}" rx="21.5" fill="none" stroke="${C.cyan}" stroke-opacity="${C.borderOp}"/>
   ${tilesSvg}
+  ${summaryTile}
 </svg>
 `;
 }
@@ -1173,7 +1224,7 @@ for (const theme of ["dark"]) {
   write("title-work-v2", theme, buildTitle(theme, "tw", "03", "SELECTED WORK", "ALL 5 PUBLIC REPOS", "Products, not", "assignments.")); count++;
   write("title-toolkit", theme, buildTitle(theme, "tt", "04", "TOOLKIT", "LANGUAGES & STACK", "The tools I", "reach for.")); count++;
   write("title-commits", theme, buildTitle(theme, "tc", "05", "COMMIT LOG", "LIVE ACTIVITY & STATS", "A year of", "building.")); count++;
-  write("title-certifications", theme, buildTitle(theme, "tce", "06", "CERTIFICATIONS", `${profile.certifications.length} VERIFIED`, "Credentials,", "earned.")); count++;
+  write("title-certifications", theme, buildTitle(theme, "tce", "06", "CERTIFICATIONS", `${profile.certifications.length} PDF PROOFS`, "Credentials,", "earned.")); count++;
   write("title-connect", theme, buildTitle(theme, "tco", "07", "CONNECT", "OPEN TO INTERNSHIPS", "Let's build something", "impactful.")); count++;
   write("about-intro", theme, buildAbout(theme)); count++;
   write("achievement-motif-v2", theme, buildAchievements(theme)); count++;
@@ -1183,7 +1234,7 @@ for (const theme of ["dark"]) {
   }
   write("tech-constellation-v2", theme, buildTechConstellation(theme)); count++;
   write("github-glance-v4", theme, buildGithubGlance(theme)); count++;
-  write("certifications-v2", theme, buildCertifications(theme)); count++;
+  write("certifications-v3", theme, buildCertifications(theme)); count++;
   write("connect-card-v2", theme, buildConnectCard(theme)); count++;
   write("footer-signature-v2", theme, buildFooter(theme)); count++;
 }

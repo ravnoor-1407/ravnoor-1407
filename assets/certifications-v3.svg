@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 882" width="1200" height="882" role="img" aria-labelledby="ce-dark-t ce-dark-d">
+  <title id="ce-dark-t">All 17 Verified Certifications</title>
+  <desc id="ce-dark-d">17 verified PDF credentials across IBM, Uplyx Solutions, The Times Foundation, Government Senior Secondary School Jagatpur Jattan, CodingBlocks LPU, Infosys Springboard, Cisco Networking Academy, Coursera, NeoColab, and Tech Veda.</desc>
+  <defs>
+    <linearGradient id="ce-dark-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1020"/><stop offset="1" stop-color="#050814"/></linearGradient>
+    <radialGradient id="ce-dark-glow" cx="15%" cy="100%" r="70%"><stop offset="0" stop-color="#4C1D95" stop-opacity=".5"/><stop offset="1" stop-color="#4C1D95" stop-opacity="0"/></radialGradient>
+  </defs>
+  <style>
+    .ce-mono { font-family: "Space Mono", "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .ce-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .ce-tile { animation: ce-in .75s cubic-bezier(.34,1.3,.64,1) both; }
+    @keyframes ce-in { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .ce-tile { animation: none; } }
+  </style>
+  <rect width="1200" height="882" rx="22" fill="url(#ce-dark-bg)"/>
+  <rect width="1200" height="882" rx="22" fill="url(#ce-dark-glow)"/>
+  <rect x=".5" y=".5" width="1199" height="881" rx="21.5" fill="none" stroke="#22D3EE" stroke-opacity=".24"/>
+  
+  <g class="ce-tile" style="animation-delay:0.06s"><g transform="translate(31 30)">
+    <rect width="366" height="122" rx="14" fill="#0E1529" stroke="#22D3EE" stroke-opacity=".26"/>
+    <rect x="0" y="0" width="3.5" height="122" rx="2" fill="#8B5CF6"/>
+    <text class="ce-mono" x="20" y="28" font-size="11.5" font-weight="700" letter-spacing="1.2" fill="#22D3EE">01 · AI · IBM</text>
+    <text class="ce-mono" x="350" y="28" text-anchor="end" font-size="11" fill="#A8B6C8">Sep 2026</text>
+    <line x1="20" y1="36" x2="350" y2="36" stroke="#22D3EE" stroke-opacity=".16"/>
+    <text class="ce-sans" x="20" y="56" font-size="15" font-weight="600" fill="#F8FAFC">Artificial Intelligence</text><text class="ce-sans" x="20" y="77" font-size="15" font-weight="600" fill="#F8FAFC">Fundamentals</text>
+    <text class="ce-mono" x="20" y="106" font-size="11.5" fill="#67E8F9">IBM</text>
+  </g></g>
+  <g class="ce-tile" style="animation-delay:0.10s"><g transform="translate(417 30)">
+    <rect width="366" height="122" rx="14" fill="#0E1529" stroke="#22D3EE" stroke-opacity=".26"/>
+    <rect x="0" y="0" width="3.5" height="122" rx="2" fill="#22D3EE"/>
+    <text class="ce-mono" x="20" y="28" font-size="11.5" font-weight="700" letter-spacing="1.2" fill="#22D3EE">02 · GEN AI · IBM</text>
+    <text class="ce-mono" x="350" y="28" text-anchor="end" font-size="11" fill="#A8B6C8">Sep 2026</text>
+    <line x1="20" y1="36" x2="350" y2="36" stroke="#22D3EE" stroke-opacity=".16"/>
+    <text class="ce-sans" x="20" y="56" font-size="15" font-weight="600" fill="#F8FAFC">Generative AI in Action</text>
+    <text class="ce-mono" x="20" y="106" font-size="11.5" fill="#67E8F9">IBM</text>
+  </g></g>
+  <g class="ce-tile" style="animation-delay:0.13s"><g transform="translate(803 30)">
+    <rect width="366" height="122" rx="14" fill="#0E1529" stroke="#22D3EE" stroke-opacity=".26"/>
+    <rect x="0" y="0" width="3.5" height="122" rx="2" fill="#8B5CF6"/>
+    <text class="ce-mono" x="20" y="28" font-size="11.5" font-weight="700" letter-spacing="1.2" fill="#22D3EE">03 · AGENTIC AI · IBM</text>
+    <text class="ce-mono" x="350" y="28" text-anchor="end" font-size="11" fill="#A8B6C8">Sep 2026</text>
+    <line x1="20" y1="36" x2="350" y2="36" stroke="#22D3EE" stroke-opacity=".16"/>
+    <text class="ce-sans" x="20" y="56" font-size="15" font-weight="600" fill="#F8FAFC">Make Agentic AI Work for You</text>
+    <text class="ce-mono" x="20" y="106" font-size="11.5" fill="#67E8F9">IBM</text>
+  </g></g>
+  <g class="ce-tile" style="animation-delay:0.17s"><g transform="translate(31 170)">
+    <rect width="366" height="122" rx="14" fill="#0E1529" stroke="#22D3EE" stroke-opacity=".26"/>
+    <rect x="0" y="0" width="3.5" height="122" rx="2" fill="#22D3EE"/>
+    <text class="ce-mono" x="20" y="28" font-size="11.5" font-weight="700" letter-spacing="1.2" fill="#22D3EE">04 · DATA SCIENCE · IBM</text>
+    <text class="ce-mono" x="350" y="28" text-anchor="end" font-size="11" fill="#A8B6C8">2026</text>
+    <line x1="20" y1="36" x2="350" y2="36" stroke="#22D3EE" stroke-opacity=".16"/>
+    <text class="ce-sans" x="20" y="56" font-size="15" font-weight="600" fill="#F8FAFC">Python for Data Science</text>
+    <text class="ce-mono" x="20" y="106" font-size="11.5" fill="#67E8F9">IBM</text>
+  </g></g>
+  <g class="ce-tile" style="animation-delay:0.20s"><g transform="translate(417 170)">
+    <rect width="366" height="122" rx="14" fill="#0E1529" stroke="#22D3EE" stroke-opacity=".26"/>
+    <rect x="0" y="0" width="3.5" height="122" rx="2" fill="#8B5CF6"/>
+    <text class="ce-mono" x="20" y="28" font-size="11.5" font-weight="700" letter-spacing="1.2" fill="#22D3EE">05 · INTERNSHIP · ML</text>
+    <text class="ce-mono" x="350" y="28" text-anchor="end" font-size="11" fill="#A8B6C8">Jun 2026</text>
+    <line x1="20" y1="36" x2="350" y2="36" stroke="#22D3EE" stroke-opacity=".16"/>
+    <text class="ce-sans" x="20" y="56" font-size="15" font-weight="600" fill="#F8FAFC">AI / ML Internship Certificate</text>
+    <text class="ce-mono" x="20" y="106" font-size="11.5" fill="#67E8F9">Uplyx Solutions</text>
+  </g></g>
+  <g class="ce-tile" style="animation-delay:0.24s"><g transform="translate(803 170)">
+    <rect width="366" height="122" rx="14" fill="#0E1529" stroke="#22D3EE" stroke-opacity=".26"/>
+    <rect x="0" y="0" width="3.5" height="122" rx="2" fill="#22D3EE"/>
+    <text class="ce-mono" x="20" y="28" font-size="11.5" font-weight="700" letter-spacing="1.2" fill="#22D3EE">06 · TRAINING · ML</text>
+    <text class="ce-mono" x="350" y="28" text-anchor="end" font-size="11" fill="#A8B6C8">Jun 2026</text>
+    <line x1="20" y1="36" x2="350" y2="36" stroke="#22D3EE" stroke-opacity=".16"/>
+    <text class="ce-sans" x="20" y="56" font-size="15" font-weight="600" fill="#F8FAFC">Industrial Training in Machine</text><text class="ce-sans" x="20" y="77" font-size="15" font-weight="600" fill="#F8FAFC">Learning</text>
+    <text class="ce-mono" x="20" y="106" font-size="11.5" fill="#67E8F9">Uplyx Solutions</text>
+  </g></g>
+  <g class="ce-tile" style="animation-delay:0.27s"><g transform="translate(31 310)">
+    <rect width="366" height="122" rx="14" fill="#0E1529" stroke="#22D3EE" stroke-opacity=".26"/>
+    <rect x="0" y="0" width="3.5" height="122" rx="2" fill="#8B5CF6"/>
+    <text class="ce-mono" x="20" y="28" font-size="11.5" font-weight="700" letter-spacing="1.2" fill="#22D3EE">07 · INTERNSHIP · CDP</text>
+    <text class="ce-mono" x="350" y="28" text-anchor="end" font-size="11" fill="#A8B6C8">Jul 2026</text>
+    <line x1="20" y1="36" x2="350" y2="36" stroke="#22D3EE" stroke-opacity=".16"/>
+    <text class="ce-sans" x="20" y="56" font-size="15" font-weight="600" fill="#F8FAFC">Community Development Project</text><text class="ce-sans" x="20" y="77" font-size="15" font-weight="600" fill="#F8FAFC">Intern</text>
+    <text class="ce-mono" x="20" y="106" font-size="11.5" fill="#67E8F9">The Times Foundation</text>
+  </g></g>
+  <g class="ce-tile" style="animation-delay:0.31s"><g transform="translate(417 310)">
+    <rect width="366" height="122" rx="14" fill="#0E1529" stroke="#22D3EE" stroke-opacity=".26"/>
+    <rect x="0" y="0" width="3.5" height="122" rx="2" fill="#22D3EE"/>
+    <text class="ce-mono" x="20" y="28" font-size="11.5" font-weight="700" letter-spacing="1.2" fill="#22D3EE">08 · CDP · SCHOOL</text>
+    <text class="ce-mono" x="350" y="28" text-anchor="end" font-size="11" fill="#A8B6C8">2026</text>
+    <line x1="20" y1="36" x2="350" y2="36" stroke="#22D3EE" stroke-opacity=".16"/>
+    <text class="ce-sans" x="20" y="56" font-size="15" font-weight="600" fill="#F8FAFC">CDP Appreciation Certificate</text>
+    <text class="ce-mono" x="20" y="106" font-size="11.5" fill="#67E8F9">GSSS Jagatpur Jattan</text>
+  </g></g>
+  <g class="ce-tile" style="animation-delay:0.34s"><g transform="translate(803 310)">
+    <rect width="366" height="122" rx="14" fill="#0E1529" stroke="#22D3EE" stroke-opacity=".26"/>
+    <rect x="0" y="0" width="3.5" height="122" rx="2" fill="#8B5CF6"/>
+    <text class="ce-mono" x="20" y="28" font-size="11.5" font-weight="700" letter-spacing="1.2" fill="#22D3EE">09 · HACKATHON · NATIONAL</text>
+    <text class="ce-mono" x="350" y="28" text-anchor="end" font-size="11" fill="#A8B6C8">Mar 2026</text>
+    <line x1="20" y1="36" x2="350" y2="36" stroke="#22D3EE" stroke-opacity=".16"/>
+    <text class="ce-sans" x="20" y="56" font-size="15" font-weight="600" fill="#F8FAFC">Code-A-Haunt 3.0 Participation</text>
+    <text class="ce-mono" x="20" y="106" font-size="11.5" fill="#67E8F9">CodingBlocks LPU</text>
+  </g></g>
+  <g class="ce-tile" style="animation-delay:0.38s"><g transform="translate(31 450)">
+    <rect width="366" height="122" rx="14" fill="#0E1529" stroke="#22D3EE" stroke-opacity=".26"/>
+    <rect x="0" y="0" width="3.5" height="122" rx="2" fill="#22D3EE"/>
+    <text class="ce-mono" x="20" y="28" font-size="11.5" font-weight="700" letter-spacing="1.2" fill="#22D3EE">10 · AI · SPRINGBOARD</text>
+    <text class="ce-mono" x="350" y="28" text-anchor="end" font-size="11" fill="#A8B6C8">Mar 2026</text>
+    <line x1="20" y1="36" x2="350" y2="36" stroke="#22D3EE" stroke-opacity=".16"/>
+    <text class="ce-sans" x="20" y="56" font-size="15" font-weight="600" fill="#F8FAFC">Introduction to Artificial</text><text class="ce-sans" x="20" y="77" font-size="15" font-weight="600" fill="#F8FAFC">Intelligence</text>
+    <text class="ce-mono" x="20" y="106" font-size="11.5" fill="#67E8F9">Infosys Springboard</text>
+  </g></g>
+  <g class="ce-tile" style="animation-delay:0.41s"><g transform="translate(417 450)">
+    <rect width="366" height="122" rx="14" fill="#0E1529" stroke="#22D3EE" stroke-opacity=".26"/>
+    <rect x="0" y="0" width="3.5" height="122" rx="2" fill="#8B5CF6"/>
+    <text class="ce-mono" x="20" y="28" font-size="11.5" font-weight="700" letter-spacing="1.2" fill="#22D3EE">11 · C++ · CISCO</text>
+    <text class="ce-mono" x="350" y="28" text-anchor="end" font-size="11" fill="#A8B6C8">Feb 2026</text>
+    <line x1="20" y1="36" x2="350" y2="36" stroke="#22D3EE" stroke-opacity=".16"/>
+    <text class="ce-sans" x="20" y="56" font-size="15" font-weight="600" fill="#F8FAFC">C++ Essentials 1</text>
+    <text class="ce-mono" x="20" y="106" font-size="11.5" fill="#67E8F9">Cisco Networking Academy</text>
+  </g></g>
+  <g class="ce-tile" style="animation-delay:0.45s"><g transform="translate(803 450)">
+    <rect width="366" height="122" rx="14" fill="#0E1529" stroke="#22D3EE" stroke-opacity=".26"/>
+    <rect x="0" y="0" width="3.5" height="122" rx="2" fill="#22D3EE"/>
+    <text class="ce-mono" x="20" y="28" font-size="11.5" font-weight="700" letter-spacing="1.2" fill="#22D3EE">12 · C++ · ACHIEVEMENT</text>
+    <text class="ce-mono" x="350" y="28" text-anchor="end" font-size="11" fill="#A8B6C8">Feb 2026</text>
+    <line x1="20" y1="36" x2="350" y2="36" stroke="#22D3EE" stroke-opacity=".16"/>
+    <text class="ce-sans" x="20" y="56" font-size="15" font-weight="600" fill="#F8FAFC">Statement of Achievement — C++</text><text class="ce-sans" x="20" y="77" font-size="15" font-weight="600" fill="#F8FAFC">Essentials</text>
+    <text class="ce-mono" x="20" y="106" font-size="11.5" fill="#67E8F9">Cisco Networking Academy</text>
+  </g></g>
+  <g class="ce-tile" style="animation-delay:0.48s"><g transform="translate(31 590)">
+    <rect width="366" height="122" rx="14" fill="#0E1529" stroke="#22D3EE" stroke-opacity=".26"/>
+    <rect x="0" y="0" width="3.5" height="122" rx="2" fill="#8B5CF6"/>
+    <text class="ce-mono" x="20" y="28" font-size="11.5" font-weight="700" letter-spacing="1.2" fill="#22D3EE">13 · PYTHON · CISCO</text>
+    <text class="ce-mono" x="350" y="28" text-anchor="end" font-size="11" fill="#A8B6C8">Jan 2026</text>
+    <line x1="20" y1="36" x2="350" y2="36" stroke="#22D3EE" stroke-opacity=".16"/>
+    <text class="ce-sans" x="20" y="56" font-size="15" font-weight="600" fill="#F8FAFC">Python Essentials 1</text>
+    <text class="ce-mono" x="20" y="106" font-size="11.5" fill="#67E8F9">Cisco Networking Academy</text>
+  </g></g>
+  <g class="ce-tile" style="animation-delay:0.52s"><g transform="translate(417 590)">
+    <rect width="366" height="122" rx="14" fill="#0E1529" stroke="#22D3EE" stroke-opacity=".26"/>
+    <rect x="0" y="0" width="3.5" height="122" rx="2" fill="#22D3EE"/>
+    <text class="ce-mono" x="20" y="28" font-size="11.5" font-weight="700" letter-spacing="1.2" fill="#22D3EE">14 · PYTHON · ACHIEVEMENT</text>
+    <text class="ce-mono" x="350" y="28" text-anchor="end" font-size="11" fill="#A8B6C8">Jan 2026</text>
+    <line x1="20" y1="36" x2="350" y2="36" stroke="#22D3EE" stroke-opacity=".16"/>
+    <text class="ce-sans" x="20" y="56" font-size="15" font-weight="600" fill="#F8FAFC">Statement of Achievement — Python</text><text class="ce-sans" x="20" y="77" font-size="15" font-weight="600" fill="#F8FAFC">Essentials</text>
+    <text class="ce-mono" x="20" y="106" font-size="11.5" fill="#67E8F9">Cisco Networking Academy</text>
+  </g></g>
+  <g class="ce-tile" style="animation-delay:0.55s"><g transform="translate(803 590)">
+    <rect width="366" height="122" rx="14" fill="#0E1529" stroke="#22D3EE" stroke-opacity=".26"/>
+    <rect x="0" y="0" width="3.5" height="122" rx="2" fill="#8B5CF6"/>
+    <text class="ce-mono" x="20" y="28" font-size="11.5" font-weight="700" letter-spacing="1.2" fill="#22D3EE">15 · PYTHON · COURSERA</text>
+    <text class="ce-mono" x="350" y="28" text-anchor="end" font-size="11" fill="#A8B6C8">Jan 2026</text>
+    <line x1="20" y1="36" x2="350" y2="36" stroke="#22D3EE" stroke-opacity=".16"/>
+    <text class="ce-sans" x="20" y="56" font-size="15" font-weight="600" fill="#F8FAFC">Python for Data Science, AI &amp;</text><text class="ce-sans" x="20" y="77" font-size="15" font-weight="600" fill="#F8FAFC">Development</text>
+    <text class="ce-mono" x="20" y="106" font-size="11.5" fill="#67E8F9">Coursera</text>
+  </g></g>
+  <g class="ce-tile" style="animation-delay:0.58s"><g transform="translate(31 730)">
+    <rect width="366" height="122" rx="14" fill="#0E1529" stroke="#22D3EE" stroke-opacity=".26"/>
+    <rect x="0" y="0" width="3.5" height="122" rx="2" fill="#22D3EE"/>
+    <text class="ce-mono" x="20" y="28" font-size="11.5" font-weight="700" letter-spacing="1.2" fill="#22D3EE">16 · CODING · LAB</text>
+    <text class="ce-mono" x="350" y="28" text-anchor="end" font-size="11" fill="#A8B6C8">2026</text>
+    <line x1="20" y1="36" x2="350" y2="36" stroke="#22D3EE" stroke-opacity=".16"/>
+    <text class="ce-sans" x="20" y="56" font-size="15" font-weight="600" fill="#F8FAFC">NeoColab Certificate</text>
+    <text class="ce-mono" x="20" y="106" font-size="11.5" fill="#67E8F9">NeoColab</text>
+  </g></g>
+  <g class="ce-tile" style="animation-delay:0.62s"><g transform="translate(417 730)">
+    <rect width="366" height="122" rx="14" fill="#0E1529" stroke="#22D3EE" stroke-opacity=".26"/>
+    <rect x="0" y="0" width="3.5" height="122" rx="2" fill="#8B5CF6"/>
+    <text class="ce-mono" x="20" y="28" font-size="11.5" font-weight="700" letter-spacing="1.2" fill="#22D3EE">17 · PRODUCTIVITY</text>
+    <text class="ce-mono" x="350" y="28" text-anchor="end" font-size="11" fill="#A8B6C8">Oct 2025</text>
+    <line x1="20" y1="36" x2="350" y2="36" stroke="#22D3EE" stroke-opacity=".16"/>
+    <text class="ce-sans" x="20" y="56" font-size="15" font-weight="600" fill="#F8FAFC">Effective Time Management</text>
+    <text class="ce-mono" x="20" y="106" font-size="11.5" fill="#67E8F9">Tech Veda</text>
+  </g></g>
+  
+  <g class="ce-tile" style="animation-delay:0.66s"><g transform="translate(803 730)">
+    <rect width="366" height="122" rx="14" fill="#4C1D95" fill-opacity=".38" stroke="#22D3EE" stroke-opacity=".55" stroke-dasharray="6 4"/>
+    <text class="ce-mono" x="22" y="34" font-size="12" font-weight="700" letter-spacing="1.4" fill="#22D3EE">ALL VERIFIED PROOFS</text>
+    <text class="ce-sans" x="22" y="68" font-size="22" font-weight="700" fill="#F8FAFC">17 PDF Certificates ↗</text>
+    <text class="ce-mono" x="22" y="98" font-size="11.5" fill="#67E8F9">Click below to open Google Drive</text>
+  </g></g>
+</svg>

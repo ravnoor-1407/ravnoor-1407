@@ -1,6 +1,6 @@
 {
   "source": "api.github.com/users/ravnoor-1407",
-  "fetchedAt": "2026-12-27T11:56:42.721Z",
+  "fetchedAt": "2026-12-27T15:22:17.386Z",
   "github": {
     "login": "ravnoor-1407",
     "publicRepos": 6,
@@ -89,6 +89,68 @@
           }
         ]
       }
-    }
+    },
+    "allRepos": [
+      {
+        "name": "Student-Video-Portfolio",
+        "fullName": "ravnoor-1407/Student-Video-Portfolio",
+        "description": "Source code for my personal video portfolio website. Built to highlight my cinematography, video editing, and post-production work with fast video playback and a modern UI.",
+        "primaryLanguage": "JavaScript",
+        "homepage": "https://student-video-portfolio.vercel.app",
+        "url": "https://github.com/ravnoor-1407/Student-Video-Portfolio",
+        "stars": 0,
+        "topics": [],
+        "createdAt": "2026-12-27T05:38:17Z",
+        "pushedAt": "2026-12-27T15:11:35Z"
+      },
+      {
+        "name": "Nyaya-Sahayak-Legal-AI-Assistant",
+        "fullName": "ravnoor-1407/Nyaya-Sahayak-Legal-AI-Assistant",
+        "description": "An AI-powered intelligent legal assistance platform providing accessible legal insights and curated automated assistance in legal advices",
+        "primaryLanguage": "JavaScript",
+        "homepage": "https://nyaya-sahayak-legal-ai-assistant.vercel.app",
+        "url": "https://github.com/ravnoor-1407/Nyaya-Sahayak-Legal-AI-Assistant",
+        "stars": 1,
+        "topics": [],
+        "createdAt": "2026-10-24T13:01:07Z",
+        "pushedAt": "2026-12-25T05:36:38Z"
+      },
+      {
+        "name": "WebDev-Progress-Log",
+        "fullName": "ravnoor-1407/WebDev-Progress-Log",
+        "description": "A chronological log of web development practice and experiments. Includes mini‑projects, code snippets, and notes documenting growth in HTML, CSS, and JavaScript. Built to track learning progress and showcase continuous improvement.",
+        "primaryLanguage": "HTML",
+        "homepage": "",
+        "url": "https://github.com/ravnoor-1407/WebDev-Progress-Log",
+        "stars": 0,
+        "topics": [],
+        "createdAt": "2026-10-04T17:07:56Z",
+        "pushedAt": "2026-12-10T17:18:05Z"
+      },
+      {
+        "name": "LeetCode-DSA-Solutions",
+        "fullName": "ravnoor-1407/LeetCode-DSA-Solutions",
+        "description": "A curated collection of Data Structures and Algorithms solutions implemented in C++. Each solution emphasizes clarity, efficiency, and best practices, serving as a resource for interview preparation and competitive programming.",
+        "primaryLanguage": "C++",
+        "homepage": "",
+        "url": "https://github.com/ravnoor-1407/LeetCode-DSA-Solutions",
+        "stars": 0,
+        "topics": [],
+        "createdAt": "2026-09-04T18:26:55Z",
+        "pushedAt": "2026-11-17T05:03:31Z"
+      },
+      {
+        "name": "CodeCaffeine",
+        "fullName": "ravnoor-1407/CodeCaffeine",
+        "description": "CodeCaffeine is a terminal-based Cafe Management System built with Python. It demonstrates core programming concepts by utilizing nested dictionaries for hierarchical menu data, nested loops for efficient item searching, and conditional logic to manage order processing, validation, and real-time bill calculation.",
+        "primaryLanguage": "Python",
+        "homepage": "",
+        "url": "https://github.com/ravnoor-1407/CodeCaffeine",
+        "stars": 0,
+        "topics": [],
+        "createdAt": "2025-12-03T15:47:06Z",
+        "pushedAt": "2025-12-03T16:25:52Z"
+      }
+    ]
   }
 }

@@ -25,15 +25,7 @@
   <sub><a href="https://nyaya-sahayak-legal-ai-assistant.vercel.app/"><img src="https://img.shields.io/badge/Live_Demo-nyaya--sahayak.vercel.app-0891B2?style=flat-square&labelColor=0B1020&logoColor=22D3EE&logo=vercel" alt="Nyaya Sahayak live demo"></a> &nbsp; <a href="https://github.com/ravnoor-1407/Nyaya-Sahayak-Legal-AI-Assistant"><img src="https://img.shields.io/badge/Source-Nyaya_Sahayak-4C1D95?style=flat-square&labelColor=0B1020&logoColor=22D3EE&logo=github" alt="Nyaya Sahayak repository"></a></sub>
 </p>
 
-<!-- 02: Ravnoor Portfolio -->
-<a href="https://github.com/ravnoor-1407/Ravnoor-Portfolio">
-  <img src="assets/project-portfolio.svg" width="100%" alt="Ravnoor Portfolio: Responsive personal developer portfolio built with zero-dependency HTML5, CSS3, and Vanilla JavaScript.">
-</a>
-<p align="center">
-  <sub><a href="https://ravnoor-1407.github.io/ravnoor-1407/"><img src="https://img.shields.io/badge/Live_Demo-ravnoor--1407.github.io-0891B2?style=flat-square&labelColor=0B1020&logoColor=22D3EE&logo=githubpages" alt="Ravnoor Portfolio live demo"></a> &nbsp; <a href="https://github.com/ravnoor-1407/Ravnoor-Portfolio"><img src="https://img.shields.io/badge/Source-Ravnoor_Portfolio-4C1D95?style=flat-square&labelColor=0B1020&logoColor=22D3EE&logo=github" alt="Ravnoor Portfolio repository"></a></sub>
-</p>
-
-<!-- 03: LeetCode DSA Solutions -->
+<!-- 02: LeetCode DSA Solutions -->
 <a href="https://github.com/ravnoor-1407/LeetCode-DSA-Solutions">
   <img src="assets/project-leetcode-dsa.svg" width="100%" alt="LeetCode DSA Solutions: 19 curated C++ Data Structures &amp; Algorithms solutions (11 Easy, 7 Medium, 1 Hard) auto-synced via LeetHub.">
 </a>
@@ -41,7 +33,7 @@
   <sub><a href="https://github.com/ravnoor-1407/LeetCode-DSA-Solutions"><img src="https://img.shields.io/badge/Source-LeetCode_DSA_Solutions-4C1D95?style=flat-square&labelColor=0B1020&logoColor=22D3EE&logo=github" alt="LeetCode DSA Solutions repository"></a></sub>
 </p>
 
-<!-- 04: WebDev Progress Log -->
+<!-- 03: WebDev Progress Log -->
 <a href="https://github.com/ravnoor-1407/WebDev-Progress-Log">
   <img src="assets/project-webdev-progress.svg" width="100%" alt="WebDev Progress Log: Chronological 18-module full-stack workspace covering HTML, CSS, Spotify Clone, Simon Says, Node.js, Express, EJS, REST APIs, and SQL.">
 </a>
@@ -49,7 +41,7 @@
   <sub><a href="https://github.com/ravnoor-1407/WebDev-Progress-Log"><img src="https://img.shields.io/badge/Source-WebDev_Progress_Log-4C1D95?style=flat-square&labelColor=0B1020&logoColor=22D3EE&logo=github" alt="WebDev Progress Log repository"></a></sub>
 </p>
 
-<!-- 05: CodeCaffeine -->
+<!-- 04: CodeCaffeine -->
 <a href="https://github.com/ravnoor-1407/CodeCaffeine">
   <img src="assets/project-codecaffeine.svg" width="100%" alt="CodeCaffeine: Terminal-based cafe management system built with Python featuring nested dictionaries, menu search, validation, and automated billing.">
 </a>

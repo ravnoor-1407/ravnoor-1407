@@ -112,28 +112,9 @@
       "chips": ["React", "FastAPI", "ChromaDB", "Gemini", "Groq", "Docker"]
     },
     {
-      "slug": "portfolio",
-      "id": "p2",
-      "kicker": "02 · FRONTEND · PORTFOLIO · 2026",
-      "title": "Ravnoor Portfolio",
-      "tagline": "Responsive personal developer portfolio with editorial dark UI & live data.",
-      "detail1": "Zero-dependency architecture showcasing case studies, skills, printable resume,",
-      "detail2": "SEO/OpenGraph metadata, and an interactive contribution heatmap powered by JSON.",
-      "built": "Semantic HTML5 · Modern CSS3 layers · Vanilla JS · GitHub Pages & Vercel",
-      "repoUrl": "https://github.com/ravnoor-1407/Ravnoor-Portfolio",
-      "demoUrl": "https://ravnoor-1407.github.io/ravnoor-1407/",
-      "demoLabel": "ravnoor-1407.github.io",
-      "metrics": [
-        ["0 deps", "pure web stack"],
-        ["SEO", "OG & JSON-LD"],
-        ["100%", "responsive UI"]
-      ],
-      "chips": ["HTML5", "CSS3", "Vanilla JS", "GitHub Pages"]
-    },
-    {
       "slug": "leetcode-dsa",
-      "id": "p3",
-      "kicker": "03 · C++ · ALGORITHMS · AUTO-SYNCED",
+      "id": "p2",
+      "kicker": "02 · C++ · ALGORITHMS · AUTO-SYNCED",
       "title": "LeetCode DSA Solutions",
       "tagline": "Curated C++ solutions auto-synced via LeetHub with difficulty breakdown.",
       "detail1": "Focuses on clean, readable implementations covering arrays, binary search,",
@@ -145,8 +126,8 @@
     },
     {
       "slug": "webdev-progress",
-      "id": "p4",
-      "kicker": "04 · FULL-STACK · ARCHIVE · 2026",
+      "id": "p3",
+      "kicker": "03 · FULL-STACK · ARCHIVE · 2026",
       "title": "WebDev Progress Log",
       "tagline": "Structured 18-module workspace documenting full-stack engineering growth.",
       "detail1": "Covers responsive layouts (Spotify Clone), interactive DOM games (Simon Says),",
@@ -162,8 +143,8 @@
     },
     {
       "slug": "codecaffeine",
-      "id": "p5",
-      "kicker": "05 · PYTHON · CLI APPLICATION · 2026",
+      "id": "p4",
+      "kicker": "04 · PYTHON · CLI APPLICATION · 2026",
       "title": "CodeCaffeine",
       "tagline": "Terminal-based cafe management system with automated order & billing flow.",
       "detail1": "Uses nested dictionaries for hierarchical menus, loops for quick item lookup,",

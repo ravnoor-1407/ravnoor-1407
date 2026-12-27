@@ -585,27 +585,6 @@ function projectRightVisual(slug, C, uid) {
       </g>
     </g>`;
   }
-  if (slug === "portfolio") {
-    return `<g transform="translate(812 96)">
-      <rect width="346" height="252" rx="16" fill="${C.panel}" stroke="${C.cyan}" stroke-opacity=".42" stroke-width="1.3"/>
-      <path d="M0 16 a16 16 0 0 1 16 -16 H330 a16 16 0 0 1 16 16 V40 H0 Z" fill="${C.panelSoft}"/>
-      <circle cx="22" cy="20" r="5" fill="${C.hard}" fill-opacity=".85"/>
-      <circle cx="40" cy="20" r="5" fill="${C.med}" fill-opacity=".85"/>
-      <circle cx="58" cy="20" r="5" fill="${C.easy}" fill-opacity=".85"/>
-      <rect x="82" y="10" width="218" height="20" rx="10" fill="${C.bgDeep}"/>
-      <text class="pr-mono" x="191" y="24" text-anchor="middle" font-size="11.5" fill="${C.muted}">ravnoor-portfolio.vercel.app</text>
-      <rect x="24" y="62" width="154" height="14" rx="4" fill="${C.ivory}" fill-opacity=".88"/>
-      <rect x="24" y="84" width="114" height="14" rx="4" fill="${C.cyan}" fill-opacity=".88"/>
-      <rect x="24" y="110" width="174" height="7" rx="3.5" fill="${C.muted}" fill-opacity=".4"/>
-      <rect x="24" y="126" width="142" height="7" rx="3.5" fill="${C.muted}" fill-opacity=".3"/>
-      <rect x="24" y="148" width="84" height="26" rx="13" fill="${C.violet}" fill-opacity=".9"/>
-      <rect x="224" y="62" width="98" height="112" rx="14" fill="${C.bgDeep}" stroke="${C.cyan}" stroke-opacity=".38"/>
-      <circle cx="273" cy="102" r="20" fill="${C.cyan}" fill-opacity=".22"/>
-      <rect x="24" y="194" width="94" height="38" rx="9" fill="${C.bgDeep}" stroke="${C.violet}" stroke-opacity=".35"/>
-      <rect x="126" y="194" width="94" height="38" rx="9" fill="${C.bgDeep}" stroke="${C.cyan}" stroke-opacity=".35"/>
-      <rect x="228" y="194" width="94" height="38" rx="9" fill="${C.bgDeep}" stroke="${C.violet}" stroke-opacity=".35"/>
-    </g>`;
-  }
   if (slug === "webdev-progress") {
     return `<g transform="translate(812 96)">
       <rect width="346" height="252" rx="16" fill="${C.panel}" stroke="${C.violet}" stroke-opacity=".45" stroke-width="1.3"/>
@@ -1139,7 +1118,7 @@ for (const theme of ["dark"]) {
   write("ravnoor-hero-portrait", theme, buildHero(theme)); count++;
   write("title-about", theme, buildTitle(theme, "ta", "01", "ABOUT", "WHO I AM", "Hello, I'm", "Ravnoor.")); count++;
   write("title-recognition", theme, buildTitle(theme, "tr", "02", "RECOGNITION", "EXPERIENCE & HACKATHONS", "Proof, on the", "record.")); count++;
-  write("title-work", theme, buildTitle(theme, "tw", "03", "SELECTED WORK", "ALL 5 PUBLIC REPOS", "Products, not", "assignments.")); count++;
+  write("title-work", theme, buildTitle(theme, "tw", "03", "SELECTED WORK", "ALL 4 PUBLIC REPOS", "Products, not", "assignments.")); count++;
   write("title-toolkit", theme, buildTitle(theme, "tt", "04", "TOOLKIT", "LANGUAGES & STACK", "The tools I", "reach for.")); count++;
   write("title-commits", theme, buildTitle(theme, "tc", "05", "COMMIT LOG", "LIVE ACTIVITY & STATS", "A year of", "building.")); count++;
   write("title-certifications", theme, buildTitle(theme, "tce", "06", "CERTIFICATIONS", `${profile.certifications.length} VERIFIED`, "Credentials,", "earned.")); count++;

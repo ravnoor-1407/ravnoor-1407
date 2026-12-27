@@ -618,6 +618,23 @@ function projectRightVisual(slug, C, uid) {
       </circle>
     </g>`;
   }
+  if (slug === "codecaffeine") {
+    return `<g transform="translate(812 96)">
+      <rect width="346" height="252" rx="16" fill="${C.panel}" stroke="${C.cyan}" stroke-opacity=".42" stroke-width="1.3"/>
+      <path d="M0 16 a16 16 0 0 1 16 -16 H330 a16 16 0 0 1 16 16 V40 H0 Z" fill="${C.panelSoft}"/>
+      <circle cx="22" cy="20" r="5" fill="${C.hard}" fill-opacity=".85"/>
+      <circle cx="40" cy="20" r="5" fill="${C.med}" fill-opacity=".85"/>
+      <circle cx="58" cy="20" r="5" fill="${C.easy}" fill-opacity=".85"/>
+      <text class="pr-mono" x="182" y="25" text-anchor="middle" font-size="12" font-weight="600" fill="${C.muted}">codecaffeine.py</text>
+      <text class="pr-mono" x="24" y="76" font-size="13.5" fill="${C.cyan}">$ python codecaffeine.py</text>
+      <text class="pr-mono" x="24" y="108" font-size="13" fill="${C.ivory}">&gt; 1. Latte        ₹180</text>
+      <text class="pr-mono" x="24" y="134" font-size="13" fill="${C.ivory}">&gt; 2. Cappuccino   ₹210</text>
+      <text class="pr-mono" x="24" y="160" font-size="13" fill="${C.muted}">&gt; GST (5%)        ₹19.50</text>
+      <line x1="24" y1="178" x2="322" y2="178" stroke="${C.cyan}" stroke-opacity=".28"/>
+      <text class="pr-mono" x="24" y="206" font-size="14" font-weight="700" fill="${C.cyanSoft}">TOTAL BILL       ₹409.50</text>
+      <text class="pr-mono" x="24" y="232" font-size="12" fill="${C.green}">✓ receipt generated</text>
+    </g>`;
+  }
   return `<g transform="translate(818 96)">
     <rect width="340" height="252" rx="16" fill="${C.panel}" stroke="${C.cyan}" stroke-opacity=".4" stroke-width="1.3"/>
     <g stroke="${C.violet}" stroke-opacity=".5" stroke-width="1.8">
@@ -1017,7 +1034,7 @@ function buildConnectCard(tName) {
     ["EMAIL", "shineravnoor.2007@gmail.com", C.cyan],
     ["LINKEDIN", "/in/ravnoor-kaur-rk2007", C.violet],
     ["GITHUB", "github.com/ravnoor-1407", C.green],
-    ["PORTFOLIO", "ravnoor-portfolio.vercel.app", C.cyanSoft],
+    ["PORTFOLIO", "ravnoor-1407.github.io", C.cyanSoft],
   ];
   const channelsSvg = channels
     .map(
@@ -1118,11 +1135,11 @@ function buildFooter(tName) {
 
 /* ------------------------------------------------------------------- RUN */
 let count = 0;
-for (const theme of ["dark", "light"]) {
+for (const theme of ["dark"]) {
   write("ravnoor-hero-portrait", theme, buildHero(theme)); count++;
   write("title-about", theme, buildTitle(theme, "ta", "01", "ABOUT", "WHO I AM", "Hello, I'm", "Ravnoor.")); count++;
   write("title-recognition", theme, buildTitle(theme, "tr", "02", "RECOGNITION", "EXPERIENCE & HACKATHONS", "Proof, on the", "record.")); count++;
-  write("title-work", theme, buildTitle(theme, "tw", "03", "SELECTED WORK", "SHIPPED PROJECTS", "Products, not", "assignments.")); count++;
+  write("title-work", theme, buildTitle(theme, "tw", "03", "SELECTED WORK", "ALL 5 PUBLIC REPOS", "Products, not", "assignments.")); count++;
   write("title-toolkit", theme, buildTitle(theme, "tt", "04", "TOOLKIT", "LANGUAGES & STACK", "The tools I", "reach for.")); count++;
   write("title-commits", theme, buildTitle(theme, "tc", "05", "COMMIT LOG", "LIVE ACTIVITY & STATS", "A year of", "building.")); count++;
   write("title-certifications", theme, buildTitle(theme, "tce", "06", "CERTIFICATIONS", `${profile.certifications.length} VERIFIED`, "Credentials,", "earned.")); count++;
@@ -1139,4 +1156,4 @@ for (const theme of ["dark", "light"]) {
   write("footer-signature-v2", theme, buildFooter(theme)); count++;
 }
 
-console.log(`Generated ${count} dual-theme editorial SVG assets in assets/ from site/data/profile.json.`);
+console.log(`Generated ${count} dark blue & purple editorial SVG assets in assets/ from site/data/profile.json.`);

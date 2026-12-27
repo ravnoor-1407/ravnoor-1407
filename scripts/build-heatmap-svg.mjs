@@ -306,5 +306,4 @@ function renderTheme(mode) {
 
 fs.mkdirSync(path.dirname(path.resolve(OUT_DARK)), { recursive: true });
 fs.writeFileSync(path.resolve(OUT_DARK), renderTheme("dark"), "utf8");
-fs.writeFileSync(path.resolve(OUT_LIGHT), renderTheme("light"), "utf8");
-console.log(`Wrote dark green ${OUT_DARK} & ${OUT_LIGHT}: ${days.length} days, ${total} contributions, loop ${loop.toFixed(1)}s.`);
+console.log(`Wrote purple-backdrop green-dots ${OUT_DARK}: ${days.length} days, ${total} contributions, loop ${loop.toFixed(1)}s.`);

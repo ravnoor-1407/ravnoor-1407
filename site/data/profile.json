@@ -11,12 +11,13 @@
   "email": "shineravnoor.2007@gmail.com",
   "tagline": "Building grounded AI assistants and clean, fast full-stack web applications.",
   "principle": "practical problem-solving · grounded AI · clean full-stack UI",
+  "currentlyBuildingRepo": "Nyaya-Sahayak-Legal-AI-Assistant",
   "repoDisplayNames": {
     "Nyaya-Sahayak-Legal-AI-Assistant": ["Nyaya Sahayak:", "RAG based Legal AI Assistant"]
   },
   "links": {
-    "portfolio": "https://ravnoor-portfolio.vercel.app/",
-    "resume": "https://ravnoor-portfolio.vercel.app/resume.html",
+    "portfolio": "https://ravnoor-1407.github.io/ravnoor-1407/",
+    "resume": "https://ravnoor-1407.github.io/ravnoor-1407/resume.html",
     "linkedin": "https://www.linkedin.com/in/ravnoor-kaur-rk2007/",
     "github": "https://github.com/ravnoor-1407"
   },
@@ -118,21 +119,34 @@
       "tagline": "Responsive personal developer portfolio with editorial dark UI & live data.",
       "detail1": "Zero-dependency architecture showcasing case studies, skills, printable resume,",
       "detail2": "SEO/OpenGraph metadata, and an interactive contribution heatmap powered by JSON.",
-      "built": "Semantic HTML5 · Modern CSS3 layers · Vanilla JS · Fast Vercel hosting",
+      "built": "Semantic HTML5 · Modern CSS3 layers · Vanilla JS · GitHub Pages & Vercel",
       "repoUrl": "https://github.com/ravnoor-1407/Ravnoor-Portfolio",
-      "demoUrl": "https://ravnoor-portfolio.vercel.app/",
-      "demoLabel": "ravnoor-portfolio.vercel.app",
+      "demoUrl": "https://ravnoor-1407.github.io/ravnoor-1407/",
+      "demoLabel": "ravnoor-1407.github.io",
       "metrics": [
         ["0 deps", "pure web stack"],
         ["SEO", "OG & JSON-LD"],
         ["100%", "responsive UI"]
       ],
-      "chips": ["HTML5", "CSS3", "Vanilla JS", "Vercel"]
+      "chips": ["HTML5", "CSS3", "Vanilla JS", "GitHub Pages"]
+    },
+    {
+      "slug": "leetcode-dsa",
+      "id": "p3",
+      "kicker": "03 · C++ · ALGORITHMS · AUTO-SYNCED",
+      "title": "LeetCode DSA Solutions",
+      "tagline": "Curated C++ solutions auto-synced via LeetHub with difficulty breakdown.",
+      "detail1": "Focuses on clean, readable implementations covering arrays, binary search,",
+      "detail2": "linked lists, stacks, monotonic histograms, and binary tree traversals.",
+      "built": "C++ STL patterns · Time/space awareness · Automated LeetHub git sync",
+      "repoUrl": "https://github.com/ravnoor-1407/LeetCode-DSA-Solutions",
+      "useLeetCodeBar": true,
+      "chips": ["C++", "Data Structures", "Algorithms", "LeetHub"]
     },
     {
       "slug": "webdev-progress",
-      "id": "p3",
-      "kicker": "03 · FULL-STACK · ARCHIVE · 2026",
+      "id": "p4",
+      "kicker": "04 · FULL-STACK · ARCHIVE · 2026",
       "title": "WebDev Progress Log",
       "tagline": "Structured 18-module workspace documenting full-stack engineering growth.",
       "detail1": "Covers responsive layouts (Spotify Clone), interactive DOM games (Simon Says),",
@@ -147,17 +161,21 @@
       "chips": ["HTML/CSS", "JavaScript", "Node.js", "Express", "EJS", "SQL"]
     },
     {
-      "slug": "leetcode-dsa",
-      "id": "p4",
-      "kicker": "04 · C++ · ALGORITHMS · AUTO-SYNCED",
-      "title": "LeetCode DSA Solutions",
-      "tagline": "Curated C++ solutions auto-synced via LeetHub with difficulty breakdown.",
-      "detail1": "Focuses on clean, readable implementations covering arrays, binary search,",
-      "detail2": "linked lists, stacks, monotonic histograms, and binary tree traversals.",
-      "built": "C++ STL patterns · Time/space awareness · Automated LeetHub git sync",
-      "repoUrl": "https://github.com/ravnoor-1407/LeetCode-DSA-Solutions",
-      "useLeetCodeBar": true,
-      "chips": ["C++", "Data Structures", "Algorithms", "LeetHub"]
+      "slug": "codecaffeine",
+      "id": "p5",
+      "kicker": "05 · PYTHON · CLI APPLICATION · 2026",
+      "title": "CodeCaffeine",
+      "tagline": "Terminal-based cafe management system with automated order & billing flow.",
+      "detail1": "Uses nested dictionaries for hierarchical menus, loops for quick item lookup,",
+      "detail2": "and conditional validation to generate clean itemized customer receipts.",
+      "built": "Python 3 CLI · Nested dictionaries · Input validation · Bill calculation",
+      "repoUrl": "https://github.com/ravnoor-1407/CodeCaffeine",
+      "metrics": [
+        ["CLI", "terminal workflow"],
+        ["Dicts", "hierarchical menu"],
+        ["Auto", "tax & bill calc"]
+      ],
+      "chips": ["Python", "CLI", "Data Structures", "Validation"]
     }
   ],
   "certifications": [

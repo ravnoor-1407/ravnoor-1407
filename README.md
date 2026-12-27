@@ -9,16 +9,26 @@
   <a href="mailto:shineravnoor.2007@gmail.com"><img src="https://img.shields.io/badge/Email-Contact_Me-8B5CF6?style=flat-square&labelColor=0B1020&logoColor=22D3EE&logo=gmail" alt="Send an email to Ravnoor Kaur"></a>
 </p>
 
-<img src="assets/title-about.svg" width="100%" alt="01 About — Hello, I'm Ravnoor.">
-<img src="assets/about-intro.svg" width="100%" alt="About Ravnoor Kaur: Aspiring Software Developer and B.Tech CSE (AI &amp; ML) undergraduate at Lovely Professional University (2025 – Present, 8.44 CGPA). Interned at Times of India (Jun 2025 – Jul 2026) and Uplyx Solutions (June 2026).">
+<a href="https://ravnoor-1407.github.io/ravnoor-1407/#about">
+  <img src="assets/title-about.svg" width="100%" alt="01 About — Hello, I'm Ravnoor.">
+</a>
+<a href="https://ravnoor-1407.github.io/ravnoor-1407/#about">
+  <img src="assets/about-intro.svg" width="100%" alt="About Ravnoor Kaur: Aspiring Software Developer and B.Tech CSE (AI &amp; ML) undergraduate at Lovely Professional University (2025 – Present, 8.44 CGPA). Interned at Times of India (Jun 2025 – Jul 2026) and Uplyx Solutions (June 2026).">
+</a>
 
-<img src="assets/title-recognition.svg" width="100%" alt="02 Recognition — Proof, on the record.">
-<img src="assets/achievement-motif-v2.svg" width="100%" alt="Recognition and experience: three separate cards for Community Dev Intern at Times of India, AI/ML Intern at Uplyx Solutions, and Code-A-Haunt 3.0 Hackathon at CodingBlocks LPU, plus academics, LeetCode, and certifications.">
+<a href="https://ravnoor-1407.github.io/ravnoor-1407/#achievements">
+  <img src="assets/title-recognition.svg" width="100%" alt="02 Recognition — Proof, on the record.">
+</a>
+<a href="https://ravnoor-1407.github.io/ravnoor-1407/#achievements">
+  <img src="assets/achievement-motif-v2.svg" width="100%" alt="Recognition and experience: three separate cards for Community Dev Intern at Times of India, AI/ML Intern at Uplyx Solutions, and Code-A-Haunt 3.0 Hackathon at CodingBlocks LPU, plus academics, LeetCode, and certifications.">
+</a>
 
-<img src="assets/title-work.svg" width="100%" alt="03 Selected work — Products, not assignments.">
+<a href="https://ravnoor-1407.github.io/ravnoor-1407/#projects">
+  <img src="assets/title-work.svg" width="100%" alt="03 Selected work — Products, not assignments.">
+</a>
 
 <!-- 01: Nyaya Sahayak -->
-<a href="https://github.com/ravnoor-1407/Nyaya-Sahayak-Legal-AI-Assistant">
+<a href="https://ravnoor-1407.github.io/ravnoor-1407/#p1-title">
   <img src="assets/project-nyaya-sahayak.svg" width="100%" alt="Nyaya Sahayak: Grounded multilingual AI legal assistant for India's statutory framework with RAG citations, bail calculator, and risk scanner across 13 Indian languages.">
 </a>
 <p align="center">
@@ -26,7 +36,7 @@
 </p>
 
 <!-- 02: LeetCode DSA Solutions -->
-<a href="https://github.com/ravnoor-1407/LeetCode-DSA-Solutions">
+<a href="https://ravnoor-1407.github.io/ravnoor-1407/#p2-title">
   <img src="assets/project-leetcode-dsa.svg" width="100%" alt="LeetCode DSA Solutions: 19 curated C++ Data Structures &amp; Algorithms solutions (11 Easy, 7 Medium, 1 Hard) auto-synced via LeetHub.">
 </a>
 <p align="center">
@@ -34,7 +44,7 @@
 </p>
 
 <!-- 03: WebDev Progress Log -->
-<a href="https://github.com/ravnoor-1407/WebDev-Progress-Log">
+<a href="https://ravnoor-1407.github.io/ravnoor-1407/#p3-title">
   <img src="assets/project-webdev-progress.svg" width="100%" alt="WebDev Progress Log: Chronological 18-module full-stack workspace covering HTML, CSS, Spotify Clone, Simon Says, Node.js, Express, EJS, REST APIs, and SQL.">
 </a>
 <p align="center">
@@ -42,34 +52,46 @@
 </p>
 
 <!-- 04: CodeCaffeine -->
-<a href="https://github.com/ravnoor-1407/CodeCaffeine">
+<a href="https://ravnoor-1407.github.io/ravnoor-1407/#p4-title">
   <img src="assets/project-codecaffeine.svg" width="100%" alt="CodeCaffeine: Terminal-based cafe management system built with Python featuring nested dictionaries, menu search, validation, and automated billing.">
 </a>
 <p align="center">
   <sub><a href="https://github.com/ravnoor-1407/CodeCaffeine"><img src="https://img.shields.io/badge/Source-CodeCaffeine-4C1D95?style=flat-square&labelColor=0B1020&logoColor=22D3EE&logo=github" alt="CodeCaffeine repository"></a></sub>
 </p>
 
-<img src="assets/title-toolkit.svg" width="100%" alt="04 Toolkit — The tools I reach for.">
-<img src="assets/tech-constellation-v2.svg" width="100%" alt="Tech stack across languages, AI/ML/RAG, frontend, backend, databases &amp; cloud, and CS fundamentals.">
+<a href="https://ravnoor-1407.github.io/ravnoor-1407/#skills">
+  <img src="assets/title-toolkit.svg" width="100%" alt="04 Toolkit — The tools I reach for.">
+</a>
+<a href="https://ravnoor-1407.github.io/ravnoor-1407/#skills">
+  <img src="assets/tech-constellation-v2.svg" width="100%" alt="Tech stack across languages, AI/ML/RAG, frontend, backend, databases &amp; cloud, and CS fundamentals.">
+</a>
 
-<img src="assets/title-commits.svg" width="100%" alt="05 Commit log — A year of building.">
+<a href="https://ravnoor-1407.github.io/ravnoor-1407/#activity">
+  <img src="assets/title-commits.svg" width="100%" alt="05 Commit log — A year of building.">
+</a>
 <a href="https://ravnoor-1407.github.io/ravnoor-1407/#activity">
   <img src="assets/contribution-snake-purple-v2.svg" width="100%" alt="Purple contribution heatmap with dark green dots and animated green snake for @ravnoor-1407. Click for interactive per-day hover tooltips.">
 </a>
 <p align="center">
   <sub>Want per-day hover tooltips &amp; range toggles? <a href="https://ravnoor-1407.github.io/ravnoor-1407/#activity">Open the interactive heatmap ↗</a></sub>
 </p>
-<a href="https://github.com/ravnoor-1407/Nyaya-Sahayak-Legal-AI-Assistant">
+<a href="https://ravnoor-1407.github.io/ravnoor-1407/#p1-title">
   <img src="assets/github-glance-v4.svg" width="100%" alt="Currently building Nyaya Sahayak: RAG based Legal AI Assistant — 139 commits, recent live commits, and exact codebase language breakdown.">
 </a>
 
-<img src="assets/title-certifications.svg" width="100%" alt="06 Certifications — Credentials, earned.">
+<a href="https://ravnoor-1407.github.io/ravnoor-1407/#experience">
+  <img src="assets/title-certifications.svg" width="100%" alt="06 Certifications — Credentials, earned.">
+</a>
 <a href="https://ravnoor-1407.github.io/ravnoor-1407/#experience">
   <img src="assets/certifications.svg" width="100%" alt="15 verified credentials (17 PDF proofs) across IBM, Cisco, The Times Foundation, Uplyx Solutions, Infosys Springboard, Coursera, Code-A-Haunt 3.0, NeoColab, and Tech Veda.">
 </a>
 
-<img src="assets/title-connect.svg" width="100%" alt="07 Connect — Let's build something impactful.">
-<img src="assets/connect-card.svg" width="100%" alt="Connect with Ravnoor Kaur: Open to software engineering and AI/ML internships via Email, LinkedIn, GitHub, and Portfolio.">
+<a href="https://ravnoor-1407.github.io/ravnoor-1407/#contact">
+  <img src="assets/title-connect.svg" width="100%" alt="07 Connect — Let's build something impactful.">
+</a>
+<a href="https://ravnoor-1407.github.io/ravnoor-1407/#contact">
+  <img src="assets/connect-card.svg" width="100%" alt="Connect with Ravnoor Kaur: Open to software engineering and AI/ML internships via Email, LinkedIn, GitHub, and Portfolio.">
+</a>
 <p align="center">
   <a href="mailto:shineravnoor.2007@gmail.com"><img src="https://img.shields.io/badge/Email-Contact_Me-8B5CF6?style=flat-square&labelColor=0B1020&logoColor=22D3EE&logo=gmail" alt="Send an email to Ravnoor Kaur"></a>
   <a href="https://www.linkedin.com/in/ravnoor-kaur-rk2007/"><img src="https://img.shields.io/badge/LinkedIn-Connect-8B5CF6?style=flat-square&labelColor=0B1020&logoColor=22D3EE&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iIzIyRDNFRSIgZD0iTTIwLjQ1IDIwLjQ1aC0zLjU2di01LjU3YzAtMS4zMy0uMDItMy4wNC0xLjg1LTMuMDQtMS44NiAwLTIuMTQgMS40NS0yLjE0IDIuOTR2NS42N0g5LjM1VjloMy40MXYxLjU2aC4wNWMuNDgtLjkgMS42NC0xLjg1IDMuMzctMS44NSAzLjYgMCA0LjI3IDIuMzcgNC4yNyA1LjQ2djYuMjhaTTUuMzQgNy40M2EyLjA2IDIuMDYgMCAxIDEgMC00LjEzIDIuMDYgMi4wNiAwIDAgMSAwIDQuMTNaTTcuMTIgMjAuNDVIMy41NlY5aDMuNTZ2MTEuNDVaTTIyLjIyIDBIMS43N0MuNzkgMCAwIC43NyAwIDEuNzN2MjAuNTRDMCAyMy4yMy43OSAyNCAxLjc3IDI0aDIwLjQ1Yy45OCAwIDEuNzgtLjc3IDEuNzgtMS43M1YxLjczQzI0IC43NyAyMy4yIDAgMjIuMjIgMFoiLz48L3N2Zz4=" alt="LinkedIn profile"></a>

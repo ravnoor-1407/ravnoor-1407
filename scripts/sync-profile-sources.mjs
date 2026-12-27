@@ -207,9 +207,7 @@ async function fetchAllDrivePdfs() {
   const files = [];
   let pageToken = "";
   for (let page = 0; page < 10; page++) {
-    const q = encodeURIComponent(
-      `'${DRIVE_FOLDER_ID}' in parents and mimeType='application/pdf' and trashed=false`
-    );
+    const q = `'${DRIVE_FOLDER_ID}' in parents and mimeType='application/pdf' and trashed=false`;
     const params = new URLSearchParams({
       q,
       fields: "nextPageToken,files(id,name,createdTime,modifiedTime)",
@@ -222,8 +220,8 @@ async function fetchAllDrivePdfs() {
     const url = `https://www.googleapis.com/drive/v3/files?${params.toString()}`;
     const res = await fetch(url);
     if (!res.ok) {
-      const body = await res.text().catch(() => "");
-      throw new Error(`Drive API ${res.status}: ${body.slice(0, 160)}`);
+      const body = (await res.text().catch(() => "")).replace(/\s+/g, " ").trim();
+      throw new Error(`Drive API ${res.status}: ${body.slice(0, 260)}`);
     }
     const json = await res.json();
     if (Array.isArray(json.files)) files.push(...json.files);

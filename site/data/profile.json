@@ -117,9 +117,9 @@
       "id": "p5",
       "kicker": "02 · REACT · VITE · PORTFOLIO · LIVE",
       "title": "Student Video Portfolio",
-      "tagline": "Interactive video-first portfolio with hero reel & Gmail dispatch.",
-      "detail1": "Features a scroll-aware navbar, Playfair Display typography, pastel lavender",
-      "detail2": "grid surfaces, 17-PDF 3D flip marquee, and live Web3Forms contact form.",
+      "tagline": "Interactive video-first portfolio with hero reel & ambient music.",
+      "detail1": "Features a fill-wipe preloader, full-bleed hero reel with smart mute, soft",
+      "detail2": "looping ambient MP3, 17-PDF 3D flip marquee, and Web3Forms Gmail dispatch.",
       "built": "React 18 · Vite 6 · Tailwind v4 · Framer Motion · Web3Forms · Vercel",
       "repoUrl": "https://github.com/ravnoor-1407/Student-Video-Portfolio",
       "demoUrl": "https://student-video-portfolio.vercel.app/",
@@ -127,7 +127,7 @@
       "metrics": [
         ["8s", "hero video reel"],
         ["17", "3D flip PDF proofs"],
-        ["Live", "Vercel & Web3Forms"]
+        ["MP3", "soft ambient audio"]
       ],
       "chips": ["React", "Vite", "Tailwind v4", "Framer Motion", "Web3Forms", "Vercel"]
     },

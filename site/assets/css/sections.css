@@ -1049,6 +1049,43 @@
   .footer__top { display: inline-flex; gap: 0.6rem; align-items: center; padding: 0.6rem 1rem; border: 1px solid var(--line); border-radius: 999px; transition: border-color var(--dur-2), transform var(--dur-2) var(--ease-out); }
   .footer__top:hover { border-color: var(--line-strong); transform: translateY(-2px); }
   .footer__top .mono { color: var(--ivory); }
+
+  /* Bidirectional switcher actions & certificate filter pills */
+  .nav__actions { display: flex; align-items: center; gap: 0.55rem; }
+  @media (max-width: 960px) { .nav__actions { display: none; } }
+
+  .cert-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: var(--space-m);
+  }
+  .cert-filter {
+    padding: 0.34rem 0.78rem;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: rgba(11, 16, 32, 0.55);
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: border-color var(--dur-2), background var(--dur-2), color var(--dur-2);
+  }
+  .cert-filter:hover {
+    border-color: var(--accent);
+    color: var(--ivory);
+  }
+  .cert-filter.is-active {
+    border-color: var(--rose-300);
+    background: var(--wine-600);
+    color: var(--ivory);
+  }
+  .certs__list > li[hidden] {
+    display: none !important;
+  }
 }
 
 /* Print: keep it legible if someone prints the homepage */

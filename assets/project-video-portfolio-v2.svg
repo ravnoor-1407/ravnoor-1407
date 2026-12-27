@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440" role="img" aria-labelledby="p5-dark-t">
-  <title id="p5-dark-t">Student Video Portfolio: Interactive video-first portfolio with hero reel &amp; Gmail dispatch.</title>
+  <title id="p5-dark-t">Student Video Portfolio: Interactive video-first portfolio with hero reel &amp; ambient music.</title>
   <defs>
     <linearGradient id="p5-dark-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B1020"/><stop offset="1" stop-color="#050814"/></linearGradient>
     <radialGradient id="p5-dark-glow" cx="82%" cy="30%" r="55%"><stop offset="0" stop-color="#4C1D95" stop-opacity=".68"/><stop offset="1" stop-color="#4C1D95" stop-opacity="0"/></radialGradient>
@@ -30,14 +30,14 @@
     <g class="pr-in pr-d1">
       <text class="pr-mono" x="52" y="54" font-size="15" font-weight="600" letter-spacing="2.4" fill="#22D3EE">02 · REACT · VITE · PORTFOLIO · LIVE</text>
       <text class="pr-disp" x="50" y="122" font-size="58" font-weight="600" letter-spacing="-1.4" fill="#F8FAFC">Student Video Portfolio</text>
-      <text class="pr-sans" x="52" y="160" font-size="20" font-weight="500" fill="#F8FAFC">Interactive video-first portfolio with hero reel &amp; Gmail dispatch.</text>
-      <text class="pr-sans" x="52" y="192" font-size="16" fill="#A8B6C8">Features a scroll-aware navbar, Playfair Display typography, pastel lavender</text>
-      <text class="pr-sans" x="52" y="216" font-size="16" fill="#A8B6C8">grid surfaces, 17-PDF 3D flip marquee, and live Web3Forms contact form.</text>
+      <text class="pr-sans" x="52" y="160" font-size="20" font-weight="500" fill="#F8FAFC">Interactive video-first portfolio with hero reel &amp; ambient music.</text>
+      <text class="pr-sans" x="52" y="192" font-size="16" fill="#A8B6C8">Features a fill-wipe preloader, full-bleed hero reel with smart mute, soft</text>
+      <text class="pr-sans" x="52" y="216" font-size="16" fill="#A8B6C8">looping ambient MP3, 17-PDF 3D flip marquee, and Web3Forms Gmail dispatch.</text>
       <text class="pr-mono" x="52" y="246" font-size="13.5" font-weight="600" fill="#67E8F9"><tspan fill="#8B5CF6">STACK ›</tspan> React 18 · Vite 6 · Tailwind v4 · Framer Motion · Web3Forms · Vercel</text>
       <line class="pr-draw" x1="52" y1="266" x2="736" y2="266" stroke="#22D3EE" stroke-opacity=".32" stroke-width="1.2"/>
     <g transform="translate(52 316)"><text class="pr-disp" font-size="42" font-weight="600" fill="#F8FAFC">8s</text><text class="pr-sans" y="26" font-size="14.5" fill="#A8B6C8">hero video reel</text></g>
     <g transform="translate(290 316)"><text class="pr-disp" font-size="42" font-weight="600" fill="#F8FAFC">17</text><text class="pr-sans" y="26" font-size="14.5" fill="#A8B6C8">3D flip PDF proofs</text></g>
-    <g transform="translate(528 316)"><text class="pr-disp" font-size="42" font-weight="600" fill="#F8FAFC">Live</text><text class="pr-sans" y="26" font-size="14.5" fill="#A8B6C8">Vercel &amp; Web3Forms</text></g>
+    <g transform="translate(528 316)"><text class="pr-disp" font-size="42" font-weight="600" fill="#F8FAFC">MP3</text><text class="pr-sans" y="26" font-size="14.5" fill="#A8B6C8">soft ambient audio</text></g>
       
       <g class="pr-chip" style="animation-delay:0.90s"><rect x="52" y="376" width="76" height="32" rx="16" fill="#10162F" stroke="#22D3EE" stroke-opacity=".4"/><text class="pr-mono" x="90" y="397" text-anchor="middle" font-size="13.5" font-weight="600" fill="#67E8F9">React</text></g><g class="pr-chip" style="animation-delay:0.98s"><rect x="138" y="376" width="68" height="32" rx="16" fill="#10162F" stroke="#22D3EE" stroke-opacity=".4"/><text class="pr-mono" x="172" y="397" text-anchor="middle" font-size="13.5" font-weight="600" fill="#67E8F9">Vite</text></g><g class="pr-chip" style="animation-delay:1.06s"><rect x="216" y="376" width="129" height="32" rx="16" fill="#10162F" stroke="#22D3EE" stroke-opacity=".4"/><text class="pr-mono" x="280.5" y="397" text-anchor="middle" font-size="13.5" font-weight="600" fill="#67E8F9">Tailwind v4</text></g><g class="pr-chip" style="animation-delay:1.14s"><rect x="355" y="376" width="147" height="32" rx="16" fill="#10162F" stroke="#22D3EE" stroke-opacity=".4"/><text class="pr-mono" x="428.5" y="397" text-anchor="middle" font-size="13.5" font-weight="600" fill="#67E8F9">Framer Motion</text></g><g class="pr-chip" style="animation-delay:1.22s"><rect x="512" y="376" width="111" height="32" rx="16" fill="#10162F" stroke="#22D3EE" stroke-opacity=".4"/><text class="pr-mono" x="567.5" y="397" text-anchor="middle" font-size="13.5" font-weight="600" fill="#67E8F9">Web3Forms</text></g><g class="pr-chip" style="animation-delay:1.30s"><rect x="633" y="376" width="85" height="32" rx="16" fill="#10162F" stroke="#22D3EE" stroke-opacity=".4"/><text class="pr-mono" x="675.5" y="397" text-anchor="middle" font-size="13.5" font-weight="600" fill="#67E8F9">Vercel</text></g>
     </g>
@@ -72,7 +72,7 @@
         <rect x="214" y="0" width="96" height="30" rx="7" fill="#161F3F" stroke="#8B5CF6" stroke-opacity=".4"/>
         <text class="pr-mono" x="48" y="19" text-anchor="middle" font-size="9.5" fill="#F8FAFC">HERO REEL</text>
         <text class="pr-mono" x="155" y="19" text-anchor="middle" font-size="9.5" fill="#67E8F9">17 PDF FLIP</text>
-        <text class="pr-mono" x="262" y="19" text-anchor="middle" font-size="9.5" fill="#F8FAFC">WEB3FORMS</text>
+        <text class="pr-mono" x="262" y="19" text-anchor="middle" font-size="9.5" fill="#F8FAFC">AMBIENT MP3</text>
       </g>
       <text class="pr-mono" x="173" y="238" text-anchor="middle" font-size="11.5" font-weight="600" letter-spacing="1.4" fill="#A8B6C8">LIVE · VERCEL REEL</text>
     </g></g>

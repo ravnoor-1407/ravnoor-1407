@@ -298,6 +298,28 @@ function initTicker() {
   });
 }
 
+/* --------------------------------------------------- Cert filtering --- */
+function initCertFilters() {
+  const wrap = $("[data-cert-filters]");
+  if (!wrap) return;
+  const buttons = $$(".cert-filter", wrap);
+  const items = $$(".certs__list > li[data-cert-cat]");
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const cat = btn.dataset.certFilter;
+      buttons.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
+      items.forEach((li) => {
+        const show = cat === "all" || li.dataset.certCat === cat;
+        li.hidden = !show;
+      });
+    });
+  });
+}
+
 /* --------------------------------------------------------------- Boot --- */
 initNav();
 initReveals();
@@ -305,6 +327,7 @@ initScrollFallbacks();
 initPointer();
 initCaseStudies();
 initSkills();
+initCertFilters();
 initCopy();
 initTicker();
 initHeatmap($("[data-heatmap]"));

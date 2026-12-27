@@ -9,6 +9,9 @@
   <a href="https://www.linkedin.com/in/ravnoor-kaur-rk2007/"><img src="https://img.shields.io/badge/LinkedIn-ravnoor--kaur-8B5CF6?style=flat-square&labelColor=0B1020&logoColor=22D3EE&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iIzIyRDNFRSIgZD0iTTIwLjQ1IDIwLjQ1aC0zLjU2di01LjU3YzAtMS4zMy0uMDItMy4wNC0xLjg1LTMuMDQtMS44NiAwLTIuMTQgMS40NS0yLjE0IDIuOTR2NS42N0g5LjM1VjloMy40MXYxLjU2aC4wNWMuNDgtLjkgMS42NC0xLjg1IDMuMzctMS44NSAzLjYgMCA0LjI3IDIuMzcgNC4yNyA1LjQ2djYuMjhaTTUuMzQgNy40M2EyLjA2IDIuMDYgMCAxIDEgMC00LjEzIDIuMDYgMi4wNiAwIDAgMSAwIDQuMTNaTTcuMTIgMjAuNDVIMy41NlY5aDMuNTZ2MTEuNDVaTTIyLjIyIDBIMS43N0MuNzkgMCAwIC43NyAwIDEuNzN2MjAuNTRDMCAyMy4yMy43OSAyNCAxLjc3IDI0aDIwLjQ1Yy45OCAwIDEuNzgtLjc3IDEuNzgtMS43M1YxLjczQzI0IC43NyAyMy4yIDAgMjIuMjIgMFoiLz48L3N2Zz4=" alt="LinkedIn profile"></a>
   <a href="mailto:shineravnoor.2007@gmail.com"><img src="https://img.shields.io/badge/Email-Contact_Me-8B5CF6?style=flat-square&labelColor=0B1020&logoColor=22D3EE&logo=gmail" alt="Send an email to Ravnoor Kaur"></a>
 </p>
+<p align="center">
+  <sub><strong>Seeking AI/ML &amp; Full-Stack Internships · Summer 2027</strong> &nbsp;·&nbsp; B.Tech CSE (AI &amp; ML), Lovely Professional University (8.44 CGPA)</sub>
+</p>
 
 <a href="https://ravnoor-1407.github.io/ravnoor-1407/#about">
   <img src="assets/title-about.svg" width="100%" alt="01 About — Hello, I'm Ravnoor.">
@@ -38,7 +41,7 @@
 
 <!-- 02: Student Video Portfolio -->
 <a href="https://ravnoor-1407.github.io/ravnoor-1407/#p5-title">
-  <img src="assets/project-video-portfolio-v2.svg" width="100%" alt="Student Video Portfolio: Interactive React + Vite + Tailwind CSS v4 portfolio featuring a looping hero video reel, pastel lavender/indigo theme, Playfair Display headings, scroll-driven expertise curve, 17-PDF 3D flip marquee, and Web3Forms direct-to-Gmail contact.">
+  <img src="assets/project-video-portfolio-v2.svg" width="100%" alt="Student Video Portfolio: Interactive React + Vite + Tailwind CSS v4 portfolio with a bottom-to-top fill-wipe preloader, full-bleed hero reel with smart mute, soft looping ambient MP3 with volume slider, filterable 17-PDF 3D flip marquee, project preview modal, and Web3Forms Gmail dispatch.">
 </a>
 <p align="center">
   <sub><a href="https://student-video-portfolio.vercel.app/"><img src="https://img.shields.io/badge/Live_Demo-student--video--portfolio.vercel.app-0891B2?style=flat-square&labelColor=0B1020&logoColor=22D3EE&logo=vercel" alt="Student Video Portfolio live demo"></a> &nbsp; <a href="https://github.com/ravnoor-1407/Student-Video-Portfolio"><img src="https://img.shields.io/badge/Source-Student_Video_Portfolio-4C1D95?style=flat-square&labelColor=0B1020&logoColor=22D3EE&logo=github" alt="Student Video Portfolio repository"></a></sub>

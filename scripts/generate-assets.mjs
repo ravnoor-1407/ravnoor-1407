@@ -617,7 +617,7 @@ function projectRightVisual(slug, C, uid) {
         <rect x="214" y="0" width="96" height="30" rx="7" fill="${C.panelSoft}" stroke="${C.violet}" stroke-opacity=".4"/>
         <text class="pr-mono" x="48" y="19" text-anchor="middle" font-size="9.5" fill="${C.ivory}">HERO REEL</text>
         <text class="pr-mono" x="155" y="19" text-anchor="middle" font-size="9.5" fill="${C.cyanSoft}">17 PDF FLIP</text>
-        <text class="pr-mono" x="262" y="19" text-anchor="middle" font-size="9.5" fill="${C.ivory}">WEB3FORMS</text>
+        <text class="pr-mono" x="262" y="19" text-anchor="middle" font-size="9.5" fill="${C.ivory}">AMBIENT MP3</text>
       </g>
       <text class="pr-mono" x="173" y="238" text-anchor="middle" font-size="11.5" font-weight="600" letter-spacing="1.4" fill="${C.muted}">LIVE · VERCEL REEL</text>
     </g>`;

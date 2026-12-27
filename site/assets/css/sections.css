@@ -946,6 +946,10 @@
   .certs__list li:last-child { border-bottom: 1px solid var(--line); }
   .certs__list li > .mono { padding-top: 0.2rem; color: var(--accent); }
   .certs__list li > div { display: grid; gap: 0.3rem; justify-items: start; font-size: var(--step--1); color: var(--text-muted); }
+  .certs__list a { color: var(--ivory); transition: color var(--dur-1) var(--ease-out); }
+  .certs__list a:hover { color: var(--accent); }
+  .certs__list .cert-sub { font-size: var(--step--2); color: var(--muted); }
+  .certs__all { margin-top: var(--space-m); display: inline-block; font-size: var(--step--2); color: var(--accent); }
 
   @media (max-width: 900px) {
     .path__grid { grid-template-columns: 1fr; gap: var(--space-2xl); }

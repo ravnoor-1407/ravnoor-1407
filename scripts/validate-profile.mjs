@@ -15,7 +15,7 @@ const assert = (cond, msg) => {
 // 1. Validate profile.json
 const profile = JSON.parse(fs.readFileSync(path.resolve("site/data/profile.json"), "utf8"));
 assert(profile.education?.length >= 3, "profile.json must include education entries");
-assert(profile.certifications?.length === 10, `expected 10 certifications, got ${profile.certifications?.length}`);
+assert(profile.certifications?.length >= 10, `expected >= 10 certifications, got ${profile.certifications?.length}`);
 
 // 2. Validate README asset references & zero orphans
 const readme = fs.readFileSync(path.resolve("README.md"), "utf8");

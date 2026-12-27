@@ -74,7 +74,7 @@
   ],
   "hackathons": [
     {
-      "name": "Code-E-Haunt 3.0",
+      "name": "Code-A-Haunt 3.0",
       "org": "CodingBlocks LPU",
       "date": "March 2026",
       "level": "National-level inter-university hackathon",
@@ -181,13 +181,18 @@
   "certifications": [
     { "name": "Artificial Intelligence Fundamentals", "issuer": "IBM", "date": "Sep 2026" },
     { "name": "Generative AI in Action", "issuer": "IBM", "date": "Sep 2026" },
-    { "name": "Make Generative AI Work for You", "issuer": "IBM", "date": "Sep 2026" },
-    { "name": "Community Development Project Intern", "issuer": "The Times Foundation", "date": "Jul 2026" },
-    { "name": "Industrial Program Training in Machine Learning", "issuer": "Uplyx Solutions", "date": "Jun 2026" },
-    { "name": "Introduction to Artificial Intelligence", "issuer": "Infosys Springboard", "date": "Mar 2026" },
+    { "name": "Make Agentic AI Work for You", "issuer": "IBM", "date": "Sep 2026" },
+    { "name": "Python for Data Science", "issuer": "IBM", "date": "2026" },
     { "name": "C++ Essentials 1", "issuer": "Cisco Networking Academy", "date": "Feb 2026" },
     { "name": "Python Essentials 1", "issuer": "Cisco Networking Academy", "date": "Jan 2026" },
+    { "name": "Community Development Project Intern", "issuer": "The Times Foundation", "date": "Jul 2026" },
+    { "name": "CDP Training Certificate (by School)", "issuer": "Swami Sant Dass Public School", "date": "2026" },
+    { "name": "AI / ML Internship Certificate", "issuer": "Uplyx Solutions", "date": "Jun 2026" },
+    { "name": "Industrial Program Training in Machine Learning", "issuer": "Uplyx Solutions", "date": "Jun 2026" },
+    { "name": "Introduction to Artificial Intelligence", "issuer": "Infosys Springboard", "date": "Mar 2026" },
     { "name": "Python for Data Science, AI & Development", "issuer": "Coursera", "date": "Jan 2026" },
+    { "name": "Code-A-Haunt 3.0 — Participation", "issuer": "CodingBlocks LPU", "date": "Mar 2026" },
+    { "name": "NeoColab Certificate", "issuer": "NeoColab", "date": "2026" },
     { "name": "Effective Time Management", "issuer": "Tech Veda", "date": "Oct 2025" }
   ]
 }

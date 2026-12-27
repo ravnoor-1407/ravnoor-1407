@@ -529,7 +529,7 @@ function buildAchievements(tName) {
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 486" width="1200" height="486" role="img" aria-labelledby="${uid}-title ${uid}-desc">
   <title id="${uid}-title">Recognition &amp; Experience</title>
-  <desc id="${uid}-desc">Three separate cards: Community Dev Intern at Times of India, AI/ML Intern at Uplyx Solutions, and Code-E-Haunt 3.0 Hackathon at CodingBlocks LPU. Plus academics, LeetCode, and certifications.</desc>
+  <desc id="${uid}-desc">Three separate cards: Community Dev Intern at Times of India, AI/ML Intern at Uplyx Solutions, and Code-A-Haunt 3.0 Hackathon at CodingBlocks LPU. Plus academics, LeetCode, and certifications.</desc>
   <defs>
     <linearGradient id="${uid}-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.bg0}"/><stop offset="1" stop-color="${C.bg1}"/></linearGradient>
     <radialGradient id="${uid}-g0" cx="90%" cy="0%" r="85%"><stop offset="0" stop-color="${C.violet}" stop-opacity=".28"/><stop offset="1" stop-color="${C.violet}" stop-opacity="0"/></radialGradient>
@@ -971,14 +971,14 @@ function buildCertifications(tName) {
   const C = THEMES[tName];
   const uid = `ce-${tName}`;
   const tiles = [
-    { issuer: "IBM · SEP 2026", count: 3, lines: ["AI Fundamentals", "Generative AI in Action", "Make Generative AI Work"] },
-    { issuer: "CISCO · 2026", count: 2, lines: ["C++ Essentials 1 (Feb)", "Python Essentials 1 (Jan)"] },
-    { issuer: "TIMES FOUNDATION", count: 1, lines: ["Community Development", "Project Intern · Jul 2026"] },
-    { issuer: "UPLYX SOLUTIONS", count: 1, lines: ["Industrial Program Training", "in Machine Learning · Jun 2026"] },
+    { issuer: "IBM · 4 CERTS", count: 4, lines: ["AI Fundamentals · Gen AI", "Make Agentic AI Work", "Python for Data Science"] },
+    { issuer: "CISCO · 2026", count: 2, lines: ["C++ Essentials 1 (+ SoA)", "Python Essentials 1 (+ SoA)"] },
+    { issuer: "TIMES & CDP · 2026", count: 2, lines: ["Times Foundation CDP", "School CDP Training"] },
+    { issuer: "UPLYX · JUN 2026", count: 2, lines: ["AI / ML Internship", "Industrial ML Training"] },
     { issuer: "INFOSYS · MAR 2026", count: 1, lines: ["Introduction to", "Artificial Intelligence"] },
     { issuer: "COURSERA · JAN 2026", count: 1, lines: ["Python for Data Science,", "AI & Development"] },
-    { issuer: "TECH VEDA · OCT 2025", count: 1, lines: ["Effective Time", "Management"] },
-    { issuer: "ACADEMICS", count: 0, lines: [`B.Tech CSE (AI & ML) · ${profile.academics.cgpa}`, `XII ${profile.academics.classXII} · X ${profile.academics.classX}`] },
+    { issuer: "HACKATHON · MAR 2026", count: 1, lines: ["Code-A-Haunt 3.0", "CodingBlocks LPU"] },
+    { issuer: "OTHER · 2 CERTS", count: 2, lines: ["NeoColab Certificate", "Effective Time Mgmt"] },
   ];
 
   const tilesSvg = tiles

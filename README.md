@@ -13,7 +13,7 @@
 <img src="assets/about-intro.svg" width="100%" alt="About Ravnoor Kaur: Aspiring Software Developer and B.Tech CSE (AI &amp; ML) undergraduate at Lovely Professional University (2025 – Present, 8.44 CGPA). Interned at Times of India (Jun 2025 – Jul 2026) and Uplyx Solutions (June 2026).">
 
 <img src="assets/title-recognition.svg" width="100%" alt="02 Recognition — Proof, on the record.">
-<img src="assets/achievement-motif-v2.svg" width="100%" alt="Recognition and experience: three separate cards for Community Dev Intern at Times of India, AI/ML Intern at Uplyx Solutions, and Code-E-Haunt 3.0 Hackathon at CodingBlocks LPU, plus academics, LeetCode, and certifications.">
+<img src="assets/achievement-motif-v2.svg" width="100%" alt="Recognition and experience: three separate cards for Community Dev Intern at Times of India, AI/ML Intern at Uplyx Solutions, and Code-A-Haunt 3.0 Hackathon at CodingBlocks LPU, plus academics, LeetCode, and certifications.">
 
 <img src="assets/title-work.svg" width="100%" alt="03 Selected work — Products, not assignments.">
 
@@ -68,7 +68,7 @@
 
 <img src="assets/title-certifications.svg" width="100%" alt="06 Certifications — Credentials, earned.">
 <a href="https://ravnoor-1407.github.io/ravnoor-1407/#experience">
-  <img src="assets/certifications.svg" width="100%" alt="10 verified credentials across IBM, Cisco, The Times Foundation, Uplyx Solutions, Infosys Springboard, Coursera, and Tech Veda, plus academics.">
+  <img src="assets/certifications.svg" width="100%" alt="15 verified credentials (17 PDF proofs) across IBM, Cisco, The Times Foundation, Uplyx Solutions, Infosys Springboard, Coursera, Code-A-Haunt 3.0, NeoColab, and Tech Veda.">
 </a>
 
 <img src="assets/title-connect.svg" width="100%" alt="07 Connect — Let's build something impactful.">

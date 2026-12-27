@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 486" width="1200" height="486" role="img" aria-labelledby="ach-dark-title ach-dark-desc">
   <title id="ach-dark-title">Recognition &amp; Experience</title>
-  <desc id="ach-dark-desc">Three separate cards: Community Dev Intern at Times of India, AI/ML Intern at Uplyx Solutions, and Code-E-Haunt 3.0 Hackathon at CodingBlocks LPU. Plus academics, LeetCode, and certifications.</desc>
+  <desc id="ach-dark-desc">Three separate cards: Community Dev Intern at Times of India, AI/ML Intern at Uplyx Solutions, and Code-A-Haunt 3.0 Hackathon at CodingBlocks LPU. Plus academics, LeetCode, and certifications.</desc>
   <defs>
     <linearGradient id="ach-dark-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1020"/><stop offset="1" stop-color="#050814"/></linearGradient>
     <radialGradient id="ach-dark-g0" cx="90%" cy="0%" r="85%"><stop offset="0" stop-color="#8B5CF6" stop-opacity=".28"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></radialGradient>
@@ -61,7 +61,7 @@
     <rect x=".5" y=".5" width="375" height="291" rx="17.5" fill="none" stroke="#3FB950" stroke-opacity=".42"/>
     <rect x="26" y="0" width="160" height="3" rx="1.5" fill="#3FB950"/>
     <text class="ach-mono" x="26" y="42" font-size="12" font-weight="600" letter-spacing="1.4" fill="#3FB950">CODINGBLOCKS LPU · MARCH 2026</text>
-    <text class="ach-disp" x="26" y="128" font-size="31" font-weight="600" letter-spacing="-0.6" fill="#F8FAFC">Code-E-Haunt 3.0</text>
+    <text class="ach-disp" x="26" y="128" font-size="31" font-weight="600" letter-spacing="-0.6" fill="#F8FAFC">Code-A-Haunt 3.0</text>
     <text class="ach-mono" x="26" y="158" font-size="13.5" fill="#67E8F9">National Hackathon</text>
     <line x1="26" y1="176" x2="350" y2="176" stroke="#3FB950" stroke-opacity=".22"/>
     <g transform="translate(26 206)"><circle cx="4" cy="-5" r="3" fill="#3FB950"/><text class="ach-sans" x="16" y="0" font-size="15" fill="#A8B6C8">National inter-university event</text></g><g transform="translate(26 234)"><circle cx="4" cy="-5" r="3" fill="#3FB950"/><text class="ach-sans" x="16" y="0" font-size="15" fill="#A8B6C8">Rapid prototyping under deadlines</text></g><g transform="translate(26 262)"><circle cx="4" cy="-5" r="3" fill="#3FB950"/><text class="ach-sans" x="16" y="0" font-size="15" fill="#A8B6C8">Team engineering &amp; pitch delivery</text></g>
@@ -95,7 +95,7 @@
     <g transform="translate(956 348)">
       <circle cx="0" cy="0" r="4" fill="#22D3EE"/>
       <text class="ach-mono" y="34" font-size="13.5" font-weight="600" letter-spacing="1.8" fill="#22D3EE">CREDENTIALS</text>
-      <text class="ach-disp" y="84" font-size="46" font-weight="600" fill="#F8FAFC">10</text>
+      <text class="ach-disp" y="84" font-size="46" font-weight="600" fill="#F8FAFC">15</text>
       <text y="112" font-size="14.5" fill="#A8B6C8">verified certificates</text>
     </g></g>
 </svg>

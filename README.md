@@ -92,7 +92,7 @@
   <img src="assets/title-certifications.svg" width="100%" alt="06 Certifications — Credentials, earned.">
 </a>
 <a href="https://ravnoor-1407.github.io/ravnoor-1407/#experience">
-  <img src="assets/certifications.svg" width="100%" alt="15 verified credentials (17 PDF proofs) across IBM, Cisco, The Times Foundation, Uplyx Solutions, Infosys Springboard, Coursera, Code-A-Haunt 3.0, NeoColab, and Tech Veda.">
+  <img src="assets/certifications-v2.svg" width="100%" alt="15 verified credentials (17 PDF proofs) across IBM, Cisco, The Times Foundation, Government Senior Secondary School Jagatpur Jattan, Uplyx Solutions, Infosys Springboard, Coursera, Code-A-Haunt 3.0, NeoColab, and Tech Veda.">
 </a>
 
 <a href="https://ravnoor-1407.github.io/ravnoor-1407/#contact">

@@ -989,7 +989,7 @@ function buildCertifications(tName) {
   const tiles = [
     { issuer: "IBM · 4 CERTS", count: 4, lines: ["AI Fundamentals · Gen AI", "Make Agentic AI Work", "Python for Data Science"] },
     { issuer: "CISCO · 2026", count: 2, lines: ["C++ Essentials 1 (+ SoA)", "Python Essentials 1 (+ SoA)"] },
-    { issuer: "TIMES & CDP · 2026", count: 2, lines: ["Times Foundation CDP", "School CDP Training"] },
+    { issuer: "TIMES & CDP · 2026", count: 2, lines: ["Times Foundation CDP", "GSSS Jagatpur Jattan"] },
     { issuer: "UPLYX · JUN 2026", count: 2, lines: ["AI / ML Internship", "Industrial ML Training"] },
     { issuer: "INFOSYS · MAR 2026", count: 1, lines: ["Introduction to", "Artificial Intelligence"] },
     { issuer: "COURSERA · JAN 2026", count: 1, lines: ["Python for Data Science,", "AI & Development"] },
@@ -1183,7 +1183,7 @@ for (const theme of ["dark"]) {
   }
   write("tech-constellation-v2", theme, buildTechConstellation(theme)); count++;
   write("github-glance-v4", theme, buildGithubGlance(theme)); count++;
-  write("certifications", theme, buildCertifications(theme)); count++;
+  write("certifications-v2", theme, buildCertifications(theme)); count++;
   write("connect-card-v2", theme, buildConnectCard(theme)); count++;
   write("footer-signature-v2", theme, buildFooter(theme)); count++;
 }

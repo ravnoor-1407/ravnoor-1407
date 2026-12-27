@@ -41,7 +41,7 @@
     <text class="ce-mono" x="22" y="39" font-size="13" font-weight="600" letter-spacing="1.4" fill="#8B5CF6">TIMES &amp; CDP · 2026</text>
     <circle cx="246" cy="34" r="4" fill="#22D3EE"/><circle cx="234" cy="34" r="4" fill="#22D3EE"/>
     <line x1="22" y1="58" x2="250" y2="58" stroke="#22D3EE" stroke-opacity=".22"/>
-    <text class="ce-sans" x="22" y="96" font-size="16" font-weight="600" fill="#F8FAFC">Times Foundation CDP</text><text class="ce-sans" x="22" y="124" font-size="16" font-weight="400" fill="#67E8F9">School CDP Training</text>
+    <text class="ce-sans" x="22" y="96" font-size="16" font-weight="600" fill="#F8FAFC">Times Foundation CDP</text><text class="ce-sans" x="22" y="124" font-size="16" font-weight="400" fill="#67E8F9">GSSS Jagatpur Jattan</text>
   </g></g>
   <g class="ce-tile" style="animation-delay:0.38s"><g transform="translate(896 34)">
     <rect width="272" height="190" rx="16" fill="#0E1529" stroke="#22D3EE" stroke-opacity=".28"/>

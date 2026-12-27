@@ -1,6 +1,6 @@
 {
   "source": "api.github.com/users/ravnoor-1407",
-  "fetchedAt": "2026-12-26T13:12:18.624Z",
+  "fetchedAt": "2026-12-27T11:56:42.721Z",
   "github": {
     "login": "ravnoor-1407",
     "publicRepos": 6,
@@ -8,12 +8,8 @@
     "totalStars": 1,
     "topLanguages": [
       {
-        "name": "CSS",
-        "repos": 2
-      },
-      {
         "name": "JavaScript",
-        "repos": 1
+        "repos": 3
       },
       {
         "name": "HTML",

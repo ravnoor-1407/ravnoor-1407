@@ -206,5 +206,46 @@
     </article>
     <p class="r-note">Contact details limited to email for privacy. Use “Save as PDF” to download a copy.</p>
   </main>
+
+  <script type="module">
+    const norm = (u) => String(u || "").trim().replace(/\/+$/, "").toLowerCase();
+    const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+    try {
+      const res = await fetch("./data/profile.json", { cache: "no-cache" });
+      if (res.ok) {
+        const data = await res.json();
+
+        // Append any auto-synced projects not yet on resume
+        const projSec = [...document.querySelectorAll(".r-sec")].find((s) => s.querySelector("h2")?.textContent?.trim() === "Projects")?.querySelector("div");
+        if (projSec && Array.isArray(data.projects)) {
+          const seen = new Set([...projSec.querySelectorAll("a")].map((a) => norm(a.href)));
+          for (const p of data.projects) {
+            if (!p?.repoUrl || seen.has(norm(p.repoUrl))) continue;
+            seen.add(norm(p.repoUrl));
+            const div = document.createElement("div");
+            div.className = "r-item";
+            div.innerHTML = `<div class="r-item__top"><h3><a class="link-u" href="${esc(p.repoUrl)}">${esc(p.title)}</a></h3><span class="meta">${esc((p.kicker || "").match(/\d{4}/)?.[0] || "2026")}</span></div><p class="sub">${esc((p.chips || []).join(", "))}</p><ul><li>${esc(p.tagline || `${p.detail1 || ""} ${p.detail2 || ""}`.trim())}</li></ul>`;
+            projSec.append(div);
+          }
+        }
+
+        // Append any newly auto-synced certifications not yet listed by title
+        const certList = [...document.querySelectorAll(".r-sec")].find((s) => s.querySelector("h2")?.textContent?.trim() === "Certifications")?.querySelector(".r-list");
+        if (certList && Array.isArray(data.certifications)) {
+          const blob = certList.textContent.toLowerCase();
+          for (const c of data.certifications) {
+            if (!c?.autoSynced || !c?.name) continue;
+            if (blob.includes(c.name.toLowerCase())) continue;
+            const li = document.createElement("li");
+            li.innerHTML = `<strong>${esc(c.issuer || "Credential")}:</strong> ${esc(c.name)}${c.date ? ` (${esc(c.date)})` : ""}`;
+            certList.append(li);
+          }
+        }
+      }
+    } catch {
+      // Static resume HTML remains complete offline
+    }
+  </script>
 </body>
 </html>

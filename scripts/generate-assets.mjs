@@ -1221,7 +1221,7 @@ for (const theme of ["dark"]) {
   write("ravnoor-hero-portrait", theme, buildHero(theme)); count++;
   write("title-about", theme, buildTitle(theme, "ta", "01", "ABOUT", "WHO I AM", "Hello, I'm", "Ravnoor.")); count++;
   write("title-recognition", theme, buildTitle(theme, "tr", "02", "RECOGNITION", "EXPERIENCE & HACKATHONS", "Proof, on the", "record.")); count++;
-  write("title-work-v2", theme, buildTitle(theme, "tw", "03", "SELECTED WORK", "ALL 5 PUBLIC REPOS", "Products, not", "assignments.")); count++;
+  write("title-work-v2", theme, buildTitle(theme, "tw", "03", "SELECTED WORK", `ALL ${profile.projects.length} PUBLIC REPOS`, "Products, not", "assignments.")); count++;
   write("title-toolkit", theme, buildTitle(theme, "tt", "04", "TOOLKIT", "LANGUAGES & STACK", "The tools I", "reach for.")); count++;
   write("title-commits", theme, buildTitle(theme, "tc", "05", "COMMIT LOG", "LIVE ACTIVITY & STATS", "A year of", "building.")); count++;
   write("title-certifications", theme, buildTitle(theme, "tce", "06", "CERTIFICATIONS", `${profile.certifications.length} PDF PROOFS`, "Credentials,", "earned.")); count++;

@@ -136,6 +136,21 @@ async function fetchGitHubStats() {
 
   const latestRepo = latest ? await fetchLatestProjectDetails(latest) : null;
 
+  const allRepos = own
+    .filter((r) => r.name.toLowerCase() !== LOGIN.toLowerCase())
+    .map((r) => ({
+      name: r.name,
+      fullName: r.full_name || `${LOGIN}/${r.name}`,
+      description: r.description || "",
+      primaryLanguage: r.language || "",
+      homepage: r.homepage || "",
+      url: r.html_url,
+      stars: r.stargazers_count || 0,
+      topics: Array.isArray(r.topics) ? r.topics : [],
+      createdAt: r.created_at || null,
+      pushedAt: r.pushed_at || null,
+    }));
+
   return {
     login: LOGIN,
     publicRepos: user.public_repos ?? own.length,
@@ -143,6 +158,7 @@ async function fetchGitHubStats() {
     totalStars,
     topLanguages,
     latestRepo,
+    allRepos,
   };
 }
 

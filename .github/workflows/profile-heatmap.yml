@@ -36,6 +36,12 @@ jobs:
           LC_USERNAME: ${{ vars.LC_USERNAME }}
         run: node scripts/fetch-stats.mjs
 
+      - name: Auto-sync new GitHub repos & Google Drive PDFs into profile.json
+        env:
+          GDRIVE_API_KEY: ${{ secrets.GDRIVE_API_KEY }}
+          GDRIVE_FOLDER_ID: ${{ vars.GDRIVE_FOLDER_ID || '1qG2SCD3AvDuX7XmUgUDwslBRvFc4QdJK' }}
+        run: node scripts/sync-profile-sources.mjs
+
       - name: Rebuild dual-theme SVGs & heatmap
         run: npm run build
 
@@ -44,12 +50,12 @@ jobs:
 
       - name: Commit if changed
         run: |
-          git add site/data/contributions.json site/data/stats.json assets/
+          git add site/data/contributions.json site/data/stats.json site/data/profile.json assets/ README.md
           if git diff --cached --quiet; then
             echo "No changes."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore: refresh live stats, heatmap, and profile SVGs"
+          git commit -m "chore: refresh live stats, heatmap, synced repos/certs, and SVGs"
           git push

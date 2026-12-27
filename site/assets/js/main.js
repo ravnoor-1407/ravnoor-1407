@@ -320,6 +320,121 @@ function initCertFilters() {
   });
 }
 
+/* -------------------------------------------------- Live JSON sync --- */
+async function hydrateFromProfileJson() {
+  try {
+    const res = await fetch("./data/profile.json", { cache: "no-cache" });
+    if (!res.ok) return;
+    const data = await res.json();
+
+    const norm = (u) => String(u || "").trim().replace(/\/+$/, "").toLowerCase();
+    const driveId = (u) => (String(u || "").match(/\/d\/([a-zA-Z0-9_-]+)/) || [])[1] || "";
+
+    // 1. Append any auto-synced projects not yet in .work
+    const workEl = $(".work");
+    if (workEl && Array.isArray(data.projects)) {
+      const existingRepos = new Set(
+        $$('.case__links a[href*="github.com/"]', workEl).map((a) => norm(a.href))
+      );
+      let addedCount = 0;
+      for (const p of data.projects) {
+        if (!p?.repoUrl || existingRepos.has(norm(p.repoUrl))) continue;
+        existingRepos.add(norm(p.repoUrl));
+        addedCount += 1;
+
+        const art = document.createElement("article");
+        art.className = "case case--star is-in";
+        art.setAttribute("data-reveal", "");
+
+        const metricsHtml = (p.metrics || [])
+          .slice(0, 3)
+          .map(([val, lbl]) => `<li><b>${escapeHtml(val)}</b><span>${escapeHtml(lbl)}</span></li>`)
+          .join("");
+        const chipsHtml = (p.chips || [])
+          .map((c) => `<li class="tag">${escapeHtml(c)}</li>`)
+          .join("");
+        const demoBtn = p.demoUrl
+          ? `<a class="btn btn--ghost btn--small" href="${escapeAttr(p.demoUrl)}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ext"/></svg>Live demo</a>`
+          : "";
+
+        art.innerHTML = `
+          <div class="case__visual" data-tilt aria-hidden="true">
+            <div class="vis-star">
+              <p class="vis-star__prompt mono">~/${escapeHtml(p.slug || "project")} $ git status</p>
+              <ol class="vis-star__pipe">
+                ${(p.chips || ["Code"]).slice(0, 5).map((c, i) => `<li style="--i:${i}">${escapeHtml(c)}</li>`).join("")}
+              </ol>
+              <p class="vis-star__out mono">auto-synced from GitHub</p>
+            </div>
+          </div>
+          <div class="case__body">
+            <p class="case__kicker mono">${escapeHtml(p.kicker || "AUTO-SYNCED PROJECT")}</p>
+            <h3 class="case__title" id="${escapeAttr(p.id || p.slug)}-title">${escapeHtml(p.title)}</h3>
+            <p class="case__problem">${escapeHtml(`${p.detail1 || ""} ${p.detail2 || ""}`.trim() || p.tagline || "")}</p>
+            ${metricsHtml ? `<ul class="case__metrics" role="list">${metricsHtml}</ul>` : ""}
+            <ul class="tags" role="list">${chipsHtml}</ul>
+            <div class="case__links">
+              ${demoBtn}
+              <a class="btn btn--ghost btn--small" href="${escapeAttr(p.repoUrl)}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>Repository</a>
+            </div>
+          </div>`;
+        workEl.append(art);
+      }
+      if (addedCount > 0) {
+        const lede = $("#projects .section-lede");
+        if (lede) {
+          lede.textContent = `All ${data.projects.length} public GitHub repositories ordered by priority — automatically synced from GitHub.`;
+        }
+      }
+    }
+
+    // 2. Append any auto-synced Drive PDFs not yet in .certs__list
+    const certsList = $(".certs__list");
+    if (certsList && Array.isArray(data.certifications)) {
+      const existingIds = new Set(
+        $$('a[href*="drive.google.com"]', certsList).map((a) => driveId(a.href)).filter(Boolean)
+      );
+      const filterButtons = $$("[data-cert-filters] .cert-filter");
+      const activeCat = filterButtons.find((b) => b.classList.contains("is-active"))?.dataset.certFilter || "all";
+
+      for (const c of data.certifications) {
+        const fid = driveId(c.pdfUrl);
+        if (!c?.pdfUrl || (fid && existingIds.has(fid))) continue;
+        if (fid) existingIds.add(fid);
+
+        const upper = `${c.category || ""} ${c.issuer || ""} ${c.name || ""}`.toUpperCase();
+        let cat = "other";
+        if (upper.includes("IBM") || upper.includes("SPRINGBOARD") || upper.includes("AI ")) cat = "ai";
+        else if (upper.includes("INTERN") || upper.includes("TRAINING") || upper.includes("CDP")) cat = "intern";
+        else if (upper.includes("CISCO") || upper.includes("COURSERA") || upper.includes("NEOCOLAB") || upper.includes("PYTHON") || upper.includes("C++")) cat = "code";
+
+        const li = document.createElement("li");
+        li.className = "is-in";
+        li.setAttribute("data-cert-cat", cat);
+        if (activeCat !== "all" && activeCat !== cat) li.hidden = true;
+        li.innerHTML = `<span class="mono">${escapeHtml((c.issuer || "Cert").split(/\s+/)[0])}</span><div><a class="link-u" href="${escapeAttr(c.pdfUrl)}" target="_blank" rel="noopener">${escapeHtml(c.name)} (${escapeHtml(c.issuer)}) · ${escapeHtml(c.date || "")} ↗</a></div>`;
+        certsList.append(li);
+      }
+
+      const badge = $("#certs-title .mono");
+      if (badge) badge.textContent = String(data.certifications.length);
+    }
+  } catch {
+    // Keep static HTML intact if JSON fetch is unavailable
+  }
+}
+
+function escapeHtml(s) {
+  return String(s ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+function escapeAttr(s) {
+  return escapeHtml(s).replace(/'/g, "&#39;");
+}
+
 /* --------------------------------------------------------------- Boot --- */
 initNav();
 initReveals();
@@ -331,5 +446,6 @@ initCertFilters();
 initCopy();
 initTicker();
 initHeatmap($("[data-heatmap]"));
+hydrateFromProfileJson();
 
 $$("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));

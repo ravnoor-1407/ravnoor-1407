@@ -70,6 +70,8 @@
 <p align="center">
   <sub><a href="https://github.com/ravnoor-1407/CodeCaffeine"><img src="https://img.shields.io/badge/Source-CodeCaffeine-4C1D95?style=flat-square&labelColor=0B1020&logoColor=22D3EE&logo=github" alt="CodeCaffeine repository"></a></sub>
 </p>
+<!-- AUTO-PROJECTS:START -->
+<!-- AUTO-PROJECTS:END -->
 
 <a href="https://ravnoor-1407.github.io/ravnoor-1407/#skills">
   <img src="assets/title-toolkit.svg" width="100%" alt="04 Toolkit — The tools I reach for.">
